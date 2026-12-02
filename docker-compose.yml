@@ -1,0 +1,9 @@
+services:
+  lonestar:
+    build: .
+    container_name: lonestar-cds-saturn
+    restart: unless-stopped
+    ports:
+      - "6708:8080"
+    #    environment:
+    #      -

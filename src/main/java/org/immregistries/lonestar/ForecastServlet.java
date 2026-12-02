@@ -3,6 +3,7 @@ package org.immregistries.lonestar;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -78,6 +79,8 @@ public class ForecastServlet extends HttpServlet {
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     try {
+//      printRequestHeaders(req);
+
       ForecastInput forecastInput = new ForecastInput();
       ForecastHandlerCore forecastHandlerCore = readRequest(req, forecastInput);
       String resultFormat = req.getParameter(PARAM_RESULT_FORMAT);
@@ -128,6 +131,22 @@ public class ForecastServlet extends HttpServlet {
       handleException(resp, e);
     }
   }
+
+//  protected void printRequestHeaders(HttpServletRequest req) {
+//    System.out.println("Request headers for " + req.getMethod() + " " + req.getRequestURI());
+//    Enumeration<String> headerNames = req.getHeaderNames();
+//    if (headerNames == null) {
+//      System.out.println("  (headers not available)");
+//      return;
+//    }
+//    while (headerNames.hasMoreElements()) {
+//      String headerName = headerNames.nextElement();
+//      Enumeration<String> headerValues = req.getHeaders(headerName);
+//      while (headerValues.hasMoreElements()) {
+//        System.out.println("  " + headerName + ": " + headerValues.nextElement());
+//      }
+//    }
+//  }
 
   protected void handleException(HttpServletResponse resp, Exception e) throws IOException {
     resp.setContentType("text/html");
