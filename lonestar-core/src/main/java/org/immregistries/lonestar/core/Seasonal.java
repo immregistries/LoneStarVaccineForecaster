@@ -1,16 +1,27 @@
 package org.immregistries.lonestar.core;
 
 
+/******************************************************************************/
+/* Seasonal.java                                                              */
+/*                                                                            */
+/* Represents recurring seasonal boundaries used during forecasting.          */
+/******************************************************************************/
 public class Seasonal {
   private TimePeriod due = null;
   private TimePeriod overdue = null;
   private TimePeriod end = null;
   private TimePeriod finished = null;
 
+  /****************************************************************************/
+  /* Initializes seasonal state from the supplied values.                     */
+  /****************************************************************************/
   public Seasonal() {
     // default;
   }
 
+  /****************************************************************************/
+  /* Initializes seasonal state from the supplied values.                     */
+  /****************************************************************************/
   public Seasonal(Seasonal copy) {
     due = copy.getDue();
     overdue = copy.getOverdue();

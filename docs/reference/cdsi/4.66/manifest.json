@@ -1,0 +1,15 @@
+{
+  "release": "4.66",
+  "source": "https://www.cdc.gov/iis/cdsi/",
+  "archive": "supporting-data-4.66-508.zip",
+  "archiveSha256": "64797032e1420f193766665271f5fecbb0e635d16a6d021ef47125c8c36c8739",
+  "sha256": {
+    "AntigenSupportingData- Varicella-508.xml": "ecb2fb03157783cffa04ad812b6217327f3e07f78dab7fd5147ef4f650c736b0",
+    "AntigenSupportingData.xsd": "7978a2fed7d59e693788f69da0a99f86c8921bf2765f3f031c0d1cab3dab609a",
+    "ScheduleSupportingData.xml": "cfeca522e305bde0ec313cb6dc5e3aec1d10ff0e450d5b01a5125c4f0e2677ca",
+    "ScheduleSupportingData.xsd": "3d13e7cc42147a673599f8b53f108d98b2ab9baffc017c56b0b1134cceb57750",
+    "AntigenSupportingData- Varicella-508.xlsx": "b0d969d25633fb1f3e7cfeda921a70821ab13c39842847c9b4cdcacf498a3c64",
+    "AntigenSupportingData- HepB-508.xml": "4fa30b136ff995c1293922f22455dae81f5b5dbbc63feb90301adb4530973e62",
+    "AntigenSupportingData- HepB-508.xlsx": "3bd98279a3649aed2a200b0541839e451b67ee5537ca4e520d1047e891d4895e"
+  }
+}

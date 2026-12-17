@@ -4,6 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 import org.immregistries.lonestar.core.logic.DataStore;
 
+/******************************************************************************/
+/* DecisionLogic.java                                                         */
+/*                                                                            */
+/* Defines specialized decision logic invoked by vaccine schedule evaluation. */
+/******************************************************************************/
 public abstract class DecisionLogic {
   private Map<String, String> constantMap = new HashMap<String, String>();
   private Map<String, String> transitionMap = new HashMap<String, String>();

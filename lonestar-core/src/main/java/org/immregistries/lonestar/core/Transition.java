@@ -1,5 +1,10 @@
 package org.immregistries.lonestar.core;
 
+/******************************************************************************/
+/* Transition.java                                                            */
+/*                                                                            */
+/* Represents a possible change from one vaccine schedule to another.         */
+/******************************************************************************/
 public class Transition {
   private String name = "";
   private TimePeriod age = null;

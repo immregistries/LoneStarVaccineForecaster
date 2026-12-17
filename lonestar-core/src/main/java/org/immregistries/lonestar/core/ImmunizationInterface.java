@@ -2,6 +2,11 @@ package org.immregistries.lonestar.core;
 
 import java.util.Date;
 
+/******************************************************************************/
+/* ImmunizationInterface.java                                                 */
+/*                                                                            */
+/* Defines the vaccination data available to schedule evaluation.             */
+/******************************************************************************/
 public interface ImmunizationInterface {
   public Date getDateOfShot();
 

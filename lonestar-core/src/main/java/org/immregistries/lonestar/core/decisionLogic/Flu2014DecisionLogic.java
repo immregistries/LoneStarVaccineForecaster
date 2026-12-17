@@ -5,6 +5,11 @@ import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 import org.immregistries.lonestar.core.logic.DataStore;
 
+/******************************************************************************/
+/* Flu2014DecisionLogic.java                                                  */
+/*                                                                            */
+/* Applies the influenza dose-selection rules for the 2014 season.            */
+/******************************************************************************/
 public class Flu2014DecisionLogic extends DecisionLogic {
 
   public static final String SEASON_2013_START = "Season 2013 Start";
@@ -104,6 +109,9 @@ public class Flu2014DecisionLogic extends DecisionLogic {
     return secondDoseNeeded;
   }
 
+  /****************************************************************************/
+  /* Counts valid vaccines given for this component.                          */
+  /****************************************************************************/
   public int countValidVaccinesGiven(DataStore ds, ValidVaccine[] vaccines, DateTime startDate,
       DateTime endDate) {
     int count = 0;

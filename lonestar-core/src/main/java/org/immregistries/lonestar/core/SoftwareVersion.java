@@ -1,5 +1,10 @@
 package org.immregistries.lonestar.core;
 
+/******************************************************************************/
+/* SoftwareVersion.java                                                       */
+/*                                                                            */
+/* Provides software version and release identification text.                 */
+/******************************************************************************/
 public class SoftwareVersion {
 
   // Command to check the version
@@ -12,6 +17,9 @@ public class SoftwareVersion {
 
   public static final String VERSION = VERSION_MAJOR + "." + VERSION_MINOR + "." + VERSION_PATCH;
 
+  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments.         */
+  /****************************************************************************/
   public static void main(String[] args) {
     System.out.println(
         "Lone Star Vaccine Forecaster Version " + VERSION + " released " + VERSION_RELEASE);

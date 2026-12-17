@@ -3,6 +3,11 @@ package org.immregistries.lonestar.core.api.impl;
 import java.util.Date;
 import org.immregistries.lonestar.core.api.model.ForecastVaccinationInterface;
 
+/******************************************************************************/
+/* ForecastVaccination.java                                                   */
+/*                                                                            */
+/* Exposes an administered dose and its schedule evaluation results.          */
+/******************************************************************************/
 public class ForecastVaccination implements ForecastVaccinationInterface {
 
   private Date adminDate = null;

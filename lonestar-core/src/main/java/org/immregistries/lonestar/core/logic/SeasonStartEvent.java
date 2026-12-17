@@ -3,9 +3,17 @@ package org.immregistries.lonestar.core.logic;
 import java.util.Date;
 import org.immregistries.lonestar.core.ImmunizationInterface;
 
+/******************************************************************************/
+/* SeasonStartEvent.java                                                      */
+/*                                                                            */
+/* Represents the start of a seasonal vaccine evaluation period.              */
+/******************************************************************************/
 public class SeasonStartEvent implements ImmunizationInterface {
   private Date date = null;
 
+  /****************************************************************************/
+  /* Initializes season start event state from the supplied values.           */
+  /****************************************************************************/
   public SeasonStartEvent(Date date) {
     this.date = date;
   }

@@ -4,6 +4,11 @@ import java.io.InputStream;
 import org.immregistries.codebase.client.CodeMap;
 import org.immregistries.codebase.client.CodeMapBuilder;
 
+/******************************************************************************/
+/* CodeMapManager.java                                                        */
+/*                                                                            */
+/* Loads vaccine reference data and resolves mappings between code systems.   */
+/******************************************************************************/
 public class CodeMapManager {
 
   private static CodeMapManager singleton = null;
@@ -20,6 +25,9 @@ public class CodeMapManager {
 
   private static final String CODESET_LOCATION = "Compiled.xml";
 
+  /****************************************************************************/
+  /* Initializes code map manager state from the supplied values.             */
+  /****************************************************************************/
   public CodeMapManager() {
     InputStream is = this.getClass().getResourceAsStream(CODESET_LOCATION);
     if (is == null) {

@@ -4,6 +4,11 @@ import java.util.Date;
 import org.immregistries.lonestar.core.DateTime;
 import org.immregistries.lonestar.core.PatientForecastRecordDataBean;
 
+/******************************************************************************/
+/* PatientRecordDataBean.java                                                 */
+/*                                                                            */
+/* Stores patient demographics and assumptions used during forecasting.       */
+/******************************************************************************/
 public class PatientRecordDataBean implements PatientForecastRecordDataBean {
 
   private DateTime dob = null;

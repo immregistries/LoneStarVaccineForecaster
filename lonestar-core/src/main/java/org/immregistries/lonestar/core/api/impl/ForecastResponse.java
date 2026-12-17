@@ -6,6 +6,12 @@ import org.immregistries.lonestar.core.api.model.ForecastRecommendationInterface
 import org.immregistries.lonestar.core.api.model.ForecastResponseInterface;
 import org.immregistries.lonestar.core.api.model.ForecastVaccinationInterface;
 
+/******************************************************************************/
+/* ForecastResponse.java                                                      */
+/*                                                                            */
+/* Collects recommendations and vaccination evaluations returned by the       */
+/* engine.                                                                    */
+/******************************************************************************/
 public class ForecastResponse implements ForecastResponseInterface {
   private List<ForecastRecommendationInterface> recommendationList =
       new ArrayList<ForecastRecommendationInterface>();

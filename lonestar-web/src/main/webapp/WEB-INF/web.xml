@@ -5,6 +5,22 @@
        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
        version="6.0">
   <!-- logging-->
+    <servlet>
+        <servlet-name>appearance</servlet-name>
+        <servlet-class>org.immregistries.lonestar.AppearanceServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>appearance</servlet-name>
+        <url-pattern>/appearance/*</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>fitsTests</servlet-name>
+        <servlet-class>org.immregistries.lonestar.FitsTestsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>fitsTests</servlet-name>
+        <url-pattern>/fits-tests/*</url-pattern>
+    </servlet-mapping>
   
   
   <!-- refresh after session timeout  -->

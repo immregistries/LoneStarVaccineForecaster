@@ -5,6 +5,11 @@ import java.util.Map;
 import org.immregistries.lonestar.core.api.impl.ForecastHandlerCore;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 
+/******************************************************************************/
+/* ForecastManagerSingleton.java                                              */
+/*                                                                            */
+/* Lazily initializes and shares forecast handlers for web requests.          */
+/******************************************************************************/
 public class ForecastManagerSingleton {
 
   private static ForecastManagerSingleton singleton = null;

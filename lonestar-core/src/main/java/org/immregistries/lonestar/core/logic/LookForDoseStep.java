@@ -15,6 +15,11 @@ import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 import org.immregistries.lonestar.core.decisionLogic.DecisionLogic;
 import org.immregistries.lonestar.core.model.Assumption;
 
+/******************************************************************************/
+/* LookForDoseStep.java                                                       */
+/*                                                                            */
+/* Matches vaccination history to schedule rules and evaluates dose validity. */
+/******************************************************************************/
 public class LookForDoseStep extends ActionStep {
   public static final String NAME = "Look For Dose";
 
@@ -28,6 +33,10 @@ public class LookForDoseStep extends ActionStep {
     return NAME;
   }
 
+  /****************************************************************************/
+  /* Matches vaccination history to schedule rules and evaluates dose         */
+  /* validity. Returns the next workflow action.                              */
+  /****************************************************************************/
   @Override
   public String doAction(DataStore ds) throws Exception {
     VaccineForecastDataBean.Indicate indicate = ds.indicates[ds.indicatesPos];
@@ -117,6 +126,9 @@ public class LookForDoseStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Advances to the next vaccination event in the evaluation history.        */
+  /****************************************************************************/
   public static void nextEvent(DataStore ds) {
     if (ds.eventPosition < ds.eventList.size()) {
       ds.event = ds.eventList.get(ds.eventPosition);
@@ -159,6 +171,9 @@ public class LookForDoseStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Finds and evaluates a vaccination that satisfies the current indication. */
+  /****************************************************************************/
   private String lookForDose(DataStore ds, VaccineForecastDataBean.Indicate indicate) {
     ValidVaccine[] vaccineIds = indicate.getVaccines();
     while (ds.event != null) {
@@ -341,6 +356,9 @@ public class LookForDoseStep extends ActionStep {
     return nextScheduleName;
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches event constraints.                 */
+  /****************************************************************************/
   protected boolean indicatedEvent(DataStore ds, VaccineForecastDataBean.Indicate indicate,
       ValidVaccine[] vaccineIds) {
     ds.log("Looking at " + indicate.getVaccineName() + " indication.");
@@ -349,6 +367,9 @@ public class LookForDoseStep extends ActionStep {
         && indicatedHasHad(ds, indicate);
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches has had constraints.               */
+  /****************************************************************************/
   protected boolean indicatedHasHad(DataStore ds, VaccineForecastDataBean.Indicate indicate) {
     if (!indicate.isHashHad() || ds.getEventList() == null || ds.getEvent() == null) {
       return true;
@@ -368,6 +389,10 @@ public class LookForDoseStep extends ActionStep {
     return false;
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches event within date range            */
+  /* constraints.                                                             */
+  /****************************************************************************/
   protected boolean indicatedEventWithinDateRange(DataStore ds,
       VaccineForecastDataBean.Indicate indicate) {
     DateTime vaccDate = new DateTime(new DateTime(ds.event.eventDate).toString("M/D/Y"));
@@ -397,6 +422,9 @@ public class LookForDoseStep extends ActionStep {
     return true;
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches event after previous constraints.  */
+  /****************************************************************************/
   protected boolean indicatedEventAfterPrevious(DataStore ds,
       VaccineForecastDataBean.Indicate indicate) {
     boolean foundPreviousMatch = true;
@@ -431,6 +459,9 @@ public class LookForDoseStep extends ActionStep {
     return foundPreviousMatch;
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches has history constraints.           */
+  /****************************************************************************/
   private boolean indicatedHasHistory(DataStore ds, VaccineForecastDataBean.Indicate indicate) {
     boolean foundHistory = true;
     if (indicate.getHistoryOfVaccineName() != null
@@ -445,6 +476,9 @@ public class LookForDoseStep extends ActionStep {
     return foundHistory;
   }
 
+  /****************************************************************************/
+  /* Checks vaccination history for a dose matching the indication.           */
+  /****************************************************************************/
   public boolean findHistory(DataStore ds, VaccineForecastDataBean.Indicate indicate) {
     DateTime givenOnOrAfter = null;
     if (indicate.getHistoryOfVaccineValidAge() != null) {
@@ -472,6 +506,9 @@ public class LookForDoseStep extends ActionStep {
     return false;
   }
 
+  /****************************************************************************/
+  /* Calculates the earliest date permitted by the indication constraints.    */
+  /****************************************************************************/
   private DateTime figureMinDate(DataStore ds, VaccineForecastDataBean.Indicate indicate) {
     if (!indicate.getMinInterval().isEmpty()) {
       return indicate.getMinInterval().getDateTimeFrom(ds.previousEventDate);
@@ -479,6 +516,9 @@ public class LookForDoseStep extends ActionStep {
     return null;
   }
 
+  /****************************************************************************/
+  /* Calculates the latest date permitted by the indication constraints.      */
+  /****************************************************************************/
   private DateTime figureMaxDate(DataStore ds, VaccineForecastDataBean.Indicate indicate) {
     DateTime cutoff = null;
     if (!indicate.getAge().isEmpty()) {
@@ -498,6 +538,9 @@ public class LookForDoseStep extends ActionStep {
     return cutoff;
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches event vaccine constraints.         */
+  /****************************************************************************/
   protected static boolean indicatedEventVaccine(DataStore ds, ValidVaccine[] vaccineIds) {
     boolean iev = indicatedEventVaccine(vaccineIds, ds);
     if (iev) {
@@ -508,11 +551,17 @@ public class LookForDoseStep extends ActionStep {
     return iev;
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches event vaccine constraints.         */
+  /****************************************************************************/
   protected static boolean indicatedEventVaccine(ValidVaccine[] vaccineIds, DataStore ds) {
     Event event = ds.event;
     return indicatedEventVaccine(vaccineIds, ds, event);
   }
 
+  /****************************************************************************/
+  /* Checks whether the indication matches event vaccine constraints.         */
+  /****************************************************************************/
   protected static boolean indicatedEventVaccine(ValidVaccine[] vaccineIds, DataStore ds,
       Event event) {
     boolean indicatedEvent = false;
@@ -542,6 +591,9 @@ public class LookForDoseStep extends ActionStep {
     return indicatedEvent;
   }
 
+  /****************************************************************************/
+  /* Creates indicated event vaccine label for this component.                */
+  /****************************************************************************/
   protected static String createIndicatedEventVaccineLabel(ValidVaccine[] vaccineIds, DataStore ds,
       Event event) {
     if (event != null && event.immList != null) {
@@ -558,6 +610,9 @@ public class LookForDoseStep extends ActionStep {
     return null;
   }
 
+  /****************************************************************************/
+  /* Checks whether an event satisfies the rules for a schedule transition.   */
+  /****************************************************************************/
   private boolean checkTransition(DataStore ds, Event event,
       VaccineForecastDataBean.Indicate indicate) {
     boolean indicatedEvent = false;
@@ -577,6 +632,9 @@ public class LookForDoseStep extends ActionStep {
     return indicatedEvent;
   }
 
+  /****************************************************************************/
+  /* Checks invalid for this component.                                       */
+  /****************************************************************************/
   private String checkInvalid(DataStore ds, DateTime vaccDate, ValidVaccine[] vaccineIds) {
 
     if (vaccDate.isLessThan(ds.validGrace)) {
@@ -629,6 +687,9 @@ public class LookForDoseStep extends ActionStep {
     return null;
   }
 
+  /****************************************************************************/
+  /* Adds previous dose for this component.                                   */
+  /****************************************************************************/
   private void addPreviousDose(DataStore ds, ValidVaccine[] vaccineIds) {
     List<Integer> previousVaccineIdList = new ArrayList<Integer>();
     ds.setPreviousVaccineIdList(previousVaccineIdList);
@@ -643,6 +704,9 @@ public class LookForDoseStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Adds invalid dose for this component.                                    */
+  /****************************************************************************/
   private void addInvalidDose(DataStore ds, ValidVaccine[] vaccineIds, String invalidReason) {
     if (!getValidDose(ds, ds.schedule).equals("")) {
       for (Iterator<ImmunizationInterface> it = ds.event.immList.iterator(); it.hasNext();) {
@@ -688,6 +752,9 @@ public class LookForDoseStep extends ActionStep {
     return dose;
   }
 
+  /****************************************************************************/
+  /* Adds contra for this component.                                          */
+  /****************************************************************************/
   private void addContra(DataStore ds, ValidVaccine[] vaccineIds, String contraReason) {
     if (ds.trace != null) {
       if (!getValidDose(ds, ds.schedule).equals("")) {
@@ -708,6 +775,9 @@ public class LookForDoseStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Adds valid dose for this component.                                      */
+  /****************************************************************************/
   private void addValidDose(DataStore ds, ValidVaccine[] vaccineIds) {
     if (!getValidDose(ds, ds.schedule).equals("")) {
       for (Iterator<ImmunizationInterface> it = ds.event.immList.iterator(); it.hasNext();) {
@@ -744,6 +814,9 @@ public class LookForDoseStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Adds valid transition for this component.                                */
+  /****************************************************************************/
   private void addValidTransition(DataStore ds, ValidVaccine[] vaccineIds) {
     if (!getValidDose(ds, ds.schedule).equals("")) {
       for (Iterator<ImmunizationInterface> it = ds.event.immList.iterator(); it.hasNext();) {

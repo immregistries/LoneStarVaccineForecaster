@@ -3,6 +3,11 @@ package org.immregistries.lonestar.core;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
+/******************************************************************************/
+/* DomUtils.java                                                              */
+/*                                                                            */
+/* Provides helpers for reading schedule data from XML DOM nodes.             */
+/******************************************************************************/
 public class DomUtils {
 
   public static String getAttributeValue(Node node, String attributeName) {
@@ -94,6 +99,9 @@ public class DomUtils {
     return s.equals("t") || s.equals("y");
   }
 
+  /****************************************************************************/
+  /* Escapes special characters for output.                                   */
+  /****************************************************************************/
   public static String escape(String s) {
     String result = "";
     if (s != null) {

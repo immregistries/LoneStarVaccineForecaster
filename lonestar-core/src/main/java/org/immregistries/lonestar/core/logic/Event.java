@@ -5,6 +5,11 @@ import java.util.Date;
 import java.util.List;
 import org.immregistries.lonestar.core.ImmunizationInterface;
 
+/******************************************************************************/
+/* Event.java                                                                 */
+/*                                                                            */
+/* Represents a dated event considered during schedule evaluation.            */
+/******************************************************************************/
 public class Event {
   protected Date eventDate = null;
   protected boolean hasEvent = false;

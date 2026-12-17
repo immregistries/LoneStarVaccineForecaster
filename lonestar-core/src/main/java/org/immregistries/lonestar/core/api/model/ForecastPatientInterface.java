@@ -8,6 +8,11 @@ import java.util.Date;
  * 
  * @author Nathan Bunker
  */
+/******************************************************************************/
+/* ForecastPatientInterface.java                                              */
+/*                                                                            */
+/* Defines the contract for forecast patient data and operations.             */
+/******************************************************************************/
 public interface ForecastPatientInterface {
 
   /**

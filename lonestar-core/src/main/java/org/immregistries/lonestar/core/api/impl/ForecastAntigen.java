@@ -6,6 +6,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/******************************************************************************/
+/* ForecastAntigen.java                                                       */
+/*                                                                            */
+/* Represents an antigen included in a vaccine forecast.                      */
+/******************************************************************************/
 public class ForecastAntigen implements Comparable<ForecastAntigen> {
   private String forecastCode = "";
   private String forecastLabel = "";
@@ -14,6 +19,9 @@ public class ForecastAntigen implements Comparable<ForecastAntigen> {
 
   // JDK 1.5 Override is not applicable to interfaces
   //@Override
+  /****************************************************************************/
+  /* Compares this value with another value to determine ordering.            */
+  /****************************************************************************/
   public int compareTo(ForecastAntigen o) {
     return this.getSortOrder() - o.getSortOrder();
   }
@@ -42,6 +50,9 @@ public class ForecastAntigen implements Comparable<ForecastAntigen> {
     this.sortOrder = sortOrder;
   }
 
+  /****************************************************************************/
+  /* Initializes forecast antigen state from the supplied values.             */
+  /****************************************************************************/
   private ForecastAntigen(String forecastCode, String forecastLabel, int sortOrder,
       String[] alternateNames) {
     this.forecastCode = forecastCode;
@@ -50,6 +61,9 @@ public class ForecastAntigen implements Comparable<ForecastAntigen> {
     this.alternateNames = alternateNames;
   }
 
+  /****************************************************************************/
+  /* Initializes forecast antigen state from the supplied values.             */
+  /****************************************************************************/
   private ForecastAntigen(String forecastCode, String forecastLabel, int sortOrder) {
     this.forecastCode = forecastCode;
     this.forecastLabel = forecastLabel;

@@ -1,12 +1,33 @@
 package org.immregistries.lonestar.fits;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
 
+/******************************************************************************/
+/* FitsComparison.java                                                        */
+/*                                                                            */
+/* Compares engine recommendations with expected FITS status and dates.       */
+/******************************************************************************/
 public final class FitsComparison {
+    /**************************************************************************/
+    /* Initializes fits comparison state from the supplied values.            */
+    /**************************************************************************/
     private FitsComparison() {
     }
 
+    /**************************************************************************/
+    /* Checks actual forecast output against the expected fixture values.     */
+    /**************************************************************************/
     public static void assertMatches(FitsTestCase fixture, FitsEngineRunner.Result result) {
+        List<String> differences = differences(fixture, result);
+        if (!differences.isEmpty()) {
+            throw new AssertionError(fixture.displayName() + ": " + String.join("; ", differences));
+        }
+    }
+
+    public static List<String> differences(FitsTestCase fixture, FitsEngineRunner.Result result) {
+        List<String> differences = new ArrayList<>();
         if (!"TCH-2018-08-24".equals(result.getScheduleName())) {
             throw new AssertionError(fixture.displayName() + ": unexpected schedule " + result.getScheduleName());
         }
@@ -19,16 +40,21 @@ public final class FitsComparison {
         for (FitsTestCase.ExpectedForecast expected : fixture.getExpectedForecasts()) {
             ImmunizationForecastDataBean actual = find(result, expected, cvxIndex);
             if (actual == null) {
-                throw new AssertionError(fixture.displayName() + ": no forecast matched CVX "
-                        + expected.getVaccineCvx());
+                differences.add("No forecast matched CVX " + expected.getVaccineCvx());
+                continue;
             }
-            assertField(fixture, "status", normalizeStatus(expected.getSerieStatus()),
+            String prefix = "CVX " + expected.getVaccineCvx() + " ";
+            compareField(differences, prefix + "status", normalizeStatus(expected.getSerieStatus()),
                     actual.getStatusDescriptionExternal());
-            assertField(fixture, "earliest", expected.getEarliestDate(), FitsDates.format(actual.getValid()));
-            assertField(fixture, "recommended", expected.getRecommendedDate(), FitsDates.format(actual.getDue()));
+            compareField(differences, prefix + "earliest", expected.getEarliestDate(), FitsDates.format(actual.getValid()));
+            compareField(differences, prefix + "recommended", expected.getRecommendedDate(), FitsDates.format(actual.getDue()));
         }
+        return differences;
     }
 
+    /**************************************************************************/
+    /* Finds a matching entry in the source data.                             */
+    /**************************************************************************/
     private static ImmunizationForecastDataBean find(FitsEngineRunner.Result result,
             FitsTestCase.ExpectedForecast expected, ScheduleCvxIndex cvxIndex) {
         for (ImmunizationForecastDataBean recommendation : result.getRecommendations()) {
@@ -45,6 +71,9 @@ public final class FitsComparison {
         return null;
     }
 
+    /**************************************************************************/
+    /* Normalizes status for this component.                                  */
+    /**************************************************************************/
     private static String normalizeStatus(String status) {
         if (status == null) {
             return null;
@@ -64,10 +93,12 @@ public final class FitsComparison {
         return status.replace('_', ' ');
     }
 
-    private static void assertField(FitsTestCase fixture, String field, String expected, String actual) {
+    /**************************************************************************/
+    /* Checks one forecast field and reports a descriptive mismatch.          */
+    /**************************************************************************/
+    private static void compareField(List<String> differences, String field, String expected, String actual) {
         if (expected != null && !expected.equalsIgnoreCase(actual)) {
-            throw new AssertionError(fixture.displayName() + ": expected " + field + "=" + expected
-                    + " but was " + actual);
+            differences.add(field + ": expected " + expected + ", actual " + actual);
         }
     }
 }

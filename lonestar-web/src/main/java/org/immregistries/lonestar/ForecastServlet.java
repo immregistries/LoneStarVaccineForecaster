@@ -26,6 +26,12 @@ import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 import org.immregistries.lonestar.core.server.ForecastReportPrinter;
 
+/******************************************************************************/
+/* ForecastServlet.java                                                       */
+/*                                                                            */
+/* Reads HTTP forecast parameters, invokes the engine, and formats the        */
+/* response.                                                                  */
+/******************************************************************************/
 public class ForecastServlet extends HttpServlet {
   // private static final String PARAM_VACCINE_MVX = "vaccineMvx";
   private static final String PARAM_VACCINE_CVX = "vaccineCvx";
@@ -58,12 +64,21 @@ public class ForecastServlet extends HttpServlet {
 
   protected static final String SCHEDULE_NAME_DEFAULT = "default";
 
+  /****************************************************************************/
+  /* Initializes resources required to handle requests.                       */
+  /****************************************************************************/
   @Override
   public void init() throws ServletException {
 
     super.init();
   }
 
+  /****************************************************************************/
+  /* ForecastServlet.java: ForecastInput                                      */
+  /*                                                                          */
+  /* Collects parsed patient, vaccination, date, and option fields for a web  */
+  /* request.                                                                 */
+  /****************************************************************************/
   protected static class ForecastInput {
     protected List<VaccinationDoseDataBean> doseList = null;
     protected PatientRecordDataBean patient = null;
@@ -74,6 +89,9 @@ public class ForecastServlet extends HttpServlet {
 
   }
 
+  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response.          */
+  /****************************************************************************/
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
@@ -129,6 +147,9 @@ public class ForecastServlet extends HttpServlet {
     }
   }
 
+  /****************************************************************************/
+  /* Writes an error response for a failed forecast request.                  */
+  /****************************************************************************/
   protected void handleException(HttpServletResponse resp, Exception e) throws IOException {
     resp.setContentType("text/html");
     resp.setStatus(500);
@@ -136,6 +157,8 @@ public class ForecastServlet extends HttpServlet {
     out.println("<!DOCTYPE html>");
     out.println("<html>");
     out.println("  <head>");
+    AppearanceServlet.writeHead(out, getServletContext().getContextPath());
+
     out.println("  </head>");
     out.println("  <body>");
     out.println("    <h1>Oops...</h1>");
@@ -150,11 +173,17 @@ public class ForecastServlet extends HttpServlet {
     out.close();
   }
 
+  /****************************************************************************/
+  /* Reads time period for this component.                                    */
+  /****************************************************************************/
   public TimePeriod readTimePeriod(HttpServletRequest req, String key) {
     String value = req.getParameter(key);
     return value == null || value.equals("") ? null : new TimePeriod(value);
   }
 
+  /****************************************************************************/
+  /* Reads boolean for this component.                                        */
+  /****************************************************************************/
   public boolean readBoolean(HttpServletRequest req, String key) {
     String value = req.getParameter(key);
     if (value == null || value.equals("")) {
@@ -168,6 +197,9 @@ public class ForecastServlet extends HttpServlet {
     return false;
   }
 
+  /****************************************************************************/
+  /* Reads and validates request fields into forecast input data.             */
+  /****************************************************************************/
   protected ForecastHandlerCore readRequest(HttpServletRequest req, ForecastInput forecastInput)
       throws ServletException {
 

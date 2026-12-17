@@ -6,6 +6,11 @@ import org.immregistries.lonestar.core.TraceList;
 import org.immregistries.lonestar.core.VaccineForecastDataBean;
 import org.immregistries.lonestar.core.model.Assumption;
 
+/******************************************************************************/
+/* MakeForecastStep.java                                                      */
+/*                                                                            */
+/* Builds a recommendation from the current schedule and timing constraints.  */
+/******************************************************************************/
 public class MakeForecastStep extends ActionStep {
   public static final String NAME = "Make Forecast";
 
@@ -14,12 +19,19 @@ public class MakeForecastStep extends ActionStep {
     return NAME;
   }
 
+  /****************************************************************************/
+  /* Builds a recommendation from the current schedule and timing             */
+  /* constraints. Returns the next workflow action.                           */
+  /****************************************************************************/
   @Override
   public String doAction(DataStore ds) throws Exception {
     addForecastRecommendations(ds);
     return FinishScheduleStep.NAME;
   }
 
+  /****************************************************************************/
+  /* Adds forecast recommendations for this component.                        */
+  /****************************************************************************/
   private void addForecastRecommendations(DataStore ds) {
     ds.log("Making recommendations");
     // if (ds.seasonStartThis != null && ds.seasonCompleted) {

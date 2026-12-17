@@ -16,10 +16,18 @@ import org.immregistries.lonestar.core.api.model.ForecastResponseInterface;
 import org.immregistries.lonestar.core.api.model.ForecastVaccinationInterface;
 import org.immregistries.lonestar.core.server.ForecastReportPrinter;
 
+/******************************************************************************/
+/* TestForecaster.java                                                        */
+/*                                                                            */
+/* Runs sample forecasts through the core API for manual inspection.          */
+/******************************************************************************/
 public class TestForecaster {
   // To run this simply:
   // 1. run: ant jar-dist
   // 2. from project directory, run: java -classpath deploy/lsv-forecaster.jar org.immregistries.lonestar.core.api.test.TestForecaster
+  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments.         */
+  /****************************************************************************/
   public static void main(String[] args) throws Exception {
     System.out.println("TCH Forecaster");
     System.out
@@ -225,6 +233,9 @@ public class TestForecaster {
 
   }
 
+  /****************************************************************************/
+  /* Runs a sample forecast and prints its recommendations and evaluations.   */
+  /****************************************************************************/
   public static void forecastAndPrintResults(ForecastHandlerInterface forecastHandler,
       ForecastRequestInterface request) throws Exception {
     SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");

@@ -3,6 +3,12 @@ package org.immregistries.lonestar.core.model;
 import java.util.HashMap;
 import java.util.Map;
 
+/******************************************************************************/
+/* Vaccines.java                                                              */
+/*                                                                            */
+/* Defines internal vaccine identifiers used by schedules and immunization    */
+/* records.                                                                   */
+/******************************************************************************/
 public class Vaccines {
 
   private Map<Integer, String> vaccineIdToCvx = new HashMap<Integer, String>();
@@ -13,10 +19,16 @@ public class Vaccines {
     cvxToVaccineId.put(cvxCode, vaccineId);
   }
 
+  /****************************************************************************/
+  /* Maps to cvx for this component.                                          */
+  /****************************************************************************/
   public String mapToCvx(int vaccineid) {
     return vaccineIdToCvx.get(vaccineid);
   }
 
+  /****************************************************************************/
+  /* Maps to vaccineid for this component.                                    */
+  /****************************************************************************/
   public Integer mapToVaccineid(String cvxCode) {
     return cvxToVaccineId.get(cvxCode);
   }
@@ -25,6 +37,9 @@ public class Vaccines {
     return cvxToVaccineId.containsKey(cvxCode);
   }
 
+  /****************************************************************************/
+  /* Initializes vaccines state from the supplied values.                     */
+  /****************************************************************************/
   public Vaccines() {
 
     setCvxToVaccineId(123, "115");

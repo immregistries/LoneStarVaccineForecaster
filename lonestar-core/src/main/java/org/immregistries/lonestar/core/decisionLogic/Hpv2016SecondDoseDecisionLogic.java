@@ -7,6 +7,11 @@ import org.immregistries.lonestar.core.logic.DataStore;
 import org.immregistries.lonestar.core.logic.Event;
 import org.immregistries.lonestar.core.logic.LookForDoseStep;
 
+/******************************************************************************/
+/* Hpv2016SecondDoseDecisionLogic.java                                        */
+/*                                                                            */
+/* Applies the HPV second-dose decision rules introduced in 2016.             */
+/******************************************************************************/
 public class Hpv2016SecondDoseDecisionLogic extends DecisionLogic {
 
   public static final String HPV_TWO_DOSE_SCHEDULE = "H2";
@@ -88,6 +93,9 @@ public class Hpv2016SecondDoseDecisionLogic extends DecisionLogic {
     return firstHpvDose.getImmList().get(0);
   }
 
+  /****************************************************************************/
+  /* Finds next hpv dose for this component.                                  */
+  /****************************************************************************/
   private ImmunizationInterface findNextHpvDose(DataStore ds) {
     // the event list holds all the shots being evaluated
     // ds.event has been pushed forward once and might hold an HPV shot
@@ -149,6 +157,9 @@ public class Hpv2016SecondDoseDecisionLogic extends DecisionLogic {
   //    return false;
   //  }
 
+  /****************************************************************************/
+  /* Initializes resources required to handle requests.                       */
+  /****************************************************************************/
   private void init(DataStore ds) {
     try {
       hpvValidVaccineIdList = ds.getForecast().convertToVaccineIds(HPV);

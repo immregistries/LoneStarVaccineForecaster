@@ -10,6 +10,12 @@ import org.immregistries.lonestar.core.ForecastSchedule;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.Schedule;
 import org.immregistries.lonestar.core.VaccineForecastManagerInterface;
 
+/******************************************************************************/
+/* VaccineForecastManager.java                                                */
+/*                                                                            */
+/* Loads schedule resources and provides engine configuration and vaccine     */
+/* metadata.                                                                  */
+/******************************************************************************/
 public class VaccineForecastManager implements VaccineForecastManagerInterface {
   private boolean initialized = false;
   private Map<String, List<Schedule>> indications = new HashMap<String, List<Schedule>>();
@@ -33,14 +39,23 @@ public class VaccineForecastManager implements VaccineForecastManagerInterface {
     this.forecastScheduleText = forecastScheduleText;
   }
 
+  /****************************************************************************/
+  /* Initializes vaccine forecast manager state from the supplied values.     */
+  /****************************************************************************/
   public VaccineForecastManager() throws Exception {
     // default;
   }
 
+  /****************************************************************************/
+  /* Initializes vaccine forecast manager state from the supplied values.     */
+  /****************************************************************************/
   public VaccineForecastManager(String forecastScheduleLocation) throws Exception {
     this.forecastScheduleLocation = forecastScheduleLocation;
   }
 
+  /****************************************************************************/
+  /* Restores the component to its initial state.                             */
+  /****************************************************************************/
   public void reset() {
     initialized = false;
     indications = new HashMap<String, List<Schedule>>();
@@ -81,6 +96,9 @@ public class VaccineForecastManager implements VaccineForecastManagerInterface {
 
   private static HashMap<Integer, String> vaccineIdToLabelMap = null;
 
+  /****************************************************************************/
+  /* Initializes resources required to handle requests.                       */
+  /****************************************************************************/
   public void init() throws Exception {
     if (!initialized) {
       if (forecastScheduleText != null) {
@@ -93,6 +111,9 @@ public class VaccineForecastManager implements VaccineForecastManagerInterface {
     initVaccineIdToLabelMap();
   }
 
+  /****************************************************************************/
+  /* Initializes vaccine id to label map for this component.                  */
+  /****************************************************************************/
   private void initVaccineIdToLabelMap() throws Exception {
     if (vaccineIdToLabelMap == null) {
       try {
@@ -114,6 +135,9 @@ public class VaccineForecastManager implements VaccineForecastManagerInterface {
     }
   }
 
+  /****************************************************************************/
+  /* Initializes from resource for this component.                            */
+  /****************************************************************************/
   private void initFromResource() throws Exception {
     forecastSchedule = new ForecastSchedule();
     InputStream is = VaccineForecastManager.class.getResourceAsStream(forecastScheduleLocation);
@@ -123,6 +147,9 @@ public class VaccineForecastManager implements VaccineForecastManagerInterface {
     forecastSchedule.init(is, this);
   }
 
+  /****************************************************************************/
+  /* Initializes from text for this component.                                */
+  /****************************************************************************/
   private void initFromText() throws Exception {
     forecastSchedule = new ForecastSchedule();
     InputStream is = VaccineForecastManager.class.getResourceAsStream(forecastScheduleLocation);

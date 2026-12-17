@@ -9,6 +9,11 @@ import java.util.List;
  * 
  * @author Nathan Bunker
  */
+/******************************************************************************/
+/* ForecastResponseInterface.java                                             */
+/*                                                                            */
+/* Defines the contract for forecast response data and operations.            */
+/******************************************************************************/
 public interface ForecastResponseInterface {
   /**
    * A human readable description of the evaluation schedule used. This

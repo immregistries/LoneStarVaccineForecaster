@@ -9,6 +9,11 @@ import java.util.Date;
  * 
  * @author Nathan Bunker
  */
+/******************************************************************************/
+/* ForecastRecommendationInterface.java                                       */
+/*                                                                            */
+/* Defines the contract for forecast recommendation data and operations.      */
+/******************************************************************************/
 public interface ForecastRecommendationInterface {
   /**
    * A human readable label for this recommendation (for example 'DTaP')

@@ -1,0 +1,42 @@
+name: Refresh CDC test cases
+
+on:
+  schedule:
+    # Monday at 07:00 America/Phoenix (14:00 UTC).
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cdc-test-case-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Test the CDC importer
+        run: python -m unittest discover -s tools -p test_update_cdc_test_cases.py
+      - name: Download and import current CDC workbooks
+        run: python tools/update_cdc_test_cases.py
+      - name: Commit changed CDC cases
+        shell: bash
+        run: |
+          git add -- lonestar-test-support/src/test/resources/fits/cdc/cases.json
+          if git diff --cached --quiet; then
+            echo "CDC test cases are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh CDC CDSi test cases"
+          git push

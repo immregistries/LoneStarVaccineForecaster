@@ -40,6 +40,11 @@ import ca.uhn.fhir.rest.server.exceptions.BaseServerResponseException;
 import ca.uhn.fhir.rest.server.exceptions.UnclassifiedServerFailureException;
 import ca.uhn.fhir.rest.server.exceptions.UnprocessableEntityException;
 
+/******************************************************************************/
+/* ImmDSForecastProvider.java                                                 */
+/*                                                                            */
+/* Implements the FHIR R4 immunization decision support forecast operation.   */
+/******************************************************************************/
 public class ImmDSForecastProvider {
 
         private static final String IR_STATUS_DUE = "due";
@@ -130,6 +135,10 @@ public class ImmDSForecastProvider {
                                 new Coding[] { DISEASE_MENINGOCOCCAL_INFECTIOUS_DISEASE });
         }
 
+        /**********************************************************************/
+        /* Converts FHIR inputs into a forecast and returns evaluations and   */
+        /* recommendations.                                                   */
+        /**********************************************************************/
         @Operation(global = true, idempotent = true, name = "$immds-forecast")
         public Parameters ImmDSForecastOperation(
                         @OperationParam(name = "assessmentDate") DateParam assessmentDate,
@@ -300,6 +309,9 @@ public class ImmDSForecastProvider {
                 }
         }
 
+        /**********************************************************************/
+        /* Adds date criterion for this component.                            */
+        /**********************************************************************/
         private void addDateCriterion(ImmunizationRecommendationRecommendationComponent comp,
                         String dcCode, String dcLabel, Date date) {
                 if (date != null) {
@@ -312,6 +324,10 @@ public class ImmDSForecastProvider {
                 }
         }
 
+        /**********************************************************************/
+        /* Converts an immunization resource into the internal vaccination    */
+        /* model.                                                             */
+        /**********************************************************************/
         private void readImmunization(List<Immunization> immunizationList,
                         List<ImmunizationInterface> imms, Map<String, CvxCode> cvxToVaccineIdMap) {
                 int vaccCount = 0;
@@ -371,6 +387,9 @@ public class ImmDSForecastProvider {
                 }
         }
 
+        /**********************************************************************/
+        /* Converts patient resource data into the internal patient model.    */
+        /**********************************************************************/
         private void readPatient(Patient patient, PatientRecordDataBean patientRecord) {
                 if (patient.getBirthDate() == null) {
                         throw new UnprocessableEntityException("Patient birth date was not specified");

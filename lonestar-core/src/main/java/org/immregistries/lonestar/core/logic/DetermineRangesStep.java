@@ -6,6 +6,11 @@ import org.immregistries.lonestar.core.TimePeriod;
 import org.immregistries.lonestar.core.VaccineForecastDataBean;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.Contraindicate;
 
+/******************************************************************************/
+/* DetermineRangesStep.java                                                   */
+/*                                                                            */
+/* Calculates applicable age and interval ranges for a schedule dose.         */
+/******************************************************************************/
 public class DetermineRangesStep extends ActionStep {
   public static final String NAME = "Determine Ranges";
 
@@ -14,6 +19,10 @@ public class DetermineRangesStep extends ActionStep {
     return NAME;
   }
 
+  /****************************************************************************/
+  /* Calculates applicable age and interval ranges for a schedule dose.       */
+  /* Returns the next workflow action.                                        */
+  /****************************************************************************/
   @Override
   public String doAction(DataStore ds) throws Exception {
     ds.log("Determine Ranges");
@@ -24,6 +33,9 @@ public class DetermineRangesStep extends ActionStep {
     return ChooseIndicatorStep.NAME;
   }
 
+  /****************************************************************************/
+  /* Calculates age and interval boundaries for the current schedule dose.    */
+  /****************************************************************************/
   protected static void determineRanges(DataStore ds) {
     ds.whenValidText = "";
     ds.blackOutDates = new ArrayList<BlackOut>();
@@ -348,6 +360,9 @@ public class DetermineRangesStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Determines whether grace-period rules should apply to the evaluation.    */
+  /****************************************************************************/
   private static boolean notIgnoreGracePeriod(DataStore ds, TimePeriod validGrace) {
     boolean ignoreGrace = ds.getForecastOptions() != null
         && ds.getForecastOptions().isIgnoreFourDayGrace() && validGrace.isFourDay();

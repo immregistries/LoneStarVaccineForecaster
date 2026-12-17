@@ -4,6 +4,11 @@ import java.util.List;
 import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.logic.DataStore;
 
+/******************************************************************************/
+/* MenB2017TwoDoseStateDecisionLogic.java                                     */
+/*                                                                            */
+/* Evaluates the two-dose meningococcal B schedule using the 2017 rules.      */
+/******************************************************************************/
 public class MenB2017TwoDoseStateDecisionLogic extends MenB2017DecisionLogic {
 
   /**

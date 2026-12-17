@@ -12,6 +12,12 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 /** Offline CVX and forecast-series index derived from the bundled schedule. */
+/******************************************************************************/
+/* ScheduleCvxIndex.java                                                      */
+/*                                                                            */
+/* Derives offline CVX mappings and forecast series matches from schedule     */
+/* XML.                                                                       */
+/******************************************************************************/
 final class ScheduleCvxIndex {
     private static ScheduleCvxIndex instance;
 
@@ -25,6 +31,9 @@ final class ScheduleCvxIndex {
         return instance;
     }
 
+    /**************************************************************************/
+    /* Initializes schedule cvx index state from the supplied values.         */
+    /**************************************************************************/
     private ScheduleCvxIndex() throws Exception {
         InputStream input = ScheduleCvxIndex.class.getClassLoader().getResourceAsStream("ForecastSchedule.xml");
         if (input == null) {
@@ -64,6 +73,9 @@ final class ScheduleCvxIndex {
         }
     }
 
+    /**************************************************************************/
+    /* Resolves a CVX code to an internal vaccine identifier.                 */
+    /**************************************************************************/
     int vaccineId(String cvx) {
         Integer vaccineId = vaccineIds.get(normalize(cvx));
         if (vaccineId == null) {
@@ -72,11 +84,17 @@ final class ScheduleCvxIndex {
         return vaccineId.intValue();
     }
 
+    /**************************************************************************/
+    /* Checks whether a recommendation matches the expected forecast series.  */
+    /**************************************************************************/
     boolean matchesForecast(String cvx, String forecastName) {
         List<String> names = forecastNames.get(normalize(cvx));
         return names != null && names.contains(forecastName);
     }
 
+    /**************************************************************************/
+    /* Normalizes text for comparison.                                        */
+    /**************************************************************************/
     private static String normalize(String value) {
         if (value == null) {
             return null;

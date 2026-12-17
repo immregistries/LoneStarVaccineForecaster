@@ -4,6 +4,11 @@ import java.util.Date;
 import org.immregistries.lonestar.core.ImmunizationInterface;
 import org.immregistries.lonestar.core.Transition;
 
+/******************************************************************************/
+/* TransitionEvent.java                                                       */
+/*                                                                            */
+/* Represents an event that can trigger a change of vaccine schedule.         */
+/******************************************************************************/
 public class TransitionEvent implements ImmunizationInterface {
   private Date date = null;
   private int vaccineId = 0;
@@ -23,6 +28,9 @@ public class TransitionEvent implements ImmunizationInterface {
     return false;
   }
 
+  /****************************************************************************/
+  /* Initializes transition event state from the supplied values.             */
+  /****************************************************************************/
   public TransitionEvent(Date date, Transition transition) {
     this.date = date;
     this.vaccineId = transition.getVaccineId();

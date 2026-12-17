@@ -4,6 +4,12 @@
 
 Normal build regression gate:
 
+Every frozen fixture executes. The reviewed baseline and cases with
+`testPlanId` equal to `local` are required to pass. Other mismatches are recorded
+as exploratory results and reported as skipped JUnit tests. The interactive
+overview and case details are written to
+`lonestar-test-support/target/fits-report/index.html` on each completed run.
+
 ```powershell
 mvn test
 ```

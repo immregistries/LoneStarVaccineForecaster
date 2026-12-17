@@ -16,8 +16,18 @@ import org.immregistries.lonestar.core.api.impl.CvxCode;
 import org.immregistries.lonestar.core.api.impl.ForecastHandler;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 
+/******************************************************************************/
+/* ListCodes.java                                                             */
+/*                                                                            */
+/* Prints supported vaccine codes using the core API.                         */
+/******************************************************************************/
 public class ListCodes {
 
+  /****************************************************************************/
+  /* ListCodes.java: Format                                                   */
+  /*                                                                          */
+  /* Enumerates the supported code-list output formats.                       */
+  /****************************************************************************/
   public static enum Format {
     SPACED,
     STANDARD
@@ -25,6 +35,9 @@ public class ListCodes {
 
   // java -classpath deploy/lsv-forecaster.jar
   // org.immregistries.lonestar.core.api.test.ListCodes
+  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments.         */
+  /****************************************************************************/
   public static void main(String[] args) throws Exception {
 
     PrintStream out = System.out;
@@ -57,6 +70,9 @@ public class ListCodes {
     this.forecastCodeList = forecastCodeList;
   }
 
+  /****************************************************************************/
+  /* Initializes list codes state from the supplied values.                   */
+  /****************************************************************************/
   public ListCodes() throws Exception {
     Map<String, CvxCode> cvxToVaccineIdMap = ForecastHandler.getCvxToVaccineIdMap();
     VaccineForecastManager vaccineForecastManager = new VaccineForecastManager();
@@ -65,6 +81,9 @@ public class ListCodes {
     Collections.sort(cvxCodeList, new Comparator<CvxCode>() {
       // JDK 1.5 Override is not applicable to interfaces
       // Override
+      /************************************************************************/
+      /* Compares expected and actual values and records differences.         */
+      /************************************************************************/
       public int compare(CvxCode o1, CvxCode o2) {
         return o1.getCvxLabel().compareTo(o2.getCvxLabel());
       }
@@ -133,6 +152,9 @@ public class ListCodes {
 
   }
 
+  /****************************************************************************/
+  /* Prints codes for this component.                                         */
+  /****************************************************************************/
   public void printCodes(Format format, PrintStream out) throws Exception {
 
     if (format == Format.SPACED) {
@@ -221,6 +243,9 @@ public class ListCodes {
     }
   }
 
+  /****************************************************************************/
+  /* Pads or truncates text to the requested field width.                     */
+  /****************************************************************************/
   private static String pad(String s, int size) {
     if (s.length() > size) {
       return s.substring(0, size);

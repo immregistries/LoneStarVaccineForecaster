@@ -12,6 +12,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.immregistries.lonestar.core.api.impl.CvxCode;
 import org.immregistries.lonestar.core.api.test.ListCodes;
 
+/******************************************************************************/
+/* ListCodesServlet.java                                                      */
+/*                                                                            */
+/* Displays vaccine code mappings supported by the forecaster.                */
+/******************************************************************************/
 public class ListCodesServlet extends HttpServlet {
 
   private static Map<String, String> scheduleNameMap = new HashMap<String, String>();
@@ -39,6 +44,9 @@ public class ListCodesServlet extends HttpServlet {
     scheduleNameMap.put("Covid", "Covid");
   }
 
+  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response.          */
+  /****************************************************************************/
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
@@ -50,6 +58,8 @@ public class ListCodesServlet extends HttpServlet {
     out.println("  <head>");
     out.println("    <title>Forecaster Codes</title>");
     out.println("    <link rel=\"stylesheet\" type=\"text/css\" href=\"index.css\" />");
+    AppearanceServlet.writeHead(out, getServletContext().getContextPath());
+
     out.println("  </head>");
     out.println("  <body>");
     ListCodes listCodes;

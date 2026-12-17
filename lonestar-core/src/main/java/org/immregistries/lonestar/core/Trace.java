@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.Schedule;
 
+/******************************************************************************/
+/* Trace.java                                                                 */
+/*                                                                            */
+/* Records an explanation of an engine action during schedule evaluation.     */
+/******************************************************************************/
 public class Trace {
   private boolean complete = false;
   private boolean finished = false;

@@ -6,6 +6,12 @@ import org.immregistries.lonestar.core.DecisionProcessFormat;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
 import org.immregistries.lonestar.core.TimePeriod;
 
+/******************************************************************************/
+/* ForecastOptions.java                                                       */
+/*                                                                            */
+/* Controls grace periods, seasonal timing, explanations, and recommendation  */
+/* options.                                                                   */
+/******************************************************************************/
 public class ForecastOptions {
 
   private TimePeriod fluSeasonDue = null;

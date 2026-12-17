@@ -1,5 +1,10 @@
 package org.immregistries.lonestar.core.api.model;
 
+/******************************************************************************/
+/* ForecastHandlerInterface.java                                              */
+/*                                                                            */
+/* Defines the contract for forecast handler data and operations.             */
+/******************************************************************************/
 public interface ForecastHandlerInterface {
 
   /**
@@ -11,6 +16,10 @@ public interface ForecastHandlerInterface {
    * @return
    * @throws Exception
    */
+  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and  */
+  /* dose details.                                                            */
+  /****************************************************************************/
   public ForecastResponseInterface forecast(ForecastRequestInterface forecastRequest)
       throws Exception;
 }

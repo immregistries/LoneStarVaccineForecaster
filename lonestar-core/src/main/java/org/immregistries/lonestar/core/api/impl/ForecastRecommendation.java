@@ -3,6 +3,11 @@ package org.immregistries.lonestar.core.api.impl;
 import java.util.Date;
 import org.immregistries.lonestar.core.api.model.ForecastRecommendationInterface;
 
+/******************************************************************************/
+/* ForecastRecommendation.java                                                */
+/*                                                                            */
+/* Exposes forecast dates, status, vaccine codes, and decision explanations.  */
+/******************************************************************************/
 public class ForecastRecommendation implements ForecastRecommendationInterface {
 
   private String displayLabel = "";

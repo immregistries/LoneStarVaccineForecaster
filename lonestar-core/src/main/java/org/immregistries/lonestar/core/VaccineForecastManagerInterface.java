@@ -4,6 +4,11 @@ import java.util.List;
 import java.util.Map;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.Schedule;
 
+/******************************************************************************/
+/* VaccineForecastManagerInterface.java                                       */
+/*                                                                            */
+/* Defines access to schedules, vaccine labels, and engine configuration.     */
+/******************************************************************************/
 public interface VaccineForecastManagerInterface {
 
   public Map<String, List<Schedule>> getIndicationsMap();
@@ -16,6 +21,9 @@ public interface VaccineForecastManagerInterface {
 
   public ForecastSchedule getForecastSchedule();
 
+  /****************************************************************************/
+  /* Initializes resources required to handle requests.                       */
+  /****************************************************************************/
   public void init() throws Exception;
 
 }

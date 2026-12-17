@@ -9,9 +9,17 @@ import java.util.List;
 import java.util.Set;
 
 /** The reviewed FITS cases that must continue to pass in ordinary builds. */
+/******************************************************************************/
+/* FitsPassBaseline.java                                                      */
+/*                                                                            */
+/* Records and checks the set of FITS cases expected to keep passing.         */
+/******************************************************************************/
 public final class FitsPassBaseline {
     private List<CaseIdentity> requiredPassingCases = new ArrayList<CaseIdentity>();
 
+    /**************************************************************************/
+    /* Loads data from the supplied source.                                   */
+    /**************************************************************************/
     public static FitsPassBaseline load() throws Exception {
         InputStream input = FitsPassBaseline.class.getClassLoader().getResourceAsStream("fits/pass-baseline.json");
         if (input == null) {
@@ -36,6 +44,9 @@ public final class FitsPassBaseline {
         return requiredPassingCases;
     }
 
+    /**************************************************************************/
+    /* Checks whether the collection contains the supplied value.             */
+    /**************************************************************************/
     public boolean contains(FitsTestCase fixture) {
         return identities().contains(CaseIdentity.from(fixture));
     }
@@ -44,15 +55,26 @@ public final class FitsPassBaseline {
         this.requiredPassingCases = requiredPassingCases;
     }
 
+    /**************************************************************************/
+    /* Collects fixture identities for baseline comparison.                   */
+    /**************************************************************************/
     public Set<CaseIdentity> identities() {
         return new HashSet<CaseIdentity>(requiredPassingCases);
     }
 
+    /**************************************************************************/
+    /* FitsPassBaseline.java: CaseIdentity                                    */
+    /*                                                                        */
+    /* Identifies a frozen fixture case in the passing regression baseline.   */
+    /**************************************************************************/
     public static final class CaseIdentity implements Comparable<CaseIdentity> {
         private String testPlanId;
         private String groupName;
         private String uid;
 
+        /**********************************************************************/
+        /* Constructs a value from the supplied source data.                  */
+        /**********************************************************************/
         public static CaseIdentity from(FitsTestCase fixture) {
             CaseIdentity identity = new CaseIdentity();
             identity.testPlanId = fixture.getTestPlanId();
@@ -73,24 +95,39 @@ public final class FitsPassBaseline {
             return uid;
         }
 
+        /**********************************************************************/
+        /* Compares this value with another value to determine ordering.      */
+        /**********************************************************************/
         public int compareTo(CaseIdentity other) {
             return key().compareTo(other.key());
         }
 
+        /**********************************************************************/
+        /* Checks whether the supplied object represents the same value.      */
+        /**********************************************************************/
         @Override
         public boolean equals(Object value) {
             return value instanceof CaseIdentity && key().equals(((CaseIdentity) value).key());
         }
 
+        /**********************************************************************/
+        /* Computes a hash code for value-based comparisons.                  */
+        /**********************************************************************/
         @Override
         public int hashCode() {
             return key().hashCode();
         }
 
+        /**********************************************************************/
+        /* Builds a stable lookup key.                                        */
+        /**********************************************************************/
         private String key() {
             return value(testPlanId) + "\n" + value(groupName) + "\n" + value(uid);
         }
 
+        /**********************************************************************/
+        /* Returns the represented value.                                     */
+        /**********************************************************************/
         private static String value(String value) {
             return value == null ? "" : value;
         }

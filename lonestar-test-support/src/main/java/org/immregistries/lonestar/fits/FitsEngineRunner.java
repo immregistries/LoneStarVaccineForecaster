@@ -15,11 +15,35 @@ import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
+/******************************************************************************/
+/* FitsEngineRunner.java                                                      */
+/*                                                                            */
+/* Converts frozen FITS cases into engine inputs and captures forecast        */
+/* results.                                                                   */
+/******************************************************************************/
 public final class FitsEngineRunner {
+    /**************************************************************************/
+    /* Initializes fits engine runner state from the supplied values.         */
+    /**************************************************************************/
     private FitsEngineRunner() {
     }
 
+    /**************************************************************************/
+    /* Executes the work assigned to this thread.                             */
+    /**************************************************************************/
     public static Result run(FitsTestCase fixture) throws Exception {
+        return run(fixture, null);
+    }
+
+    /** Runs against an isolated schedule without changing application configuration. */
+    public static Result run(FitsTestCase fixture, String scheduleXml) throws Exception {
+        if (fixture.getUnsupportedReason() != null) {
+            throw new UnsupportedOperationException(fixture.getUnsupportedReason());
+        }
+        if (!fixture.getObservations().isEmpty()) {
+            throw new UnsupportedOperationException("Patient observations require a CDC observation-to-engine adapter: "
+                    + fixture.getObservations());
+        }
         PatientRecordDataBean patient = new PatientRecordDataBean();
         patient.setDob(new DateTime(FitsDates.parse(fixture.getBirthDate())));
         patient.setSex(fixture.getPatientSex() == null ? "F" : fixture.getPatientSex());
@@ -38,18 +62,28 @@ public final class FitsEngineRunner {
         }
         List<VaccinationDoseDataBean> evaluations = new ArrayList<VaccinationDoseDataBean>();
         List<ImmunizationForecastDataBean> recommendations = new ArrayList<ImmunizationForecastDataBean>();
-        String scheduleName = new ForecastHandlerCore(new VaccineForecastManager()).forecast(evaluations, patient,
+        VaccineForecastManager manager = new VaccineForecastManager();
+        if (scheduleXml != null) manager.setForecastScheduleText(scheduleXml);
+        String scheduleName = new ForecastHandlerCore(manager).forecast(evaluations, patient,
                 immunizations, new DateTime(FitsDates.parse(fixture.getEvalDate())),
                 new HashMap<String, List<Trace>>(), recommendations, new ForecastOptions());
         ForecastHandlerCore.sort(recommendations);
         return new Result(scheduleName, recommendations, evaluations);
     }
 
+    /**************************************************************************/
+    /* FitsEngineRunner.java: Result                                          */
+    /*                                                                        */
+    /* Holds recommendations returned by a FITS engine invocation.            */
+    /**************************************************************************/
     public static final class Result {
         private final String scheduleName;
         private final List<ImmunizationForecastDataBean> recommendations;
         private final List<VaccinationDoseDataBean> evaluations;
 
+        /**********************************************************************/
+        /* Initializes result state from the supplied values.                 */
+        /**********************************************************************/
         Result(String scheduleName, List<ImmunizationForecastDataBean> recommendations,
                 List<VaccinationDoseDataBean> evaluations) {
             this.scheduleName = scheduleName;

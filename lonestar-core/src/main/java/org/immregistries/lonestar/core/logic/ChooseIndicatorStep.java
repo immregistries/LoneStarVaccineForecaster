@@ -1,6 +1,11 @@
 package org.immregistries.lonestar.core.logic;
 
 
+/******************************************************************************/
+/* ChooseIndicatorStep.java                                                   */
+/*                                                                            */
+/* Selects the applicable indication for the current schedule state.          */
+/******************************************************************************/
 public class ChooseIndicatorStep extends ActionStep {
   public static final String NAME = "Choose Indicator";
 
@@ -9,6 +14,10 @@ public class ChooseIndicatorStep extends ActionStep {
     return NAME;
   }
 
+  /****************************************************************************/
+  /* Selects the applicable indication for the current schedule state.        */
+  /* Returns the next workflow action.                                        */
+  /****************************************************************************/
   @Override
   public String doAction(DataStore ds) throws Exception {
     ds.log("Choose Indicator Step");

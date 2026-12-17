@@ -7,6 +7,11 @@ import org.immregistries.codebase.client.CodeMap;
 import org.immregistries.codebase.client.generated.Code;
 import org.immregistries.codebase.client.reference.CodesetType;
 
+/******************************************************************************/
+/* CvxCodes.java                                                              */
+/*                                                                            */
+/* Loads and provides access to CVX vaccine code mappings.                    */
+/******************************************************************************/
 public class CvxCodes {
   public static Map<String, CvxCode> getCvxToCvxCodeMap() throws Exception {
     Map<String, CvxCode> cvxToVaccineIdMap = null;

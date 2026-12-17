@@ -27,6 +27,12 @@ import org.immregistries.lonestar.core.VaccineForecastManagerInterface;
 import org.immregistries.lonestar.core.api.impl.ForecastOptions;
 import org.immregistries.lonestar.core.model.Assumption;
 
+/******************************************************************************/
+/* DataStore.java                                                             */
+/*                                                                            */
+/* Holds patient data, schedule state, evaluations, and results shared by     */
+/* action steps.                                                              */
+/******************************************************************************/
 public class DataStore {
 
   public static final TimePeriod NO_GRACE_PERIOD = new TimePeriod("");
@@ -115,6 +121,9 @@ public class DataStore {
     this.forecastOptions = forecastOptions;
   }
 
+  /****************************************************************************/
+  /* Initializes data store state from the supplied values.                   */
+  /****************************************************************************/
   public DataStore(VaccineForecastManagerInterface forecastManager) {
     this.forecastManager = forecastManager;
   }
@@ -291,6 +300,9 @@ public class DataStore {
     return previousEventWasContra;
   }
 
+  /****************************************************************************/
+  /* Records a diagnostic message.                                            */
+  /****************************************************************************/
   public void log(String s) {
     if (s != null && detailLog != null) {
       detailLog.append(s);
@@ -454,6 +466,9 @@ public class DataStore {
     this.vaccinations = new ArrayList<ImmunizationInterface>(vaccList);
     vaccList = new ArrayList<ImmunizationInterface>(vaccList);
     Collections.sort(vaccList, new Comparator<ImmunizationInterface>() {
+      /************************************************************************/
+      /* Compares expected and actual values and records differences.         */
+      /************************************************************************/
       public int compare(ImmunizationInterface imm1, ImmunizationInterface imm2) {
         return imm1.getDateOfShot().compareTo(imm2.getDateOfShot());
       }

@@ -12,6 +12,22 @@
   <packaging>war</packaging>
   <dependencies>
     <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-core</artifactId>
+      <version>10.1.61</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.immregistries</groupId>
+      <artifactId>lonestar-test-support</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <groupId>org.immregistries</groupId>
       <artifactId>lonestar-core</artifactId>
       <version>${project.version}</version>

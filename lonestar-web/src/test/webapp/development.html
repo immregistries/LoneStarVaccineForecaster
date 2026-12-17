@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Development workspace · LoneStar</title>
+    <link rel="stylesheet" href="appearance/theme.css">
+    <script src="appearance/theme.js"></script>
+    <link rel="stylesheet" href="test-cases.css">
+    <style>.development-home .panel { margin-bottom: 16px; } .development-home h2 + p { margin-top: 14px; }</style>
+</head>
+<body class="workspace-page test-runner development-home"><div class="workspace">
+    <aside class="workspace-sidebar">
+        <a class="workspace-brand" href="development.html"><img class="brand-logo" src="appearance/logo.png" alt="Bunker Software Group" data-logo-theme="light"><img class="brand-logo" src="appearance/logo-dark.png" alt="Bunker Software Group" data-logo-theme="dark"><span>LoneStar</span></a>
+        <nav class="workspace-nav" aria-label="Development navigation">
+            <a href="development.html" aria-current="page">Development workspace</a>
+            <a href="test-cases.html">Test dashboard</a>
+            <a href="schedule-workbench.html">XML workbench</a>
+            <a href="index.html">Home</a>
+        </nav>
+        <div class="sidebar-footer"><button class="theme-toggle" data-theme-toggle type="button">Dark mode</button></div>
+    </aside>
+    <main>
+        <header class="page-heading"><div><h1>Development workspace</h1><p>Edit schedule XML and test patient outcomes on one local server.</p></div></header>
+        <section class="panel">
+            <h2><a href="test-cases.html">Test dashboard</a></h2>
+            <p>Choose cases, run regression checks, and inspect reports. Each new run reads the saved, generated schedule from disk.</p>
+        </section>
+        <section class="panel">
+            <h2>XML workbench</h2>
+            <p><a href="schedule-workbench.html?group=varicella">Edit Varicella</a> · <a href="schedule-workbench.html?group=hepb">Edit HepB</a></p>
+            <p>Edit a draft, validate it, compare outcomes, then save and regenerate. Drafts stay in the editor until saved.</p>
+        </section>
+        <section class="panel">
+            <h2>Edit → compare → save → test</h2>
+            <p>After saving in the workbench, open the test dashboard and start a new run. No rebuild or restart is needed for dashboard runs. Existing reports keep their previous results.</p>
+            <p>For other vaccine groups, edit files in <code>lonestar-core/src/main/schedules</code> and run the generation command in <code>docs/schedule-workflow.md</code> before testing.</p>
+            <p>The <a href="forecast.html">Forecast</a> and <a href="test.html">Test</a> pages use the startup schedule; restart the launcher to refresh those pages.</p>
+        </section>
+    </main>
+</div></body></html>

@@ -3,6 +3,11 @@ package org.immregistries.lonestar.core.logic;
 import org.immregistries.lonestar.core.DateTime;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 
+/******************************************************************************/
+/* BlackOut.java                                                              */
+/*                                                                            */
+/* Represents a date interval excluded from vaccine administration timing.    */
+/******************************************************************************/
 public class BlackOut {
   private DateTime startBlackOut = null;
   private DateTime endBlackOut = null;

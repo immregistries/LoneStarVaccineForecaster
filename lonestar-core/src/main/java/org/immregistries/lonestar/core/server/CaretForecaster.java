@@ -26,6 +26,12 @@ import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.ImmunizationMDA;
 
+/******************************************************************************/
+/* CaretForecaster.java                                                       */
+/*                                                                            */
+/* Translates caret-delimited requests and responses for the legacy           */
+/* forecasting interface.                                                     */
+/******************************************************************************/
 public class CaretForecaster {
 
   private static final String SECTION_SEPARATOR = "~~~";
@@ -474,6 +480,9 @@ public class CaretForecaster {
     return detailLog;
   }
 
+  /****************************************************************************/
+  /* Initializes caret forecaster state from the supplied values.             */
+  /****************************************************************************/
   public CaretForecaster(String request) throws Exception {
     this.request = request;
 
@@ -515,6 +524,9 @@ public class CaretForecaster {
 
   }
 
+  /****************************************************************************/
+  /* Extracts the next delimited section from the request text.               */
+  /****************************************************************************/
   public String chopRequest(String request, int i) {
     i = i + 3;
     if (i < request.length()) {
@@ -525,6 +537,9 @@ public class CaretForecaster {
     return request;
   }
 
+  /****************************************************************************/
+  /* Parses section for this component.                                       */
+  /****************************************************************************/
   public void parseSection(List<String> fieldList, String request) {
     StringBuilder sb = new StringBuilder();
     for (char c : request.toCharArray()) {
@@ -545,6 +560,10 @@ public class CaretForecaster {
 
   }
 
+  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and  */
+  /* dose details.                                                            */
+  /****************************************************************************/
   public String forecast(VaccineForecastManager vaccineForecastManager,
       Map<String, Integer> cvxToVaccineIdMap) throws Exception {
 
@@ -1019,6 +1038,9 @@ public class CaretForecaster {
     return errorCode + "&&&" + response.toString() + "&&&" + description;
   }
 
+  /****************************************************************************/
+  /* Resolves the configured duration into a schedule timing constraint.      */
+  /****************************************************************************/
   private TimePeriod determineTimePeriod(TimePeriod tp, String startDateString,
       boolean subtractDay) {
     int pos2 = startDateString.indexOf("/");
@@ -1043,6 +1065,9 @@ public class CaretForecaster {
     return tp;
   }
 
+  /****************************************************************************/
+  /* Determines if adult when dose given for this component.                  */
+  /****************************************************************************/
   public boolean determineIfAdultWhenDoseGiven(Date dateOfBirth, Date doseAdminDate) {
     Calendar eighteenYears = Calendar.getInstance();
     eighteenYears.setTime(dateOfBirth);
@@ -1050,6 +1075,9 @@ public class CaretForecaster {
     return !eighteenYears.getTime().after(doseAdminDate);
   }
 
+  /****************************************************************************/
+  /* Adjusts hepatitis A results after evaluating the available schedules.    */
+  /****************************************************************************/
   public String cleanupHepA(boolean adultRecord, String cvxCode) {
     if (adultRecord) {
       // force all Hep A's to be adult
@@ -1083,6 +1111,10 @@ public class CaretForecaster {
     }
   }
 
+  /****************************************************************************/
+  /* Removes excluded forecast groups and handles their combination-vaccine   */
+  /* results.                                                                 */
+  /****************************************************************************/
   public boolean filter(Set<String> filterSet,
       List<ImmunizationForecastDataBean> forecastListDueTodayAdd,
       Iterator<ImmunizationForecastDataBean> it, ImmunizationForecastDataBean forecastResult) {
@@ -1137,6 +1169,9 @@ public class CaretForecaster {
     return false;
   }
 
+  /****************************************************************************/
+  /* Creates forecast copy for this component.                                */
+  /****************************************************************************/
   public ImmunizationForecastDataBean createForecastCopy(
       ImmunizationForecastDataBean forecastResult) {
     ImmunizationForecastDataBean forecastResultAdd = new ImmunizationForecastDataBean();
@@ -1160,16 +1195,25 @@ public class CaretForecaster {
     return forecastResultAdd;
   }
 
+  /****************************************************************************/
+  /* Returns the completion flag for the requested forecast series.           */
+  /****************************************************************************/
   public String c(Set<String> notCompleted, String forecastName) {
     return notCompleted.contains(forecastName) ? "0" : "1";
   }
 
   private SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
 
+  /****************************************************************************/
+  /* Formats a date value for output.                                         */
+  /****************************************************************************/
   private String d(Date d) {
     return new DateTime(d).toString("YMD");
   }
 
+  /****************************************************************************/
+  /* Reads date for this component.                                           */
+  /****************************************************************************/
   private Date readDate(List<String> fieldList, int position) throws Exception {
     String value = readField(fieldList, position);
     if (value.equals("")) {
@@ -1178,6 +1222,9 @@ public class CaretForecaster {
     return sdf.parse(value);
   }
 
+  /****************************************************************************/
+  /* Reads field for this component.                                          */
+  /****************************************************************************/
   private String readField(List<String> fieldList, int position) {
     position--;
     if (position < fieldList.size()) {
@@ -1190,6 +1237,9 @@ public class CaretForecaster {
     return "";
   }
 
+  /****************************************************************************/
+  /* Adds value for this component.                                           */
+  /****************************************************************************/
   private void addValue(String value, int position) {
     if (position < currentPosition) {
       throw new IllegalArgumentException("Unable to add value to output in position " + position
@@ -1284,6 +1334,9 @@ public class CaretForecaster {
 
   // 110
 
+  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments.         */
+  /****************************************************************************/
   public static void main(String[] args) throws Exception {
     boolean displayDetailLog = false;
     String request = ForecastServer.TEST[0];
@@ -1318,17 +1371,31 @@ public class CaretForecaster {
 
   }
 
+  /****************************************************************************/
+  /* CaretForecaster.java: RpmsWriter                                         */
+  /*                                                                          */
+  /* Builds sections and fields for the legacy RPMs response format.          */
+  /****************************************************************************/
   private static class RpmsWriter extends PrintWriter {
 
+    /**************************************************************************/
+    /* Initializes rpms writer state from the supplied values.                */
+    /**************************************************************************/
     public RpmsWriter(Writer out) {
       super(out);
     }
 
+    /**************************************************************************/
+    /* Writes a line of report output.                                        */
+    /**************************************************************************/
     @Override
     public void println() {
       super.print("|||");
     }
 
+    /**************************************************************************/
+    /* Writes a line of report output.                                        */
+    /**************************************************************************/
     @Override
     public void println(String x) {
       super.print(x);

@@ -9,6 +9,11 @@ import java.util.List;
  * 
  * @author Nathan Bunker
  */
+/******************************************************************************/
+/* ForecastRequestInterface.java                                              */
+/*                                                                            */
+/* Defines the contract for forecast request data and operations.             */
+/******************************************************************************/
 public interface ForecastRequestInterface {
 
   /**

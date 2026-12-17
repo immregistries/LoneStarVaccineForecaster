@@ -1,5 +1,10 @@
 package org.immregistries.lonestar.core.decisionLogic;
 
+/******************************************************************************/
+/* DecisionLogicFactory.java                                                  */
+/*                                                                            */
+/* Resolves configured names to specialized vaccine decision logic.           */
+/******************************************************************************/
 public class DecisionLogicFactory {
   public static final String DL_FLU_2014 = "DL FLU 2014";
   public static final String DL_FLU_2015 = "DL FLU 2015";

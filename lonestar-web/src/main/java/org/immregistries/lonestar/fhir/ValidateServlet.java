@@ -13,6 +13,11 @@ import ca.uhn.fhir.validation.FhirValidator;
 import ca.uhn.fhir.validation.SingleValidationMessage;
 import ca.uhn.fhir.validation.ValidationResult;
 
+/******************************************************************************/
+/* ValidateServlet.java                                                       */
+/*                                                                            */
+/* Validates submitted FHIR resources and displays validation results.        */
+/******************************************************************************/
 public class ValidateServlet extends HttpServlet {
 
   private static final String ACTION_VALIDATE = "Validate";
@@ -23,12 +28,18 @@ public class ValidateServlet extends HttpServlet {
    * 
    */
 
+  /****************************************************************************/
+  /* Processes an HTTP POST request and writes the endpoint response.         */
+  /****************************************************************************/
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     doGet(req, resp);
   }
 
+  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response.          */
+  /****************************************************************************/
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
 
@@ -53,6 +64,8 @@ public class ValidateServlet extends HttpServlet {
       out.println("  <head>");
       out.println("    <title>Validate FHIR R4</title>");
       out.println("    <link rel=\"stylesheet\" type=\"text/css\" href=\"../step.css\" />");
+      org.immregistries.lonestar.AppearanceServlet.writeHead(out, getServletContext().getContextPath());
+
       out.println("  </head>");
       out.println("  <body>");
       out.println("    <h1>FHIR Validation</h1>");
@@ -92,6 +105,9 @@ public class ValidateServlet extends HttpServlet {
     }
   }
 
+  /****************************************************************************/
+  /* Writes an error response for a failed forecast request.                  */
+  /****************************************************************************/
   protected void handleException(HttpServletResponse resp, Exception e) throws IOException {
     resp.setContentType("text/html");
     resp.setStatus(500);
@@ -99,6 +115,8 @@ public class ValidateServlet extends HttpServlet {
     out.println("<!DOCTYPE html>");
     out.println("<html>");
     out.println("  <head>");
+    org.immregistries.lonestar.AppearanceServlet.writeHead(out, getServletContext().getContextPath());
+
     out.println("  </head>");
     out.println("  <body>");
     out.println("    <h1>Oops...</h1>");

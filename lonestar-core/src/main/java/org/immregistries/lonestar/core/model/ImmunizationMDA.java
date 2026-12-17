@@ -1,5 +1,11 @@
 package org.immregistries.lonestar.core.model;
 
+/******************************************************************************/
+/* ImmunizationMDA.java                                                       */
+/*                                                                            */
+/* Extends an immunization with dose notes, code errors, and override         */
+/* information.                                                               */
+/******************************************************************************/
 public class ImmunizationMDA extends Immunization {
   private String doseNote = "";
   private String hl7CodeErrorCode = "";

@@ -2,6 +2,11 @@ package org.immregistries.lonestar.core;
 
 import java.util.Date;
 
+/******************************************************************************/
+/* VaccinationDoseDataBean.java                                               */
+/*                                                                            */
+/* Stores the evaluation of a vaccination against a schedule dose.            */
+/******************************************************************************/
 public class VaccinationDoseDataBean {
 
   public static final String STATUS_VALID = "V";

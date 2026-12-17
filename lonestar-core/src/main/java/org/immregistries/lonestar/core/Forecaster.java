@@ -13,6 +13,12 @@ import org.immregistries.lonestar.core.logic.DataStore;
 import org.immregistries.lonestar.core.logic.EndStep;
 import org.immregistries.lonestar.core.logic.StartStep;
 
+/******************************************************************************/
+/* Forecaster.java                                                            */
+/*                                                                            */
+/* Coordinates patient data, vaccination history, schedule traversal, and     */
+/* forecast generation.                                                       */
+/******************************************************************************/
 public class Forecaster {
 
   public static final int VARICELLA_HISTORY = 378;
@@ -52,6 +58,9 @@ public class Forecaster {
 
   private VaccineForecastManagerInterface forecastManager = null;
 
+  /****************************************************************************/
+  /* Initializes forecaster state from the supplied values.                   */
+  /****************************************************************************/
   public Forecaster(VaccineForecastManagerInterface forecastManager) {
     this.forecastManager = forecastManager;
   }
@@ -60,6 +69,10 @@ public class Forecaster {
     return forecastManager.getForecastSchedule();
   }
 
+  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and  */
+  /* dose details.                                                            */
+  /****************************************************************************/
   public List<ImmunizationForecastDataBean> forecast(List<ImmunizationForecastDataBean> resultList,
       List<VaccinationDoseDataBean> doseList, Map<String, List<Trace>> traces) throws Exception {
     if (forecastOptions == null) {
@@ -95,6 +108,9 @@ public class Forecaster {
     this.vaccinations = new ArrayList<ImmunizationInterface>(vaccList);
     vaccList = new ArrayList<ImmunizationInterface>(vaccList);
     Collections.sort(vaccList, new Comparator<ImmunizationInterface>() {
+      /************************************************************************/
+      /* Compares expected and actual values and records differences.         */
+      /************************************************************************/
       public int compare(ImmunizationInterface imm1, ImmunizationInterface imm2) {
         return imm1.getDateOfShot().compareTo(imm2.getDateOfShot());
       }
@@ -123,6 +139,11 @@ public class Forecaster {
     this.forecastDate = forecastDate;
   }
 
+  /****************************************************************************/
+  /* Forecaster.java: Event                                                   */
+  /*                                                                          */
+  /* Represents a dated event considered during schedule evaluation.          */
+  /****************************************************************************/
   private class Event {
     private Date eventDate = null;
     private List<ImmunizationInterface> immList = new ArrayList<ImmunizationInterface>();

@@ -20,6 +20,11 @@ import org.immregistries.lonestar.core.api.model.ForecastVaccinationInterface;
 import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
+/******************************************************************************/
+/* ForecastHandler.java                                                       */
+/*                                                                            */
+/* Adapts forecast requests and responses for callers of the engine.          */
+/******************************************************************************/
 public class ForecastHandler implements ForecastHandlerInterface {
 
   private static Map<String, CvxCode> cvxToVaccineIdMap = null;
@@ -31,16 +36,26 @@ public class ForecastHandler implements ForecastHandlerInterface {
     return cvxToVaccineIdMap;
   }
 
+  /****************************************************************************/
+  /* Initializes cvx codes for this component.                                */
+  /****************************************************************************/
   private synchronized void initCvxCodes() throws Exception {
     if (cvxToVaccineIdMap == null) {
       cvxToVaccineIdMap = CvxCodes.getCvxToCvxCodeMap();
     }
   }
 
+  /****************************************************************************/
+  /* Initializes forecast handler state from the supplied values.             */
+  /****************************************************************************/
   public ForecastHandler() throws Exception {
     initCvxCodes();
   }
 
+  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and  */
+  /* dose details.                                                            */
+  /****************************************************************************/
   public ForecastResponseInterface forecast(ForecastRequestInterface forecastRequest)
       throws Exception {
 

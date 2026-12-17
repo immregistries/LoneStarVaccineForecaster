@@ -3,7 +3,17 @@ package org.immregistries.lonestar.core.api.impl;
 import java.util.Map;
 import java.util.Set;
 
+/******************************************************************************/
+/* CvxCode.java                                                               */
+/*                                                                            */
+/* Represents a CVX vaccine code and its internal vaccine mapping.            */
+/******************************************************************************/
 public class CvxCode {
+  /****************************************************************************/
+  /* CvxCode.java: UseStatus                                                  */
+  /*                                                                          */
+  /* Enumerates usage states associated with a CVX code.                      */
+  /****************************************************************************/
   public static enum UseStatus {
                                 SUPPORTED,
                                 NOT_SUPPORTED,

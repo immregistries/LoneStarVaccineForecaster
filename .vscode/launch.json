@@ -1,0 +1,77 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "LoneStar development workspace",
+      "request": "launch",
+      "mainClass": "org.immregistries.lonestar.DevelopmentServer",
+      "projectName": "lonestar-web",
+      "classPaths": [
+        "$Test"
+      ],
+      "cwd": "${workspaceFolder}/lonestar-web",
+      "args": "8081",
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "pattern": "LoneStar workspace ready at (http://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "type": "java",
+      "name": "LoneStar test GUI",
+      "request": "launch",
+      "mainClass": "org.immregistries.lonestar.DevelopmentServer",
+      "projectName": "lonestar-web",
+      "classPaths": [
+        "$Test"
+      ],
+      "cwd": "${workspaceFolder}/lonestar-web",
+      "args": "8081",
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "pattern": "LoneStar test GUI ready at (http://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "type": "java",
+      "name": "LoneStar Varicella workbench",
+      "request": "launch",
+      "mainClass": "org.immregistries.lonestar.DevelopmentServer",
+      "projectName": "lonestar-web",
+      "classPaths": [
+        "$Test"
+      ],
+      "cwd": "${workspaceFolder}/lonestar-web",
+      "args": "8081",
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "pattern": "Varicella workbench at (http://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "type": "java",
+      "name": "LoneStar HepB workbench",
+      "request": "launch",
+      "mainClass": "org.immregistries.lonestar.DevelopmentServer",
+      "projectName": "lonestar-web",
+      "classPaths": [
+        "$Test"
+      ],
+      "cwd": "${workspaceFolder}/lonestar-web",
+      "args": "8081",
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "pattern": "HepB workbench at (http://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

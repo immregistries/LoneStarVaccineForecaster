@@ -10,6 +10,11 @@ import org.immregistries.lonestar.core.TraceList;
 import org.immregistries.lonestar.core.Transition;
 import org.immregistries.lonestar.core.model.Assumption;
 
+/******************************************************************************/
+/* SetupScheduleStep.java                                                     */
+/*                                                                            */
+/* Initializes evaluation state for the selected schedule.                    */
+/******************************************************************************/
 public class SetupScheduleStep extends ActionStep {
   public static final String NAME = "Setup Schedule";
 
@@ -18,6 +23,10 @@ public class SetupScheduleStep extends ActionStep {
     return NAME;
   }
 
+  /****************************************************************************/
+  /* Initializes evaluation state for the selected schedule. Returns the next */
+  /* workflow action.                                                         */
+  /****************************************************************************/
   @Override
   public String doAction(DataStore ds) throws Exception {
 
@@ -50,6 +59,9 @@ public class SetupScheduleStep extends ActionStep {
     return TraverseScheduleStep.NAME;
   }
 
+  /****************************************************************************/
+  /* Sets the up seasonal and transition.                                     */
+  /****************************************************************************/
   private void setupSeasonalAndTransition(DataStore ds) {
     ds.seasonal = null;
     if (ds.forecast.getSeasonal() != null) {
@@ -92,6 +104,9 @@ public class SetupScheduleStep extends ActionStep {
 
   }
 
+  /****************************************************************************/
+  /* Copies evaluation overrides to the target forecast settings.             */
+  /****************************************************************************/
   public void copyOverrideSetttings(DataStore ds) {
     if (ds.forecastOptions.getFluSeasonDue() != null) {
       ds.seasonal.setDue(ds.forecastOptions.getFluSeasonDue());
@@ -107,6 +122,9 @@ public class SetupScheduleStep extends ActionStep {
     }
   }
 
+  /****************************************************************************/
+  /* Sets the up last season end.                                             */
+  /****************************************************************************/
   protected static DateTime setupLastSeasonEnd(DataStore ds) {
     DateTime seasonEnd = new DateTime(ds.forecastDateTime);
     seasonEnd.setMonth(1);
@@ -120,6 +138,9 @@ public class SetupScheduleStep extends ActionStep {
   }
 
   private static Comparator<Event> eventComparator = new Comparator<Event>() {
+    /**************************************************************************/
+    /* Compares expected and actual values and records differences.           */
+    /**************************************************************************/
     public int compare(Event event1, Event event2) {
       DateTime dt1 = new DateTime(event1.getEventDate());
       DateTime dt2 = new DateTime(event2.getEventDate());

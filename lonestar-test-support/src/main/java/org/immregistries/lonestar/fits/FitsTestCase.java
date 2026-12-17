@@ -2,11 +2,17 @@ package org.immregistries.lonestar.fits;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A frozen FITS case, independent of NIST client classes and safe for offline
  * tests.
  */
+/******************************************************************************/
+/* FitsTestCase.java                                                          */
+/*                                                                            */
+/* Represents patient history and expected forecasts from a FITS fixture.     */
+/******************************************************************************/
 public class FitsTestCase {
     private String uid;
     private String testPlanId;
@@ -18,6 +24,21 @@ public class FitsTestCase {
     private String evalDate;
     private List<Vaccination> vaccinations = new ArrayList<Vaccination>();
     private List<ExpectedForecast> expectedForecasts = new ArrayList<ExpectedForecast>();
+    private List<Map<String, String>> observations = new ArrayList<>();
+    private Map<String, Object> source;
+    private String unsupportedReason;
+
+    public List<Map<String, String>> getObservations() {
+        return observations;
+    }
+
+    public Map<String, Object> getSource() {
+        return source;
+    }
+
+    public String getUnsupportedReason() {
+        return unsupportedReason;
+    }
 
     public String getUid() {
         return uid;
@@ -59,17 +80,30 @@ public class FitsTestCase {
         return expectedForecasts;
     }
 
+    /**************************************************************************/
+    /* Returns the human-readable name for this value.                        */
+    /**************************************************************************/
     public String displayName() {
         return (groupName == null ? "" : groupName) + " " + uid + " "
                 + (title == null ? "" : title);
     }
 
+    /**************************************************************************/
+    /* FitsTestCase.java: Vaccination                                         */
+    /*                                                                        */
+    /* Stores a vaccine code and administration date from a FITS fixture.     */
+    /**************************************************************************/
     public static class Vaccination {
         private String id;
         private String date;
         private String cvx;
         private String mvx;
         private String doseCondition;
+        private List<Map<String, String>> expectedEvaluations = new ArrayList<>();
+
+        public List<Map<String, String>> getExpectedEvaluations() {
+            return expectedEvaluations;
+        }
 
         public String getId() {
             return id;
@@ -92,12 +126,27 @@ public class FitsTestCase {
         }
     }
 
+    /**************************************************************************/
+    /* FitsTestCase.java: ExpectedForecast                                    */
+    /*                                                                        */
+    /* Stores the recommendation status and dates expected by a FITS fixture. */
+    /**************************************************************************/
     public static class ExpectedForecast {
         private String vaccineCvx;
         private String forecastName;
         private String serieStatus;
         private String earliestDate;
         private String recommendedDate;
+        private String pastDueDate;
+        private String doseNumber;
+
+        public String getPastDueDate() {
+            return pastDueDate;
+        }
+
+        public String getDoseNumber() {
+            return doseNumber;
+        }
 
         public String getVaccineCvx() {
             return vaccineCvx;

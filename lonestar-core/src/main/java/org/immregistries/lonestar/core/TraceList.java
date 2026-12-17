@@ -5,6 +5,12 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+/******************************************************************************/
+/* TraceList.java                                                             */
+/*                                                                            */
+/* Collects evaluation traces and controls the detail of recorded             */
+/* explanations.                                                              */
+/******************************************************************************/
 public class TraceList extends ArrayList<Trace> {
   private static final String BULLET_POINT_START = "+";
   private static final String RED = "[RED]";
@@ -15,10 +21,16 @@ public class TraceList extends ArrayList<Trace> {
   private String forecastName = "";
   private String forecastLabel = "";
 
+  /****************************************************************************/
+  /* Initializes trace list state from the supplied values.                   */
+  /****************************************************************************/
   public TraceList() {
     this.explanationList = new ArrayList<String>();
   }
 
+  /****************************************************************************/
+  /* Initializes trace list state from the supplied values.                   */
+  /****************************************************************************/
   public TraceList(TraceList traceList) {
     this.explanationList = new ArrayList<String>(traceList.explanationList);
     this.statusDescription = traceList.statusDescription;
@@ -67,6 +79,9 @@ public class TraceList extends ArrayList<Trace> {
     return stringWriter.toString();
   }
 
+  /****************************************************************************/
+  /* Prints explanation for this component.                                   */
+  /****************************************************************************/
   public void printExplanation(DecisionProcessFormat decisionProcessFormat,
       PrintWriter printWriter) {
     if (decisionProcessFormat == DecisionProcessFormat.HTML) {
@@ -76,6 +91,9 @@ public class TraceList extends ArrayList<Trace> {
     }
   }
 
+  /****************************************************************************/
+  /* Prints explanation for this component.                                   */
+  /****************************************************************************/
   public void printExplanation(PrintWriter out, DecisionProcessFormat decisionProcessFormat) {
 
   }
@@ -134,6 +152,9 @@ public class TraceList extends ArrayList<Trace> {
     explanationList.add(BULLET_POINT_START);
   }
 
+  /****************************************************************************/
+  /* Adds explanation for this component.                                     */
+  /****************************************************************************/
   public void addExplanation(String explanation) {
     if (explanation != null) {
       explanation = explanation.trim();
@@ -170,6 +191,9 @@ public class TraceList extends ArrayList<Trace> {
     }
   }
 
+  /****************************************************************************/
+  /* Appends wrap line for this component.                                    */
+  /****************************************************************************/
   private void appendWrapLine(String explanation, PrintWriter out, int lineLengthMax) {
     if (explanation.length() <= lineLengthMax) {
       out.print(explanation);

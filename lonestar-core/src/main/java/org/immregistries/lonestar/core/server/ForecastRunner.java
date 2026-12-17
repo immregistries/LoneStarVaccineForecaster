@@ -17,6 +17,12 @@ import org.immregistries.lonestar.core.api.impl.ForecastOptions;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
+/******************************************************************************/
+/* ForecastRunner.java                                                        */
+/*                                                                            */
+/* Collects forecast inputs, invokes the engine, and groups resulting         */
+/* recommendations.                                                           */
+/******************************************************************************/
 public class ForecastRunner {
   private VaccineForecastManager vaccineForecastManager;
 
@@ -99,6 +105,9 @@ public class ForecastRunner {
     this.forecastListDueLater = forecastListDueLater;
   }
 
+  /****************************************************************************/
+  /* Initializes forecast runner state from the supplied values.              */
+  /****************************************************************************/
   public ForecastRunner(VaccineForecastManager vaccineForecastManager) throws Exception {
     this.vaccineForecastManager = vaccineForecastManager;
   }
@@ -113,6 +122,9 @@ public class ForecastRunner {
     return stringOut.toString();
   }
 
+  /****************************************************************************/
+  /* Prints text report for this component.                                   */
+  /****************************************************************************/
   public void printTextReport(PrintWriter out) {
     ForecastReportPrinter forecastReportPrinter = new ForecastReportPrinter(vaccineForecastManager);
     forecastReportPrinter.printNarrowTextVersionOfForecast(resultList, imms, forecasterScheduleName,
@@ -145,6 +157,10 @@ public class ForecastRunner {
     return detailLog;
   }
 
+  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and  */
+  /* dose details.                                                            */
+  /****************************************************************************/
   public void forecast() throws Exception {
 
     ForecastHandlerCore forecastHandlerCore = new ForecastHandlerCore(vaccineForecastManager);

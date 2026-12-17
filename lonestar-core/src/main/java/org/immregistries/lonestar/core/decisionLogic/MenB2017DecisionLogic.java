@@ -8,6 +8,12 @@ import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 import org.immregistries.lonestar.core.logic.DataStore;
 
+/******************************************************************************/
+/* MenB2017DecisionLogic.java                                                 */
+/*                                                                            */
+/* Provides shared product and interval checks for the 2017 meningococcal B   */
+/* rules.                                                                     */
+/******************************************************************************/
 public abstract class MenB2017DecisionLogic extends DecisionLogic {
 
   public static final String VALID_VACCINE = "Valid Vaccine";
@@ -109,6 +115,9 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return validVaccinations;
   }
 
+  /****************************************************************************/
+  /* Counts bexsero vaccinations for this component.                          */
+  /****************************************************************************/
   protected int countBexseroVaccinations(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     ds.log("Counting Bexsero Vaccinations");
@@ -125,6 +134,9 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return numBexsero;
   }
 
+  /****************************************************************************/
+  /* Counts trumenba vaccinations for this component.                         */
+  /****************************************************************************/
   protected int countTrumenbaVaccinations(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     ds.log("Counting Trumenba Vaccinations");
@@ -141,6 +153,9 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return numTrumenba;
   }
 
+  /****************************************************************************/
+  /* Initializes resources required to handle requests.                       */
+  /****************************************************************************/
   protected void init(DataStore ds) {
     try {
       trumenbaVaccineIdList = ds.getForecast().convertToVaccineIds(TRUMENBA);

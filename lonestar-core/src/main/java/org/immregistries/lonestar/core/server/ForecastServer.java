@@ -13,6 +13,12 @@ import org.immregistries.lonestar.core.api.impl.CvxCode;
 import org.immregistries.lonestar.core.api.impl.CvxCodes;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 
+/******************************************************************************/
+/* ForecastServer.java                                                        */
+/*                                                                            */
+/* Hosts the standalone TCP forecasting service and initializes shared engine */
+/* resources.                                                                 */
+/******************************************************************************/
 public class ForecastServer extends Thread {
 
   private ServerSocket serverSocket;
@@ -59,17 +65,26 @@ public class ForecastServer extends Thread {
     this.debug = debug;
   }
 
+  /****************************************************************************/
+  /* Initializes forecast server state from the supplied values.              */
+  /****************************************************************************/
   public ForecastServer() {
     setName(getName() + ": Main ForecastServer Thread");
     // default
   }
 
+  /****************************************************************************/
+  /* Initializes forecast server state from the supplied values.              */
+  /****************************************************************************/
   public ForecastServer(int port) {
     this.port = port;
   }
 
   private static final String LOG_PRE = "Lone Star Vaccine Forecaster: ";
 
+  /****************************************************************************/
+  /* Executes the work assigned to this thread.                               */
+  /****************************************************************************/
   @Override
   public void run() {
     logStartupLn("Starting");
@@ -125,17 +140,26 @@ public class ForecastServer extends Thread {
     }
   }
 
+  /****************************************************************************/
+  /* Records startup ln for this component.                                   */
+  /****************************************************************************/
   protected void logStartupLn(String message) {
     System.out.println(LOG_PRE + message);
     startupProcessLog.append(message);
     startupProcessLog.append("\n");
   }
 
+  /****************************************************************************/
+  /* Records startup for this component.                                      */
+  /****************************************************************************/
   protected void logStartup(String message) {
     System.out.print(LOG_PRE + message);
     startupProcessLog.append(message);
   }
 
+  /****************************************************************************/
+  /* Records startup for this component.                                      */
+  /****************************************************************************/
   protected void logStartup(Throwable throwable) {
     throwable.printStackTrace(System.out);
     throwable.printStackTrace();
@@ -148,6 +172,9 @@ public class ForecastServer extends Thread {
   private long lastClearTime = 0;
   private static final long ONE_HOUR = 1000 * 60 * 60;
 
+  /****************************************************************************/
+  /* Records running ln for this component.                                   */
+  /****************************************************************************/
   protected void logRunningLn(String message) {
     System.out.print(LOG_PRE + message);
     resetProcessingLog();
@@ -155,6 +182,9 @@ public class ForecastServer extends Thread {
     runningProcessLog.append("\n");
   }
 
+  /****************************************************************************/
+  /* Resets processing log for this component.                                */
+  /****************************************************************************/
   private void resetProcessingLog() {
     if (System.currentTimeMillis() - lastClearTime > ONE_HOUR) {
       runningProcessLog = new StringBuilder();
@@ -165,6 +195,9 @@ public class ForecastServer extends Thread {
     }
   }
 
+  /****************************************************************************/
+  /* Records running for this component.                                      */
+  /****************************************************************************/
   protected void logRunning(Throwable throwable) {
     throwable.printStackTrace(System.out);
     throwable.printStackTrace();
@@ -176,12 +209,18 @@ public class ForecastServer extends Thread {
 
   public static final int DEFAULT_PORT = 6708;
 
+  /****************************************************************************/
+  /* Closes the resources held by this object.                                */
+  /****************************************************************************/
   public void close() throws IOException {
     if (serverSocket != null) {
       serverSocket.close();
     }
   }
 
+  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments.         */
+  /****************************************************************************/
   public static void main(String[] args) throws IOException {
     int port = DEFAULT_PORT;
     if (args.length > 0) {

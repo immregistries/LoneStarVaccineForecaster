@@ -10,6 +10,12 @@ import java.util.Date;
 /**
  * @author Nathan Bunker
  */
+/******************************************************************************/
+/* DateTime.java                                                              */
+/*                                                                            */
+/* Wraps calendar operations and date comparisons used in vaccine timing      */
+/* calculations.                                                              */
+/******************************************************************************/
 public class DateTime implements Serializable {
 
   private static final long ONE_HOUR = 60 * 60 * 1000l;
@@ -51,6 +57,9 @@ public class DateTime implements Serializable {
    * date the first part will not print, if there is no time the second part will not print.
    */
 
+  /****************************************************************************/
+  /* Formats a value for output.                                              */
+  /****************************************************************************/
   public static String format(String date, String format) {
     DateTime dt = new DateTime(date);
     return dt.toString(format);
@@ -114,6 +123,9 @@ public class DateTime implements Serializable {
     return i + "th";
   }
 
+  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments.         */
+  /****************************************************************************/
   public static void main(String[] argvs) {
     String s = "";
     if (argvs.length > 0) {
@@ -131,6 +143,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Parses int for this component.                                           */
+  /****************************************************************************/
   private static int parseInt(String s) {
     int i = 0;
     try {
@@ -141,6 +156,9 @@ public class DateTime implements Serializable {
     return i;
   }
 
+  /****************************************************************************/
+  /* Adds leading zeros to reach the requested field width.                   */
+  /****************************************************************************/
   private static String zeroPad(int i) {
     if (i < 10) {
       return "0" + i;
@@ -158,16 +176,25 @@ public class DateTime implements Serializable {
 
   private int year = 0;
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime() {
     setToday();
   }
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime(Date d) {
     if (d != null) {
       set(d);
     }
   }
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime(DateTime dt) {
     this.year = dt.year;
     this.month = dt.month;
@@ -177,12 +204,18 @@ public class DateTime implements Serializable {
     this.second = dt.second;
   }
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime(int year, int month, int day) {
     this.year = year;
     this.month = month;
     this.day = day;
   }
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime(int year, int month, int day, int hour, int minute, int second) {
 
     this.year = year;
@@ -193,10 +226,16 @@ public class DateTime implements Serializable {
     this.second = second;
   }
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime(long timestamp) {
     set(new Date(timestamp));
   }
 
+  /****************************************************************************/
+  /* Initializes date time state from the supplied values.                    */
+  /****************************************************************************/
   public DateTime(String s) {
     if (s == null) {
       s = NONE;
@@ -204,6 +243,9 @@ public class DateTime implements Serializable {
     set(s);
   }
 
+  /****************************************************************************/
+  /* Adds days for this component.                                            */
+  /****************************************************************************/
   public void addDays(int i) {
     int d = getDaysInMonth();
     day = day + i;
@@ -226,6 +268,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Adds hours for this component.                                           */
+  /****************************************************************************/
   public void addHours(int i) {
     if (hour == 24) {
       hour = 0;
@@ -242,6 +287,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Adds minutes for this component.                                         */
+  /****************************************************************************/
   public void addMinutes(int i) {
     minute = minute + i;
     if (minute >= 60) {
@@ -255,6 +303,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Adds months for this component.                                          */
+  /****************************************************************************/
   public void addMonths(int i) {
     month = month + i;
     if (month > 12) {
@@ -272,6 +323,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Adds seconds for this component.                                         */
+  /****************************************************************************/
   public void addSeconds(int i) {
     second = second + i;
     if (second >= 60) {
@@ -285,6 +339,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Adds years for this component.                                           */
+  /****************************************************************************/
   public void addYears(int i) {
     year = year + i;
     int d = getDaysInMonth();
@@ -293,6 +350,9 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Checks whether the supplied object represents the same value.            */
+  /****************************************************************************/
   public boolean equals(Object o) {
     boolean eq = true;
     if (o instanceof DateTime) {
@@ -315,6 +375,9 @@ public class DateTime implements Serializable {
     return eq;
   }
 
+  /****************************************************************************/
+  /* Formats a value for output.                                              */
+  /****************************************************************************/
   private String format(char[] c, int start, int end) {
     String l = "YyMmNnDdOWwIiHhTSAa";
     StringBuffer sbuf = new StringBuffer();
@@ -584,14 +647,23 @@ public class DateTime implements Serializable {
     return year;
   }
 
+  /****************************************************************************/
+  /* Checks for date.                                                         */
+  /****************************************************************************/
   public boolean hasDate() {
     return year > 0;
   }
 
+  /****************************************************************************/
+  /* Checks for time.                                                         */
+  /****************************************************************************/
   public boolean hasTime() {
     return hour < 24;
   }
 
+  /****************************************************************************/
+  /* Checks for valid date.                                                   */
+  /****************************************************************************/
   public boolean hasValidDate() {
     if (year <= 0 || month <= 0 || day <= 0 || day > 31 || month > 12) {
       return false;
@@ -683,6 +755,9 @@ public class DateTime implements Serializable {
     return equals(dt) || isLessThan(dt);
   }
 
+  /****************************************************************************/
+  /* Sets calendar fields to the supplied date or time values.                */
+  /****************************************************************************/
   public void set(Date d) {
     Calendar cal = Calendar.getInstance();
     cal.setTime(d);
@@ -694,6 +769,9 @@ public class DateTime implements Serializable {
     second = cal.get(Calendar.SECOND);
   }
 
+  /****************************************************************************/
+  /* Sets calendar fields to the supplied date or time values.                */
+  /****************************************************************************/
   public void set(DateTime dt) {
     this.year = dt.year;
     this.month = dt.month;
@@ -703,6 +781,9 @@ public class DateTime implements Serializable {
     this.second = dt.second;
   }
 
+  /****************************************************************************/
+  /* Sets calendar fields to the supplied date or time values.                */
+  /****************************************************************************/
   public void set(String s) {
     s = s.trim();
     if (s.equalsIgnoreCase(TODAY)) {
@@ -972,10 +1053,16 @@ public class DateTime implements Serializable {
     }
   }
 
+  /****************************************************************************/
+  /* Returns a text representation of this value.                             */
+  /****************************************************************************/
   public String toString() {
     return toString(FORMAT_STANDARD);
   }
 
+  /****************************************************************************/
+  /* Returns a text representation of this value.                             */
+  /****************************************************************************/
   public String toString(String format) {
     char[] c = format.toCharArray();
     int start = 0;

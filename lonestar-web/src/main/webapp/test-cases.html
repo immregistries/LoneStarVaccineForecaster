@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Test cases · LoneStar</title>
+    <link rel="stylesheet" href="appearance/theme.css">
+    <script src="appearance/theme.js"></script>
+    <link rel="stylesheet" href="test-cases.css">
+</head>
+<body class="workspace-page test-runner">
+<div class="workspace">
+    <aside class="workspace-sidebar">
+        <a class="workspace-brand" href="index.html"><img class="brand-logo" src="appearance/logo.png" alt="Bunker Software Group" data-logo-theme="light"><img class="brand-logo" src="appearance/logo-dark.png" alt="Bunker Software Group" data-logo-theme="dark"><span>LoneStar</span></a>
+        <nav class="workspace-nav" aria-label="Main navigation">
+            <a href="test-cases.html" aria-current="page">Test cases</a>
+            <a id="development-home" href="development.html" hidden>Development workspace</a>
+            <a id="xml-workbench" href="schedule-workbench.html" hidden>XML workbench</a>
+            <a href="forecast.html">Forecast</a>
+            <a href="test.html">Test</a>
+            <a href="index.html">Home</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>Vaccine forecast testing</p>
+            <button class="theme-toggle" data-theme-toggle type="button">Dark mode</button>
+        </div>
+    </aside>
+    <main>
+        <header class="page-heading">
+            <div><h1>Test dashboard</h1><p>Run forecast cases and explore the results.</p></div>
+            <button id="run-matching" class="primary" type="button" disabled>Run matching cases</button>
+        </header>
+        <div class="catalogue-metrics" aria-label="Test case overview">
+            <div class="catalogue-metric featured"><span>Available cases</span><strong id="catalogue-total">—</strong></div>
+            <div class="catalogue-metric"><span>Matching filters</span><strong id="catalogue-matching">—</strong></div>
+            <div class="catalogue-metric"><span>Selected cases</span><strong id="catalogue-selected">0</strong></div>
+            <div class="catalogue-metric"><span>Completed in latest run</span><strong id="catalogue-completed">0</strong></div>
+        </div>
+        <div class="runner-overview">
+            <section class="panel run-panel" aria-labelledby="run-heading">
+                <div class="panel-heading"><h2 id="run-heading">Latest run</h2><button id="refresh" type="button">Refresh status</button></div>
+                <p id="run-status" role="status" aria-live="polite">Loading test runner…</p>
+                <progress id="progress" value="0" max="1" aria-label="Test run progress" hidden></progress>
+                <div id="counts" class="counts"></div>
+                <p id="last-case" class="muted"></p>
+                <div id="report-links" class="report-links" hidden>
+                    <a class="report-link" href="fits-tests/report" target="_blank" rel="noopener">Open interactive report <span aria-hidden="true">↗</span></a>
+                    <a href="fits-tests/results">Download results JSON</a>
+                </div>
+                <p id="error" class="error" role="alert" hidden></p>
+            </section>
+            <section class="panel settings-panel" aria-labelledby="settings-heading">
+                <h2 id="settings-heading">Run settings</h2>
+                <label class="checkbox-label"><input id="strict" type="checkbox">Require every selected case to pass</label>
+                <p class="muted">The regression baseline and local cases are required by default.</p>
+                <details><summary>Run and report availability</summary><p class="muted">One run is shared across this application. The latest report is available until the next run or application restart.</p></details>
+            </section>
+        </div>
+        <section class="panel catalogue-panel" aria-labelledby="selection-heading">
+            <div class="panel-heading">
+                <h2 id="selection-heading">Test cases</h2>
+                <div class="selection-actions"><button id="run-selected" type="button" disabled>Run selected cases</button><button id="clear" class="text-button" type="button">Clear selection</button></div>
+            </div>
+            <div class="filters">
+                <input id="search" type="search" aria-label="Search cases" placeholder="Search case ID or title">
+                <select id="group" aria-label="Vaccine group"><option value="">All vaccine groups</option></select>
+                <select id="plan" aria-label="Test plan"><option value="">All test plans</option></select>
+                <button id="reset" type="button">Reset filters</button>
+            </div>
+            <div class="catalogue-options"><p id="case-count" aria-live="polite"></p><label class="checkbox-label"><input id="required" type="checkbox">Required cases only</label></div>
+            <div class="scroll"><table><thead><tr><th><input id="select-page" type="checkbox" aria-label="Select all cases on this page"></th><th>Group</th><th>Case</th><th>Plan</th><th>Required</th></tr></thead><tbody id="cases"></tbody></table></div>
+            <div class="pagination"><span id="page"></span><div><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
+        </section>
+    </main>
+</div>
+<script src="test-cases.js"></script>
+</body>
+</html>

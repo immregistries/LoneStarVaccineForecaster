@@ -9,3 +9,4 @@ target/
 .settings/
 LoneStarVaccineForecaster.code-workspace
 .settings/org.eclipse.jdt.core.prefs
+__pycache__/

@@ -8,6 +8,12 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+/******************************************************************************/
+/* FhirTestServlet.java                                                       */
+/*                                                                            */
+/* Provides a browser interface for submitting FHIR forecasting test          */
+/* requests.                                                                  */
+/******************************************************************************/
 public class FhirTestServlet extends FhirServlet {
 
   public static final String JSON_EXAMPLE = "{\r\n" + "  \"resourceType\": \"Parameters\",\r\n"
@@ -83,12 +89,17 @@ public class FhirTestServlet extends FhirServlet {
       + "        \"recorded\": \"2019-04-29T00:00:00-04:00\",\r\n"
       + "        \"primarySource\": false\r\n" + "      }\r\n" + "    }\r\n" + "  ]\r\n" + "}";
 
+  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response.          */
+  /****************************************************************************/
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     resp.setContentType("text/html");
     PrintWriter out = new PrintWriter(resp.getOutputStream());
-    out.println("<html><head><title>Lone Star Vaccine Forecaster FHIR Server</title></head><body>");
+    out.println("<html><head><title>Lone Star Vaccine Forecaster FHIR Server</title>");
+    AppearanceServlet.writeHead(out, getServletContext().getContextPath());
+    out.println("</head><body>");
     out.println("<h1>FHIR Server</h1>");
     out.println(
         "<p>This is the end point for the DSTU2 FHIR end-point. This is experimental and may change at any time. </p>");
@@ -101,6 +112,9 @@ public class FhirTestServlet extends FhirServlet {
     out.close();
   }
 
+  /****************************************************************************/
+  /* Processes an HTTP POST request and writes the endpoint response.         */
+  /****************************************************************************/
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {

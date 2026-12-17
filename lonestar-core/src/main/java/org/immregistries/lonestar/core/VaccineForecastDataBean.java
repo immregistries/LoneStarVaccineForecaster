@@ -18,6 +18,11 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
+/******************************************************************************/
+/* VaccineForecastDataBean.java                                               */
+/*                                                                            */
+/* Represents vaccine schedule definitions, indications, and transitions.     */
+/******************************************************************************/
 public class VaccineForecastDataBean {
   // private static Map<String, List<Schedule>> indications = new HashMap<String, List<Schedule>>();
 
@@ -39,10 +44,16 @@ public class VaccineForecastDataBean {
     this.invalidateSameDayList = invalidateSameDayList;
   }
 
+  /****************************************************************************/
+  /* Initializes vaccine forecast data bean state from the supplied values.   */
+  /****************************************************************************/
   protected VaccineForecastDataBean() {
     // default for ForecastSchedule to build object
   }
 
+  /****************************************************************************/
+  /* Initializes vaccine forecast data bean state from the supplied values.   */
+  /****************************************************************************/
   public VaccineForecastDataBean(String source, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     try {
@@ -64,6 +75,9 @@ public class VaccineForecastDataBean {
     return decisionLogicMap.get(name);
   }
 
+  /****************************************************************************/
+  /* Processes document for this component.                                   */
+  /****************************************************************************/
   protected Object processDocument(Document node, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     Node n = node.getFirstChild();
@@ -73,6 +87,9 @@ public class VaccineForecastDataBean {
     return null;
   }
 
+  /****************************************************************************/
+  /* Processes node for this component.                                       */
+  /****************************************************************************/
   protected void processNode(Node n, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     String name = n.getNodeName();
@@ -115,6 +132,9 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /****************************************************************************/
+  /* Processes schedule or vaccine for this component.                        */
+  /****************************************************************************/
   private void processScheduleOrVaccine(Node n, String name, List<ForecastAntigen> completesList,
       String forecastCode, VaccineForecastManagerInterface forecastManager) throws Exception {
     if (name != null) {
@@ -216,6 +236,9 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /****************************************************************************/
+  /* Adds to indication list for this component.                              */
+  /****************************************************************************/
   private void addToIndicationList(Schedule schedule,
       VaccineForecastManagerInterface forecastManager) throws Exception {
     if (schedule.getIndication() != null && !schedule.getIndication().equals("")) {
@@ -229,6 +252,9 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /****************************************************************************/
+  /* Processes decision logic item for this component.                        */
+  /****************************************************************************/
   private void processDecisionLogicItem(Node n, String name, DecisionLogic decisionLogic)
       throws Exception {
     if (name != null) {
@@ -242,6 +268,9 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /****************************************************************************/
+  /* Processes schedule item for this component.                              */
+  /****************************************************************************/
   private void processScheduleItem(Node n, String name, Schedule schedule) throws Exception {
     if (name != null) {
       if (name.equals("indicationCriteria")) {
@@ -348,6 +377,9 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /****************************************************************************/
+  /* Reads valid age for this component.                                      */
+  /****************************************************************************/
   public TimePeriod readValidAge(String vaccineName) throws Exception {
     if (vaccineName == null || vaccineName.equals("")) {
       return null;
@@ -360,6 +392,9 @@ public class VaccineForecastDataBean {
 
   }
 
+  /****************************************************************************/
+  /* Converts to vaccine ids for this component.                              */
+  /****************************************************************************/
   public ValidVaccine[] convertToVaccineIds(String vaccineName) throws Exception {
     if (vaccineName == null || vaccineName.length() == 0) {
       return new ValidVaccine[0];
@@ -393,6 +428,11 @@ public class VaccineForecastDataBean {
     return validVaccines;
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: Schedule                                   */
+  /*                                                                          */
+  /* Holds dose timing, indications, and transitions for one schedule state.  */
+  /****************************************************************************/
   public class Schedule {
     private String forecastCode = "";
     private List<ForecastAntigen> completesList = new ArrayList<ForecastAntigen>();
@@ -530,6 +570,9 @@ public class VaccineForecastDataBean {
       this.posRow = posRow;
     }
 
+    /**************************************************************************/
+    /* Checks for consistency for this component.                             */
+    /**************************************************************************/
     private void checkForConsistency() throws Exception {
       if (validAge.isEmpty() && validInterval.isEmpty()) {
         throw new Exception("Valid age or valid interval must be defined");
@@ -670,6 +713,9 @@ public class VaccineForecastDataBean {
       return indicateList;
     }
 
+    /**************************************************************************/
+    /* Converts indicate from list to array for this component.               */
+    /**************************************************************************/
     private void convertIndicateFromListToArray() {
       indicates = indicateList.toArray(new Indicate[0]);
       indicateList = null;
@@ -679,6 +725,9 @@ public class VaccineForecastDataBean {
       return contraindicateList;
     }
 
+    /**************************************************************************/
+    /* Converts contraindicate from list to array for this component.         */
+    /**************************************************************************/
     private void convertContraindicateFromListToArray() {
       contraindicates = contraindicateList.toArray(new Contraindicate[0]);
       contraindicateList = null;
@@ -778,6 +827,11 @@ public class VaccineForecastDataBean {
 
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: Contraindicate                             */
+  /*                                                                          */
+  /* Describes a contraindication condition for a vaccine schedule.           */
+  /****************************************************************************/
   public class Contraindicate {
     private ValidVaccine[] vaccines = new ValidVaccine[0];
     private String vaccineName = "";
@@ -818,6 +872,9 @@ public class VaccineForecastDataBean {
       return against;
     }
 
+    /**************************************************************************/
+    /* Checks for against.                                                    */
+    /**************************************************************************/
     public boolean hasAgainst() {
       return against != null && against.length() > 0;
     }
@@ -876,6 +933,11 @@ public class VaccineForecastDataBean {
 
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: IndicationCriteria                         */
+  /*                                                                          */
+  /* Defines a condition used to select an applicable schedule indication.    */
+  /****************************************************************************/
   public class IndicationCriteria {
     private TimePeriod afterAge = null;
     private TimePeriod beforeAge = null;
@@ -916,6 +978,11 @@ public class VaccineForecastDataBean {
 
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: Indicate                                   */
+  /*                                                                          */
+  /* Groups criteria and actions for a schedule indication.                   */
+  /****************************************************************************/
   public class Indicate {
     private ValidVaccine[] vaccines = new ValidVaccine[0];
     private String scheduleName = "";
@@ -1131,6 +1198,11 @@ public class VaccineForecastDataBean {
     return isVaccinePresent;
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: NamedVaccine                               */
+  /*                                                                          */
+  /* Associates a vaccine name with its internal identifier.                  */
+  /****************************************************************************/
   public class NamedVaccine {
     private String vaccineIds = "";
     private String vaccineName = "";
@@ -1170,6 +1242,12 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: InvalidateSameDay                          */
+  /*                                                                          */
+  /* Defines vaccine combinations that invalidate doses given on the same     */
+  /* day.                                                                     */
+  /****************************************************************************/
   public class InvalidateSameDay {
     private String invalidateVaccineName = "";
     private ValidVaccine[] invalidateVaccines = new ValidVaccine[0];
@@ -1210,6 +1288,12 @@ public class VaccineForecastDataBean {
 
   }
 
+  /****************************************************************************/
+  /* VaccineForecastDataBean.java: ValidVaccine                               */
+  /*                                                                          */
+  /* Defines a vaccine accepted for a schedule dose and its timing            */
+  /* constraints.                                                             */
+  /****************************************************************************/
   public class ValidVaccine {
     private int vaccineId = 0;
     private Date validStartDate = null;
@@ -1224,6 +1308,9 @@ public class VaccineForecastDataBean {
       this.validAge = validAge;
     }
 
+    /**************************************************************************/
+    /* Returns a text representation of this value.                           */
+    /**************************************************************************/
     @Override
     public String toString() {
       if (validStartDate != null) {

@@ -7,6 +7,12 @@ import org.immregistries.lonestar.core.api.model.ForecastPatientInterface;
 import org.immregistries.lonestar.core.api.model.ForecastRequestInterface;
 import org.immregistries.lonestar.core.api.model.ForecastVaccinationInterface;
 
+/******************************************************************************/
+/* ForecastRequest.java                                                       */
+/*                                                                            */
+/* Collects patient data, vaccinations, and options for a forecast            */
+/* invocation.                                                                */
+/******************************************************************************/
 public class ForecastRequest implements ForecastRequestInterface {
   private Date forecastEvaluationDate = null;
   private String evaluationSchedule = "";

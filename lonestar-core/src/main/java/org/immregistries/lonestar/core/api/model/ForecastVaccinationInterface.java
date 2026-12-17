@@ -8,6 +8,11 @@ import java.util.Date;
  * @author Nathan Bunker
  * 
  */
+/******************************************************************************/
+/* ForecastVaccinationInterface.java                                          */
+/*                                                                            */
+/* Defines the contract for forecast vaccination data and operations.         */
+/******************************************************************************/
 public interface ForecastVaccinationInterface {
 
   public static final String STATUS_VALID = "V";

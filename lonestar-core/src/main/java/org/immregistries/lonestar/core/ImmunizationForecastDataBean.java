@@ -8,6 +8,12 @@ import org.immregistries.lonestar.core.model.Assumption;
 /**
  * @author Nathan Bunker
  */
+/******************************************************************************/
+/* ImmunizationForecastDataBean.java                                          */
+/*                                                                            */
+/* Stores forecast dates, status, and explanatory details for a vaccine       */
+/* series.                                                                    */
+/******************************************************************************/
 public class ImmunizationForecastDataBean {
 
   public static final String HIB = "Hib";
@@ -77,10 +83,18 @@ public class ImmunizationForecastDataBean {
   private Date seasonEnd = null;
   private List<Assumption> assumptionList = new ArrayList<Assumption>();
 
+  /****************************************************************************/
+  /* Initializes immunization forecast data bean state from the supplied      */
+  /* values.                                                                  */
+  /****************************************************************************/
   public ImmunizationForecastDataBean() {
     // default constructor
   }
 
+  /****************************************************************************/
+  /* Initializes immunization forecast data bean state from the supplied      */
+  /* values.                                                                  */
+  /****************************************************************************/
   public ImmunizationForecastDataBean(ImmunizationForecastDataBean copy) {
     this.forecastNameOriginal = copy.getForecastNameOriginal();
     this.forecastName = copy.getForecastName();
@@ -106,6 +120,9 @@ public class ImmunizationForecastDataBean {
     return assumptionList;
   }
 
+  /****************************************************************************/
+  /* Checks for assumptions.                                                  */
+  /****************************************************************************/
   public boolean hasAssumptions() {
     return assumptionList.size() > 0;
   }
@@ -161,6 +178,9 @@ public class ImmunizationForecastDataBean {
   /**
    * @see java.lang.Object#toString()
    */
+  /****************************************************************************/
+  /* Returns a text representation of this value.                             */
+  /****************************************************************************/
   public String toString() {
     return " {" + immregid + "," + forecastName + ","
         + new DateTime(due == null ? 0 : due.getTime()).toString("M/D/Y") + "}";

@@ -15,10 +15,19 @@ import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.VaccineForecastManagerInterface;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
+/******************************************************************************/
+/* ForecastHandlerCore.java                                                   */
+/*                                                                            */
+/* Runs the forecasting engine and consolidates dose evaluations and          */
+/* recommendations.                                                           */
+/******************************************************************************/
 public class ForecastHandlerCore {
   private static final String[] MMR_FORECASTS = { ImmunizationForecastDataBean.MEASLES,
       ImmunizationForecastDataBean.MUMPS, ImmunizationForecastDataBean.RUBELLA };
 
+  /****************************************************************************/
+  /* Combines related antigen results into vaccine recommendations.           */
+  /****************************************************************************/
   public static boolean consolidate(List<ImmunizationForecastDataBean> forecastList, String[] f,
       String label) {
     boolean same = true;
@@ -69,6 +78,9 @@ public class ForecastHandlerCore {
     return null;
   }
 
+  /****************************************************************************/
+  /* Removes forecast for this component.                                     */
+  /****************************************************************************/
   public static ImmunizationForecastDataBean removeForecast(
       List<ImmunizationForecastDataBean> forecastList, String forecastName) {
     for (Iterator<ImmunizationForecastDataBean> it = forecastList.iterator(); it.hasNext();) {
@@ -81,6 +93,9 @@ public class ForecastHandlerCore {
     return null;
   }
 
+  /****************************************************************************/
+  /* Checks whether two values represent the same date.                       */
+  /****************************************************************************/
   public static boolean sameDate(Date date1, Date date2) {
     if (date1 == null && date2 == null) {
       return true;
@@ -92,6 +107,9 @@ public class ForecastHandlerCore {
     return d1.equals(d2);
   }
 
+  /****************************************************************************/
+  /* Removes the matching collection entry.                                   */
+  /****************************************************************************/
   public static void remove(List<ImmunizationForecastDataBean> forecastList, String forecastName) {
     for (Iterator<ImmunizationForecastDataBean> it = forecastList.iterator(); it.hasNext();) {
       ImmunizationForecastDataBean forecastExamine = it.next();
@@ -101,6 +119,9 @@ public class ForecastHandlerCore {
     }
   }
 
+  /****************************************************************************/
+  /* Builds a comment for generated schedule output.                          */
+  /****************************************************************************/
   private static void comment(List<ImmunizationForecastDataBean> forecastList,
       String forecastName, String dose, String comment) {
     for (Iterator<ImmunizationForecastDataBean> it = forecastList.iterator(); it.hasNext();) {
@@ -113,8 +134,14 @@ public class ForecastHandlerCore {
     }
   }
 
+  /****************************************************************************/
+  /* Orders forecast recommendations for consistent output.                   */
+  /****************************************************************************/
   public static void sort(List<ImmunizationForecastDataBean> forecastList) {
     Collections.sort(forecastList, new Comparator<ImmunizationForecastDataBean>() {
+      /************************************************************************/
+      /* Compares expected and actual values and records differences.         */
+      /************************************************************************/
       public int compare(ImmunizationForecastDataBean forecast1,
           ImmunizationForecastDataBean forecast2) {
         if (forecast1.getSortOrder() < forecast2.getSortOrder()) {
@@ -133,6 +160,9 @@ public class ForecastHandlerCore {
     return vaccineForecastManager;
   }
 
+  /****************************************************************************/
+  /* Initializes forecast handler core state from the supplied values.        */
+  /****************************************************************************/
   public ForecastHandlerCore(VaccineForecastManagerInterface vaccineForecastManager) {
     this.vaccineForecastManager = vaccineForecastManager;
   }
@@ -156,6 +186,10 @@ public class ForecastHandlerCore {
     this.detailLog = detailLog;
   }
 
+  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and  */
+  /* dose details.                                                            */
+  /****************************************************************************/
   public String forecast(List<VaccinationDoseDataBean> doseList, PatientRecordDataBean patient,
       List<ImmunizationInterface> imms, DateTime forecastDate, Map<String, List<Trace>> traceMap,
       List<ImmunizationForecastDataBean> resultList, ForecastOptions forecastOptions)

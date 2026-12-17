@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoneStar FITS results</title>
+<style>__THEME_CSS__</style>
+<script>__THEME_JS__</script>
+<style>__REPORT_CSS__</style>
+</head>
+<body class="report workspace-page">
+<div class="workspace">
+<aside class="workspace-sidebar">
+    <a class="workspace-brand" href="#overview"><img class="brand-logo" src="__BRAND_LOGO__" alt="Bunker Software Group" data-logo-theme="light"><img class="brand-logo" src="__BRAND_LOGO_DARK__" alt="Bunker Software Group" data-logo-theme="dark"><span>LoneStar</span></a>
+    <nav class="workspace-nav" aria-label="Report sections">
+        <a href="#overview">Overview</a>
+        <a href="#vaccine-groups">Vaccine groups</a>
+        <a href="#case-results">Case results</a>
+    </nav>
+    <div class="sidebar-footer"><p>FITS regression report</p><button class="theme-toggle" data-theme-toggle type="button">Dark mode</button></div>
+</aside>
+<main>
+<header class="report-heading page-heading" id="overview"><div><h1>Forecast test results</h1><p id="metadata" class="muted"></p></div></header>
+<div id="cards" class="cards" aria-label="Result totals"></div>
+<section class="overview" aria-label="Run overview">
+<div class="agreement"><span class="eyebrow">Forecast agreement</span><strong id="agreement-value"></strong><span id="agreement-caption" class="muted"></span></div>
+<div class="verdict"><p id="gate" role="status"></p><p id="gate-description" class="muted"></p><div id="distribution" class="distribution" role="img"></div><div class="legend"><span class="legend-pass">Passed</span><span class="legend-fail">Mismatched</span><span class="legend-error">Errors</span></div></div>
+</section>
+
+<details class="coverage"><summary>What this run checks</summary><p>Forecast checks cover expected status, earliest date, and recommended date when supplied. Engine dose evaluations and past-due dates are shown for inspection. Dose evaluations and past-due dates are outside the current assertions.</p></details>
+<section id="vaccine-groups" class="section-block">
+<div class="section-heading"><h2>Vaccine groups</h2><p class="muted">Select a group to explore its cases.</p></div>
+<div class="table-panel scroll"><table><thead><tr><th>Vaccine group</th><th class="numeric">Cases</th><th>Agreement</th><th class="numeric">Passed</th><th class="numeric">Mismatched</th><th class="numeric">Errors</th><th class="numeric">Required failures</th></tr></thead><tbody id="groups"></tbody></table></div>
+</section>
+<section id="case-results" class="section-block">
+<div class="section-heading"><div><h2>Case results</h2><p id="count" class="muted" aria-live="polite"></p></div><button id="download" class="secondary">Export filtered JSON</button></div>
+<div class="filter-panel">
+<label class="search-field"><span>Search cases</span><input id="search" type="search" placeholder="ID, title, vaccine, or difference"></label>
+<div class="filters">
+<label><span>Result</span><select id="status"><option value="">All results</option><option value="PASS">Passed</option><option value="FAIL">Mismatched</option><option value="ERROR">Errors</option></select></label>
+<label><span>Vaccine group</span><select id="group"><option value="">All groups</option></select></label>
+<label><span>Test plan</span><select id="plan"><option value="">All plans</option></select></label>
+<label><span>Requirement</span><select id="required"><option value="">All cases</option><option value="required">Required cases</option><option value="regression">Required failures</option></select></label>
+<button id="reset" class="secondary">Reset filters</button>
+</div></div>
+<div id="cases" class="case-list"></div>
+<div class="pagination"><span id="page" class="muted"></span><div><button id="previous">Previous</button><button id="next">Next</button></div></div>
+</section>
+<footer class="report-footer">LoneStar Vaccine Forecaster · FITS regression results</footer>
+</main>
+</div>
+<script id="data" type="application/json">__FITS_DATA__</script>
+<script>__REPORT_JS__</script>
+</body>
+</html>

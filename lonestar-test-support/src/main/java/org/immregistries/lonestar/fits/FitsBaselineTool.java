@@ -13,10 +13,21 @@ import java.util.List;
  * Deliberately regenerates the candidate FITS pass baseline after a full-suite
  * review.
  */
+/******************************************************************************/
+/* FitsBaselineTool.java                                                      */
+/*                                                                            */
+/* Runs FITS fixtures and writes a baseline of passing cases.                 */
+/******************************************************************************/
 public final class FitsBaselineTool {
+    /**************************************************************************/
+    /* Initializes fits baseline tool state from the supplied values.         */
+    /**************************************************************************/
     private FitsBaselineTool() {
     }
 
+    /**************************************************************************/
+    /* Runs this command-line entry point using the supplied arguments.       */
+    /**************************************************************************/
     public static void main(String[] args) throws Exception {
         if (args.length != 1 || !"--update".equals(args[0])) {
             throw new IllegalArgumentException("Usage: FitsBaselineTool --update");
@@ -48,6 +59,9 @@ public final class FitsBaselineTool {
         System.out.println("Wrote " + passing.size() + " required passing FITS cases to " + output);
     }
 
+    /**************************************************************************/
+    /* Locates the repository root used by the tooling.                       */
+    /**************************************************************************/
     private static Path repositoryRoot() {
         Path root = Paths.get("").toAbsolutePath();
         if (!Files.isDirectory(root.resolve("lonestar-core"))) {

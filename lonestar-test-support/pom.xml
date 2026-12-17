@@ -27,4 +27,15 @@
       <version>2.8.9</version>
     </dependency>
   </dependencies>
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>src/test/resources</directory>
+        <includes><include>fits/**</include></includes>
+      </resource>
+    </resources>
+  </build>
 </project>
