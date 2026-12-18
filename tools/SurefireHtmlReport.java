@@ -10,18 +10,17 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
-/******************************************************************************/
-/* SurefireHtmlReport.java                                                    */
-/*                                                                            */
-/* Converts saved Maven XML test results into a standalone local HTML report. */
-/******************************************************************************/
+/* SurefireHtmlReport
+ * Converts saved Maven XML test results into a standalone local HTML report.
+ */
 public final class SurefireHtmlReport {
+    /* Case
+     * Represents case data and operations.
+     */
     private record Case(String suite, String name, String status, String seconds, String details) {}
 
-    /**************************************************************************/
-    /* Generates HTML from saved XML without rerunning tests. Accepts an      */
-    /* output path followed by optional Surefire report directories.         */
-    /**************************************************************************/
+    /* Generates HTML from saved XML without rerunning tests. Accepts an
+     * output path followed by optional Surefire report directories. */
     public static void main(String[] args) throws Exception {
         Path output = Path.of(args.length == 0 ? "target/test-report/index.html" : args[0]);
         List<Path> directories = new ArrayList<>();
@@ -83,9 +82,7 @@ public final class SurefireHtmlReport {
                 + output.toAbsolutePath());
     }
 
-    /**************************************************************************/
-    /* Builds result totals, searchable rows, and expandable diagnostics.     */
-    /**************************************************************************/
+    /* Builds result totals, searchable rows, and expandable diagnostics. */
     private static String render(List<Case> cases, String sources) {
         StringBuilder html = new StringBuilder("""
                 <!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -153,9 +150,7 @@ public final class SurefireHtmlReport {
         return html.toString();
     }
 
-    /**************************************************************************/
-    /* Escapes XML-derived text before inserting it into the HTML document.   */
-    /**************************************************************************/
+    /* Escapes XML-derived text before inserting it into the HTML document. */
     private static String escape(String value) {
         return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                 .replace("\"", "&quot;").replace("'", "&#39;");

@@ -7,12 +7,10 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.net.Socket;
 
-/******************************************************************************/
-/* ForecastHandler.java                                                       */
-/*                                                                            */
-/* Handles one TCP connection by reading a caret request and returning its    */
-/* forecast response.                                                         */
-/******************************************************************************/
+/* ForecastHandler
+ * Handles one TCP connection by reading a caret request and returning its
+ * forecast response.
+ */
 public class ForecastHandler extends Thread {
   private Socket socket;
   private DataInputStream input = null;
@@ -20,18 +18,14 @@ public class ForecastHandler extends Thread {
   private ForecastServer forecastServer = null;
 
 
-  /****************************************************************************/
-  /* Initializes forecast handler state from the supplied values.             */
-  /****************************************************************************/
+  /* Initializes forecast handler state from the supplied values. */
   public ForecastHandler(Socket socket, ForecastServer forecastServer) {
     this.socket = socket;
     this.forecastServer = forecastServer;
 
   }
 
-  /****************************************************************************/
-  /* Executes the work assigned to this thread.                               */
-  /****************************************************************************/
+  /* Executes the work assigned to this thread. */
   public void run() {
     setup();
     if (input == null || output == null) {
@@ -67,9 +61,7 @@ public class ForecastHandler extends Thread {
     }
   }
 
-  /****************************************************************************/
-  /* Closes the resources held by this object.                                */
-  /****************************************************************************/
+  /* Closes the resources held by this object. */
   private void close() {
     try {
       output.close();
@@ -81,9 +73,7 @@ public class ForecastHandler extends Thread {
     }
   }
 
-  /****************************************************************************/
-  /* Sets the up.                                                             */
-  /****************************************************************************/
+  /* Sets the up. */
   private void setup() {
     try {
       input = new DataInputStream(socket.getInputStream());

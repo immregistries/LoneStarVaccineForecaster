@@ -11,19 +11,17 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-/** Offline CVX and forecast-series index derived from the bundled schedule. */
-/******************************************************************************/
-/* ScheduleCvxIndex.java                                                      */
-/*                                                                            */
-/* Derives offline CVX mappings and forecast series matches from schedule     */
-/* XML.                                                                       */
-/******************************************************************************/
+/* ScheduleCvxIndex
+ * Offline CVX and forecast-series index derived from the bundled schedule.
+ * Derives offline CVX mappings and forecast series matches from schedule XML.
+ */
 final class ScheduleCvxIndex {
     private static ScheduleCvxIndex instance;
 
     private final Map<String, Integer> vaccineIds = new HashMap<String, Integer>();
     private final Map<String, List<String>> forecastNames = new HashMap<String, List<String>>();
 
+    /* Returns the instance. */
     static synchronized ScheduleCvxIndex getInstance() throws Exception {
         if (instance == null) {
             instance = new ScheduleCvxIndex();
@@ -31,15 +29,13 @@ final class ScheduleCvxIndex {
         return instance;
     }
 
-    /**************************************************************************/
-    /* Initializes schedule cvx index state from the supplied values.         */
-    /**************************************************************************/
+    /* Initializes schedule cvx index state from the supplied values. */
     private ScheduleCvxIndex() throws Exception {
         InputStream input = ScheduleCvxIndex.class.getClassLoader().getResourceAsStream("ForecastSchedule.xml");
         if (input == null) {
             throw new IllegalStateException("ForecastSchedule.xml is not available on the classpath");
         }
-        Document document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(input);
+        Document document = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory().newDocumentBuilder().parse(input);
         NodeList forecasts = document.getDocumentElement().getChildNodes();
         for (int index = 0; index < forecasts.getLength(); index++) {
             Node node = forecasts.item(index);
@@ -73,9 +69,7 @@ final class ScheduleCvxIndex {
         }
     }
 
-    /**************************************************************************/
-    /* Resolves a CVX code to an internal vaccine identifier.                 */
-    /**************************************************************************/
+    /* Resolves a CVX code to an internal vaccine identifier. */
     int vaccineId(String cvx) {
         Integer vaccineId = vaccineIds.get(normalize(cvx));
         if (vaccineId == null) {
@@ -84,17 +78,13 @@ final class ScheduleCvxIndex {
         return vaccineId.intValue();
     }
 
-    /**************************************************************************/
-    /* Checks whether a recommendation matches the expected forecast series.  */
-    /**************************************************************************/
+    /* Checks whether a recommendation matches the expected forecast series. */
     boolean matchesForecast(String cvx, String forecastName) {
         List<String> names = forecastNames.get(normalize(cvx));
         return names != null && names.contains(forecastName);
     }
 
-    /**************************************************************************/
-    /* Normalizes text for comparison.                                        */
-    /**************************************************************************/
+    /* Normalizes text for comparison. */
     private static String normalize(String value) {
         if (value == null) {
             return null;

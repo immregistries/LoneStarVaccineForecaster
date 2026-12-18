@@ -2,10 +2,13 @@
 
 const report = JSON.parse(document.getElementById('data').textContent);
 const all = report.cases;
+// Finds a page element by its identifier.
 const element = id => document.getElementById(id);
+// Encodes untrusted text for HTML output.
 const escapeHtml = value => String(value ?? '—').replace(/[&<>"']/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
+// Performs the count operation.
 const count = value => value.toLocaleString();
 const pageSize = 40;
 const labels = { PASS: 'Passed', FAIL: 'Mismatch', ERROR: 'Error' };
@@ -16,9 +19,13 @@ const totals = {
     FAIL: all.filter(item => item.status === 'FAIL').length,
     ERROR: all.filter(item => item.status === 'ERROR').length
 };
+// Performs the failures operation.
 const failures = all.filter(item => item.required && item.status !== 'PASS');
+// Performs the required count operation.
 const requiredCount = all.filter(item => item.required).length;
+// Performs the schedules operation.
 const schedules = [...new Set(all.map(item => item.schedule).filter(Boolean))];
+// Performs the percent operation.
 const percent = (value, total) => total ? `${(value / total * 100).toFixed(1)}%` : '—';
 
 element('metadata').textContent = [
@@ -34,6 +41,7 @@ element('gate').textContent = all.length === 0 ? 'No cases executed'
 element('gate').className = failures.length || !all.length ? 'FAIL' : 'PASS';
 element('gate-description').textContent = `${count(requiredCount)} required cases · ${count(failures.length)} required failures`;
 
+// Performs the segments operation.
 function segments(passed, mismatched, errors) {
     const total = passed + mismatched + errors;
     return [['pass', passed], ['fail', mismatched], ['error', errors]].map(([type, value]) =>
@@ -51,6 +59,7 @@ element('cards').innerHTML = metrics.map(([name, value, result]) => `
         <span>${name}</span><strong>${count(value)}</strong>
     </button>`).join('');
 
+// Performs the options operation.
 function options(id, values) {
     for (const value of [...new Set(values)].sort()) {
         const option = document.createElement('option');
@@ -60,6 +69,7 @@ function options(id, values) {
     }
 }
 options('group', all.map(item => item.input.groupName || ''));
+// Performs the plans operation.
 const plans = new Map(all.map(item => [item.input.testPlanId, item.input.testPlanName]));
 for (const [id, name] of plans) {
     const option = document.createElement('option');
@@ -67,12 +77,18 @@ for (const [id, name] of plans) {
     option.textContent = name ? `${name} (${id})` : id;
     element('plan').append(option);
 }
+// Performs the groups operation.
 const groups = [...new Set(all.map(item => item.input.groupName || ''))].sort();
 element('groups').innerHTML = groups.map(group => {
+    // Performs the rows operation.
     const rows = all.filter(item => (item.input.groupName || '') === group);
+    // Performs the passed operation.
     const passed = rows.filter(item => item.status === 'PASS').length;
+    // Performs the mismatched operation.
     const mismatched = rows.filter(item => item.status === 'FAIL').length;
+    // Performs the errors operation.
     const errors = rows.filter(item => item.status === 'ERROR').length;
+    // Performs the required failures operation.
     const requiredFailures = rows.filter(item => item.required && item.status !== 'PASS').length;
     return `<tr>
         <td><button data-group="${escapeHtml(group)}">${escapeHtml(group || '(ungrouped)')}</button></td>
@@ -94,6 +110,7 @@ element('groups').addEventListener('click', event => {
     }
 });
 
+// Performs the table operation.
 function table(rows, fields) {
     if (!rows?.length) return '<p class="empty">None recorded</p>';
     return `<div class="table-panel scroll"><table><thead><tr>
@@ -103,6 +120,7 @@ function table(rows, fields) {
         </tr>`).join('')}</tbody></table></div>`;
 }
 
+// Performs the detail operation.
 function detail(item) {
     const input = item.input;
     const source = input.source;
@@ -143,6 +161,7 @@ function detail(item) {
             ${table(item.evaluations, [['date', 'Date'], ['cvx', 'CVX'], ['forecast', 'Forecast'], ['status', 'Status'], ['reason', 'Reason']])}</div>`;
 }
 
+// Performs the render operation.
 function render() {
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages - 1);
@@ -168,7 +187,9 @@ element('cases').addEventListener('toggle', event => {
         node.dataset.loaded = 'true';
     }
 }, true);
+// Performs the search text operation.
 const searchText = new Map(all.map(item => [item, JSON.stringify(item).toLowerCase()]));
+// Performs the apply operation.
 function apply() {
     const query = element('search').value.trim().toLowerCase();
     filtered = all.filter(item => (!query || searchText.get(item).includes(query))
@@ -180,6 +201,7 @@ function apply() {
     page = 0;
     render();
 }
+// Performs the reset filters operation.
 function resetFilters() {
     for (const id of ['search', 'status', 'group', 'plan', 'required']) element(id).value = '';
 }

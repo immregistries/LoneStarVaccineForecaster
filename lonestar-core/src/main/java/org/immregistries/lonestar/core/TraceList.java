@@ -5,12 +5,9 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-/******************************************************************************/
-/* TraceList.java                                                             */
-/*                                                                            */
-/* Collects evaluation traces and controls the detail of recorded             */
-/* explanations.                                                              */
-/******************************************************************************/
+/* TraceList
+ * Collects evaluation traces and controls the detail of recorded explanations.
+ */
 public class TraceList extends ArrayList<Trace> {
   private static final String BULLET_POINT_START = "+";
   private static final String RED = "[RED]";
@@ -21,16 +18,12 @@ public class TraceList extends ArrayList<Trace> {
   private String forecastName = "";
   private String forecastLabel = "";
 
-  /****************************************************************************/
-  /* Initializes trace list state from the supplied values.                   */
-  /****************************************************************************/
+  /* Initializes trace list state from the supplied values. */
   public TraceList() {
     this.explanationList = new ArrayList<String>();
   }
 
-  /****************************************************************************/
-  /* Initializes trace list state from the supplied values.                   */
-  /****************************************************************************/
+  /* Initializes trace list state from the supplied values. */
   public TraceList(TraceList traceList) {
     this.explanationList = new ArrayList<String>(traceList.explanationList);
     this.statusDescription = traceList.statusDescription;
@@ -38,35 +31,43 @@ public class TraceList extends ArrayList<Trace> {
     this.forecastLabel = traceList.forecastLabel;
   }
 
+  /* Returns the forecast name. */
   public String getForecastName() {
     return forecastName;
   }
 
+  /* Updates the forecast name. */
   public void setForecastName(String forecastName) {
     this.forecastName = forecastName;
   }
 
+  /* Returns the forecast label. */
   public String getForecastLabel() {
     return forecastLabel;
   }
 
+  /* Updates the forecast label. */
   public void setForecastLabel(String forecastLabel) {
     this.forecastLabel = forecastLabel;
   }
 
+  /* Returns the status description. */
   public String getStatusDescription() {
     return statusDescription;
   }
 
+  /* Updates the status description. */
   public void setStatusDescription(String statusDescription) {
     this.statusDescription = statusDescription;
   }
 
+  /* Returns the explanation. */
   @Deprecated
   public String getExplanation() {
     return getExplanation(DecisionProcessFormat.HTML);
   }
 
+  /* Returns the explanation. */
   public String getExplanation(DecisionProcessFormat decisionProcessFormat) {
     StringWriter stringWriter = new StringWriter();
     PrintWriter printWriter = new PrintWriter(stringWriter);
@@ -79,9 +80,7 @@ public class TraceList extends ArrayList<Trace> {
     return stringWriter.toString();
   }
 
-  /****************************************************************************/
-  /* Prints explanation for this component.                                   */
-  /****************************************************************************/
+  /* Prints explanation for this component. */
   public void printExplanation(DecisionProcessFormat decisionProcessFormat,
       PrintWriter printWriter) {
     if (decisionProcessFormat == DecisionProcessFormat.HTML) {
@@ -91,13 +90,12 @@ public class TraceList extends ArrayList<Trace> {
     }
   }
 
-  /****************************************************************************/
-  /* Prints explanation for this component.                                   */
-  /****************************************************************************/
+  /* Prints explanation for this component. */
   public void printExplanation(PrintWriter out, DecisionProcessFormat decisionProcessFormat) {
 
   }
 
+  /* Returns the explanation in html. */
   public void getExplanationInHtml(PrintWriter out) {
     out.print("<ul>");
     boolean bulletPointStarted = false;
@@ -140,21 +138,22 @@ public class TraceList extends ArrayList<Trace> {
     out.print("</ul>");
   }
 
+  /* Updates the explanation red. */
   public void setExplanationRed() {
     explanationList.add(RED);
   }
 
+  /* Updates the explanation blue. */
   public void setExplanationBlue() {
     explanationList.add(BLUE);
   }
 
+  /* Updates the explanation bullet point start. */
   public void setExplanationBulletPointStart() {
     explanationList.add(BULLET_POINT_START);
   }
 
-  /****************************************************************************/
-  /* Adds explanation for this component.                                     */
-  /****************************************************************************/
+  /* Adds explanation for this component. */
   public void addExplanation(String explanation) {
     if (explanation != null) {
       explanation = explanation.trim();
@@ -167,6 +166,7 @@ public class TraceList extends ArrayList<Trace> {
     }
   }
 
+  /* Returns the explanation in text. */
   public void getExplanationInText(PrintWriter out) {
     boolean needBullPointStarted = true;
     for (String explanation : explanationList) {
@@ -191,9 +191,7 @@ public class TraceList extends ArrayList<Trace> {
     }
   }
 
-  /****************************************************************************/
-  /* Appends wrap line for this component.                                    */
-  /****************************************************************************/
+  /* Appends wrap line for this component. */
   private void appendWrapLine(String explanation, PrintWriter out, int lineLengthMax) {
     if (explanation.length() <= lineLengthMax) {
       out.print(explanation);

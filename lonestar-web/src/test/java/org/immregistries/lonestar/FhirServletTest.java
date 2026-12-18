@@ -5,15 +5,11 @@ import java.io.InputStream;
 import org.immregistries.lonestar.FhirServlet.ForecastInput;
 import org.immregistries.lonestar.core.ImmunizationInterface;
 
-/******************************************************************************/
-/* FhirServletTest.java                                                       */
-/*                                                                            */
-/* Provides a command-line smoke check for parsing sample FHIR input.         */
-/******************************************************************************/
+/* FhirServletTest
+ * Provides a command-line smoke check for parsing sample FHIR input.
+ */
 public class FhirServletTest {
-  /****************************************************************************/
-  /* Runs this command-line entry point using the supplied arguments.         */
-  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments. */
   public static void main(String args[]) throws Exception {
     FhirTestServlet fhirTestServlet = new FhirTestServlet();
     String content = FhirTestServlet.JSON_EXAMPLE;

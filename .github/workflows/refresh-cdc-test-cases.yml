@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: cdc-test-case-refresh
@@ -17,18 +17,26 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13'
       - name: Test the CDC importer
         run: python -m unittest discover -s tools -p test_update_cdc_test_cases.py
       - name: Download and import current CDC workbooks
         run: python tools/update_cdc_test_cases.py
-      - name: Commit changed CDC cases
+      - name: Open an update PR for Nathan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
         shell: bash
         run: |
           git add -- lonestar-test-support/src/test/resources/fits/cdc/cases.json
@@ -36,7 +44,29 @@ jobs:
             echo "CDC test cases are unchanged."
             exit 0
           fi
+          if gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+            --json headRefName --jq \
+            'any(.[]; .headRefName | startswith("automation/cdc-"))' \
+            | grep -qx true; then
+            echo "A CDC update PR already awaits review."
+            exit 0
+          fi
+          branch="automation/cdc-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh CDC CDSi test cases"
-          git push
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          printf '%s\n' \
+            'Updates frozen public CDC test cases from the published workbooks.' \
+            '' 'Importer tests passed. Nathan must review before merge.' \
+            'Run the regression, dependency, and security checks on this branch.' \
+            > "$RUNNER_TEMP/cdc-update-pr.md"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE_BRANCH" \
+            --head "$branch" --reviewer nathanbunker \
+            --title 'Refresh CDC CDSi test cases' \
+            --body-file "$RUNNER_TEMP/cdc-update-pr.md"
+          # Token-created PRs need explicit dispatch to start their checks.
+          gh workflow run verify.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+          gh workflow run codeql.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"

@@ -14,42 +14,40 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
-/******************************************************************************/
-/* ForecastSchedule.java                                                      */
-/*                                                                            */
-/* Loads and organizes vaccine schedules and their configured rules.          */
-/******************************************************************************/
+/* ForecastSchedule
+ * Loads and organizes vaccine schedules and their configured rules.
+ */
 public class ForecastSchedule {
   private List<VaccineForecastDataBean> vaccineForecastList =
       new ArrayList<VaccineForecastDataBean>();
   private String scheduleName = "";
 
+  /* Returns the vaccine forecast list. */
   public List<VaccineForecastDataBean> getVaccineForecastList() {
     return vaccineForecastList;
   }
 
+  /* Updates the vaccine forecast list. */
   public void setVaccineForecastList(List<VaccineForecastDataBean> vaccineForecastList) {
     this.vaccineForecastList = vaccineForecastList;
   }
 
+  /* Returns the schedule name. */
   public String getScheduleName() {
     return scheduleName;
   }
 
+  /* Updates the schedule name. */
   public void setScheduleName(String scheduleName) {
     this.scheduleName = scheduleName;
   }
 
-  /****************************************************************************/
-  /* Initializes forecast schedule state from the supplied values.            */
-  /****************************************************************************/
+  /* Initializes forecast schedule state from the supplied values. */
   public ForecastSchedule() {
     // default
   }
 
-  /****************************************************************************/
-  /* Initializes from text for this component.                                */
-  /****************************************************************************/
+  /* Initializes from text for this component. */
   public void initFromText(String text, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     InputStream is = new ByteArrayInputStream(text.getBytes());
@@ -60,9 +58,7 @@ public class ForecastSchedule {
     }
   }
 
-  /****************************************************************************/
-  /* Initializes from resource for this component.                            */
-  /****************************************************************************/
+  /* Initializes from resource for this component. */
   public ForecastSchedule initFromResource(String resource,
       VaccineForecastManagerInterface forecastManager) throws Exception {
     InputStream is = this.getClass().getClassLoader().getResourceAsStream(resource);
@@ -79,14 +75,12 @@ public class ForecastSchedule {
     return this;
   }
 
-  /****************************************************************************/
-  /* Initializes resources required to handle requests.                       */
-  /****************************************************************************/
+  /* Initializes resources required to handle requests. */
   public void init(InputStream is, VaccineForecastManagerInterface forecastManager)
       throws ParserConfigurationException, Exception, SAXException, IOException {
     DocumentBuilderFactory factory;
     DocumentBuilder builder;
-    factory = DocumentBuilderFactory.newInstance();
+    factory = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory();
     factory.setIgnoringComments(true);
     factory.setIgnoringElementContentWhitespace(true);
     factory.setNamespaceAware(true);
@@ -94,9 +88,7 @@ public class ForecastSchedule {
     processDocument(builder.parse(new InputSource(is)), forecastManager);
   }
 
-  /****************************************************************************/
-  /* Processes document for this component.                                   */
-  /****************************************************************************/
+  /* Processes document for this component. */
   protected Object processDocument(Document node, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     Node n = node.getFirstChild();
@@ -106,9 +98,7 @@ public class ForecastSchedule {
     return null;
   }
 
-  /****************************************************************************/
-  /* Processes node for this component.                                       */
-  /****************************************************************************/
+  /* Processes node for this component. */
   private void processNode(Node n, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     String name = n.getNodeName();

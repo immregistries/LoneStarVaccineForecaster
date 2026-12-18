@@ -12,10 +12,14 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 
+/* FitsFixtureTest
+ * Verifies fits fixture behavior.
+ */
 class FitsFixtureTest {
     private static final boolean STRICT = Boolean.getBoolean("fits.full");
     private static final FitsRunReport REPORT = new FitsRunReport(STRICT);
 
+    /* Performs the runs frozen fits fixtures operation. */
     @TestFactory
     List<DynamicTest> runsFrozenFitsFixtures() throws Exception {
         FitsPassBaseline baseline = FitsPassBaseline.load();
@@ -54,6 +58,7 @@ class FitsFixtureTest {
         })).collect(Collectors.toList());
     }
 
+    /* Writes report. */
     @AfterAll
     static void writeReport() throws Exception {
         Path directory = Path.of("target", "fits-report");

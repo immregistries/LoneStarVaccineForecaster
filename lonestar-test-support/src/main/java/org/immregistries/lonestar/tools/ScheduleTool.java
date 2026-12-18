@@ -29,26 +29,20 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-/******************************************************************************/
-/* ScheduleTool.java                                                          */
-/*                                                                            */
-/* Validates schedule XML and generates runtime bundles and human-readable    */
-/* views.                                                                     */
-/******************************************************************************/
+/* ScheduleTool
+ * Validates schedule XML and generates runtime bundles and human-readable
+ * views.
+ */
 public final class ScheduleTool {
     private static final Set<String> TERMINAL_TARGETS = new HashSet<String>(
             Arrays.asList("COMPLETE", "INVALID", "CONTRA", "FINISHED"));
     private static final String DEFAULT_SCHEDULE_NAME = "TCH-2018-08-24";
 
-    /**************************************************************************/
-    /* Initializes schedule tool state from the supplied values.              */
-    /**************************************************************************/
+    /* Initializes schedule tool state from the supplied values. */
     private ScheduleTool() {
     }
 
-    /**************************************************************************/
-    /* Runs this command-line entry point using the supplied arguments.       */
-    /**************************************************************************/
+    /* Runs this command-line entry point using the supplied arguments. */
     public static void main(String[] args) throws Exception {
         if (args.length != 1 || !Arrays.asList("split", "validate", "assemble", "render", "generate")
                 .contains(args[0])) {
@@ -75,9 +69,7 @@ public final class ScheduleTool {
         }
     }
 
-    /**************************************************************************/
-    /* Splits delimited text into individual values.                          */
-    /**************************************************************************/
+    /* Splits delimited text into individual values. */
     private static void split(Path runtimeSchedule, Path seriesDirectory) throws Exception {
         Document document = parse(runtimeSchedule);
         Element root = document.getDocumentElement();
@@ -94,9 +86,7 @@ public final class ScheduleTool {
         System.out.println("Split " + index + " schedule series into " + seriesDirectory);
     }
 
-    /**************************************************************************/
-    /* Loads and validate for this component.                                 */
-    /**************************************************************************/
+    /* Loads and validate for this component. */
     private static List<SeriesDocument> loadAndValidate(Path seriesDirectory) throws Exception {
         require(Files.isDirectory(seriesDirectory), "Missing schedule source directory " + seriesDirectory);
         List<Path> paths = new ArrayList<Path>();
@@ -121,9 +111,7 @@ public final class ScheduleTool {
         return series;
     }
 
-    /**************************************************************************/
-    /* Validates series for this component.                                   */
-    /**************************************************************************/
+    /* Validates series for this component. */
     public static void generate(Path repository) throws Exception {
         PathsConfig paths = new PathsConfig(repository);
         List<SeriesDocument> series = loadAndValidate(paths.seriesDirectory);
@@ -131,8 +119,9 @@ public final class ScheduleTool {
         render(series, paths.webScheduleDirectory);
     }
 
+    /* Performs the validate series xml operation. */
     public static void validateSeriesXml(String xml) throws Exception {
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        DocumentBuilderFactory factory = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         Document document = factory.newDocumentBuilder().parse(
                 new org.xml.sax.InputSource(new java.io.StringReader(xml)));
@@ -142,6 +131,7 @@ public final class ScheduleTool {
         validateSeries(root, Path.of(root.getAttribute("seriesName") + " draft"));
     }
 
+    /* Performs the validate series operation. */
     private static void validateSeries(Element forecast, Path path) {
         Set<String> vaccineNames = new HashSet<String>();
         for (Element vaccine : children(forecast, "vaccine")) {
@@ -192,9 +182,7 @@ public final class ScheduleTool {
         }
     }
 
-    /**************************************************************************/
-    /* Validates vaccine references for this component.                       */
-    /**************************************************************************/
+    /* Validates vaccine references for this component. */
     private static void validateVaccineReferences(Element forecast, Set<String> vaccineNames,
             Path path) {
         String[] referenceAttributes = { "vaccineName", "previousVaccineName", "historyOfVaccineName",
@@ -212,9 +200,7 @@ public final class ScheduleTool {
         }
     }
 
-    /**************************************************************************/
-    /* Combines per-series XML sources into the runtime schedule bundle.      */
-    /**************************************************************************/
+    /* Combines per-series XML sources into the runtime schedule bundle. */
     private static void assemble(List<SeriesDocument> series, Path runtimeSchedule) throws Exception {
         String scheduleName = DEFAULT_SCHEDULE_NAME;
         if (Files.exists(runtimeSchedule)) {
@@ -231,9 +217,7 @@ public final class ScheduleTool {
         System.out.println("Assembled " + series.size() + " schedule series into " + runtimeSchedule);
     }
 
-    /**************************************************************************/
-    /* Generates human-readable schedule documentation.                       */
-    /**************************************************************************/
+    /* Generates human-readable schedule documentation. */
     private static void render(List<SeriesDocument> series, Path webScheduleDirectory) throws IOException {
         Files.createDirectories(webScheduleDirectory);
         for (SeriesDocument source : series) {
@@ -246,9 +230,7 @@ public final class ScheduleTool {
         System.out.println("Rendered " + series.size() + " schedule views into " + webScheduleDirectory);
     }
 
-    /**************************************************************************/
-    /* Renders html for this component.                                       */
-    /**************************************************************************/
+    /* Renders html for this component. */
     private static String renderHtml(Element forecast, String stem) {
         String seriesName = attribute(forecast, "seriesName");
         StringBuilder html = new StringBuilder();
@@ -287,9 +269,7 @@ public final class ScheduleTool {
         return html.toString();
     }
 
-    /**************************************************************************/
-    /* Renders svg for this component.                                        */
-    /**************************************************************************/
+    /* Renders svg for this component. */
     private static String renderSvg(Element forecast) {
         List<Element> schedules = children(forecast, "schedule");
         Map<String, Element> byName = new HashMap<String, Element>();
@@ -336,17 +316,13 @@ public final class ScheduleTool {
         return svg.append("</svg>\n").toString();
     }
 
-    /**************************************************************************/
-    /* Centers text within the requested output width.                        */
-    /**************************************************************************/
+    /* Centers text within the requested output width. */
     private static int[] center(Element schedule) {
         return new int[] { 120 + (positionValue(schedule, "column", 1) - 1) * 220,
                 80 + (positionValue(schedule, "row", fallbackIndex(schedule)) - 1) * 130 };
     }
 
-    /**************************************************************************/
-    /* Returns the value at the requested field position.                     */
-    /**************************************************************************/
+    /* Returns the value at the requested field position. */
     private static int positionValue(Element schedule, String attributeName, int fallback) {
         List<Element> positions = children(schedule, "pos");
         if (positions.size() != 1) {
@@ -356,9 +332,7 @@ public final class ScheduleTool {
         return value.isEmpty() ? fallback : Integer.parseInt(value);
     }
 
-    /**************************************************************************/
-    /* Finds a fallback forecast match when the primary lookup fails.         */
-    /**************************************************************************/
+    /* Finds a fallback forecast match when the primary lookup fails. */
     private static int fallbackIndex(Element schedule) {
         NodeList nodes = schedule.getParentNode().getChildNodes();
         int index = 0;
@@ -374,9 +348,7 @@ public final class ScheduleTool {
         return 1;
     }
 
-    /**************************************************************************/
-    /* Extracts timing rules for schedule comparison.                         */
-    /**************************************************************************/
+    /* Extracts timing rules for schedule comparison. */
     private static String timing(Element schedule) {
         List<String> values = new ArrayList<String>();
         for (String name : Arrays.asList("valid", "early", "due", "overdue", "finished")) {
@@ -389,9 +361,7 @@ public final class ScheduleTool {
         return join(values, " | ");
     }
 
-    /**************************************************************************/
-    /* Collects schedule transition targets.                                  */
-    /**************************************************************************/
+    /* Collects schedule transition targets. */
     private static String transitions(Element schedule) {
         List<String> values = new ArrayList<String>();
         for (Element indicate : children(schedule, "indicate")) {
@@ -400,9 +370,7 @@ public final class ScheduleTool {
         return join(values, " | ");
     }
 
-    /**************************************************************************/
-    /* Returns matching direct XML child elements.                            */
-    /**************************************************************************/
+    /* Returns matching direct XML child elements. */
     private static List<Element> children(Element parent, String tagName) {
         List<Element> elements = new ArrayList<Element>();
         NodeList nodes = parent.getChildNodes();
@@ -415,9 +383,7 @@ public final class ScheduleTool {
         return elements;
     }
 
-    /**************************************************************************/
-    /* Returns matching XML descendant elements.                              */
-    /**************************************************************************/
+    /* Returns matching XML descendant elements. */
     private static List<Element> descendants(Element parent, String tagName) {
         List<Element> elements = new ArrayList<Element>();
         NodeList nodes = parent.getElementsByTagName(tagName);
@@ -427,25 +393,19 @@ public final class ScheduleTool {
         return elements;
     }
 
-    /**************************************************************************/
-    /* Parses source text into the component data model.                      */
-    /**************************************************************************/
+    /* Parses source text into the component data model. */
     private static Document parse(Path path) throws Exception {
         return builder().parse(path.toFile());
     }
 
-    /**************************************************************************/
-    /* Creates an empty XML document.                                         */
-    /**************************************************************************/
+    /* Creates an empty XML document. */
     private static Document newDocument() throws ParserConfigurationException {
         return builder().newDocument();
     }
 
-    /**************************************************************************/
-    /* Creates a builder for constructing the configured value.               */
-    /**************************************************************************/
+    /* Creates a builder for constructing the configured value. */
     private static DocumentBuilder builder() throws ParserConfigurationException {
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        DocumentBuilderFactory factory = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
@@ -454,37 +414,30 @@ public final class ScheduleTool {
         return factory.newDocumentBuilder();
     }
 
-    /**************************************************************************/
-    /* Writes xml for this component.                                         */
-    /**************************************************************************/
+    /* Writes xml for this component. */
     private static void writeXml(Document document, Path path) throws IOException, TransformerException {
         Files.createDirectories(path.getParent());
-        Transformer transformer = TransformerFactory.newInstance().newTransformer();
+        Transformer transformer = org.immregistries.lonestar.core.SecureXml.transformerFactory().newTransformer();
         transformer.setOutputProperty(OutputKeys.INDENT, "yes");
         transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
         transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
         StringWriter writer = new StringWriter();
         transformer.transform(new DOMSource(document), new StreamResult(writer));
-        Files.write(path, writer.toString().getBytes(StandardCharsets.UTF_8));
+        Files.write(path, writer.toString().replaceAll("(?m)[\\t ]+$", "")
+                .getBytes(StandardCharsets.UTF_8));
     }
 
-    /**************************************************************************/
-    /* Reads an XML attribute value.                                          */
-    /**************************************************************************/
+    /* Reads an XML attribute value. */
     private static String attribute(Element element, String name) {
         return element.hasAttribute(name) ? element.getAttribute(name).trim() : "";
     }
 
-    /**************************************************************************/
-    /* Derives the filename stem used for generated output.                   */
-    /**************************************************************************/
+    /* Derives the filename stem used for generated output. */
     private static String fileStem(String value) {
         return value.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");
     }
 
-    /**************************************************************************/
-    /* Combines values into delimited text.                                   */
-    /**************************************************************************/
+    /* Combines values into delimited text. */
     private static String join(List<String> values, String separator) {
         StringBuilder result = new StringBuilder();
         for (String value : values) {
@@ -496,36 +449,28 @@ public final class ScheduleTool {
         return result.toString();
     }
 
-    /**************************************************************************/
-    /* Escapes special characters for output.                                 */
-    /**************************************************************************/
+    /* Escapes special characters for output. */
     private static String escape(String value) {
         return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                 .replace("\"", "&quot;");
     }
 
-    /**************************************************************************/
-    /* Checks a required condition and reports invalid input.                 */
-    /**************************************************************************/
+    /* Checks a required condition and reports invalid input. */
     private static void require(boolean condition, String message) {
         if (!condition) {
             throw new IllegalArgumentException(message);
         }
     }
 
-    /**************************************************************************/
-    /* ScheduleTool.java: SeriesDocument                                      */
-    /*                                                                        */
-    /* Associates one schedule source path with its parsed XML document.      */
-    /**************************************************************************/
+    /* SeriesDocument
+     * Associates one schedule source path with its parsed XML document.
+     */
     private static final class SeriesDocument {
         private final Path path;
         private final Document document;
         private final Element forecast;
 
-        /**********************************************************************/
-        /* Initializes series document state from the supplied values.        */
-        /**********************************************************************/
+        /* Initializes series document state from the supplied values. */
         private SeriesDocument(Path path, Document document, Element forecast) {
             this.path = path;
             this.document = document;
@@ -533,28 +478,22 @@ public final class ScheduleTool {
         }
     }
 
-    /**************************************************************************/
-    /* ScheduleTool.java: PathsConfig                                         */
-    /*                                                                        */
-    /* Resolves source and output paths used by schedule generation.          */
-    /**************************************************************************/
+    /* PathsConfig
+     * Resolves source and output paths used by schedule generation.
+     */
     private static final class PathsConfig {
         private final Path runtimeSchedule;
         private final Path seriesDirectory;
         private final Path webScheduleDirectory;
 
-        /**********************************************************************/
-        /* Initializes paths config state from the supplied values.           */
-        /**********************************************************************/
+        /* Initializes paths config state from the supplied values. */
         private PathsConfig(Path root) {
             runtimeSchedule = root.resolve("lonestar-core/src/main/resources/ForecastSchedule.xml");
             seriesDirectory = root.resolve("lonestar-core/src/main/schedules");
             webScheduleDirectory = root.resolve("lonestar-web/src/main/webapp/schedules");
         }
 
-        /**********************************************************************/
-        /* Resolves tool paths relative to the working directory.             */
-        /**********************************************************************/
+        /* Resolves tool paths relative to the working directory. */
         private static PathsConfig fromWorkingDirectory() {
             Path directory = Paths.get("").toAbsolutePath();
             if (!Files.isDirectory(directory.resolve("lonestar-core"))) {

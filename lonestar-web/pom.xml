@@ -67,5 +67,14 @@
   </dependencies>
   <build>
     <finalName>lonestar</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <configuration>
+          <packagingExcludes>lsv-forecaster.jar,lsv-forecaster-test.jar,lsvfweb.war</packagingExcludes>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

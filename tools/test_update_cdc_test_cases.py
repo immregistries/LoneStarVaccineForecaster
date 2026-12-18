@@ -16,6 +16,7 @@ REL = 'http://schemas.openxmlformats.org/package/2006/relationships'
 
 
 def xlsx(records, date1904=False):
+    """Performs the xlsx operation."""
     headers = list(dict.fromkeys(key for record in records for key in record))
     sheet = ET.Element(f'{{{MAIN}}}worksheet')
     data = ET.SubElement(sheet, f'{{{MAIN}}}sheetData')
@@ -47,6 +48,7 @@ def xlsx(records, date1904=False):
 
 
 def case(**changes):
+    """Performs the case operation."""
     result = {'CDC_Test_ID': 'test-1', 'Test_Case_Name': 'No history', 'DOB': '2020-01-01',
               'Gender': 'F', 'Assessment_Date': '2020-01-15', 'Series_Status': 'Not Complete',
               'Vaccine_Group': 'HepA', 'Earliest_Date': '2021-01-01', 'Recommended_Date': '2021-01-01'}
@@ -55,12 +57,15 @@ def case(**changes):
 
 
 def sources(version='4.47'):
+    """Performs the sources operation."""
     return [{'kind': kind, 'version': version, 'url': f'https://www.cdc.gov/{kind}-v{version}.xlsx'}
             for kind in ['healthy', 'conditions']]
 
 
 class CdcUpdaterTest(unittest.TestCase):
+    """CdcUpdaterTest: cdc updater test behavior."""
     def test_discovers_both_current_downloads_without_pinning_versions(self):
+        """Checks discovers both current downloads without pinning versions."""
         html = '''<a href="/iis/downloads/cdsi-healthy-childhood-and-adult-test-cases-v4.48.xlsx"><span>CDSi Test Cases – Healthy Childhood and Adult, version 4.48</span></a>
         <a href="/iis/downloads/CDSi-underlying-conditions-test-cases-v4.7.xlsx">CDSi Test Cases – Underlying Conditions, version 4.7</a>
         <a href="/supporting-data-v4.99.xlsx">Supporting Data</a>'''
@@ -72,6 +77,7 @@ class CdcUpdaterTest(unittest.TestCase):
             updater.discover('<a href="healthy-v4.48.xlsx">Healthy Childhood and Adult</a>')
 
     def test_imports_dates_doses_and_underlying_observations(self):
+        """Checks imports dates doses and underlying observations."""
         row = case(CVX_1='08', Date_Administered_1='43836', MVX_1='MSD',
                    Evaluation_Status_1='Not Valid', Evaluation_Reason_1='Age: Too Young',
                    Observation_Code_1='042', Observation_Text_1='Smoke cigarettes')
@@ -86,6 +92,7 @@ class CdcUpdaterTest(unittest.TestCase):
         self.assertEqual(2, result['source']['row'])
 
     def test_supports_both_excel_date_systems_and_rejects_missing_or_invalid_dates(self):
+        """Checks supports both excel date systems and rejects missing or."""
         self.assertEqual('1904-01-01', updater.date_value('0', True))
         self.assertEqual('1900-01-01', updater.date_value('1', False))
         self.assertEqual('1900-03-01', updater.date_value('61', False))
@@ -96,16 +103,19 @@ class CdcUpdaterTest(unittest.TestCase):
             updater.date_value('', False, True)
 
     def test_invalid_or_duplicate_cases_are_rejected(self):
+        """Checks invalid or duplicate cases are rejected."""
         for rows in [[case(), case()], [case(CVX_1='107')], [case(Series_Status='unrecognized')]]:
             with self.assertRaises(ValueError):
                 updater.normalize(xlsx(rows), sources()[0])
 
     def test_text_only_observations_are_preserved(self):
+        """Checks text only observations are preserved."""
         row = case(Observation_Text_1='Anaphylaxis to previous dose')
         fixture = updater.normalize(xlsx([row]), sources()[1])[0]
         self.assertEqual('Anaphylaxis to previous dose', fixture['observations'][0]['text'])
 
     def test_updated_bundle_removes_retired_cases_and_replace_failure_preserves_snapshot(self):
+        """Checks updated bundle removes retired cases and replace failure."""
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'cases.json'
             old = xlsx([case(), case(CDC_Test_ID='retired-case')])
@@ -122,6 +132,7 @@ class CdcUpdaterTest(unittest.TestCase):
             self.assertEqual(['cases.json'], [file.name for file in output.parent.iterdir()])
 
     def test_unchanged_runs_preserve_bytes_and_failed_refresh_preserves_last_snapshot(self):
+        """Checks unchanged runs preserve bytes and failed refresh preserves."""
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'cases.json'
             content = xlsx([case()])
@@ -130,6 +141,7 @@ class CdcUpdaterTest(unittest.TestCase):
             self.assertFalse(updater.refresh(sources(), lambda source: content, output))
             self.assertEqual(previous, output.read_bytes())
             def corrupt_second(source):
+                """Performs the corrupt second operation."""
                 return content if source['kind'] == 'healthy' else b'not a workbook'
             with self.assertRaises(zipfile.BadZipFile):
                 updater.refresh(sources('4.48'), corrupt_second, output)
@@ -143,10 +155,47 @@ class CdcUpdaterTest(unittest.TestCase):
 
     @patch.object(updater, 'urlopen')
     def test_http_403_is_reported_without_repeated_downloads(self, urlopen):
+        """Checks http 403 is reported without repeated downloads."""
         urlopen.side_effect = HTTPError('https://www.cdc.gov/file.xlsx', 403, 'Forbidden', {}, None)
         with self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
             updater.download('https://www.cdc.gov/file.xlsx')
         self.assertEqual(1, urlopen.call_count)
+
+
+class ImportSecurityTests(unittest.TestCase):
+    """ImportSecurityTests: reject unsafe downloads and oversized workbooks."""
+
+    def test_rejects_non_cdc_and_insecure_urls(self):
+        """Reject untrusted hosts, credentials, ports, and redirect targets."""
+        for url in ('http://www.cdc.gov/data.xlsx', 'https://attacker.invalid/data',
+                    'https://www.cdc.gov.attacker.invalid/data',
+                    'https://user:secret@www.cdc.gov/data', 'https://www.cdc.gov:8443/data'):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                updater.validate_url(url)
+        with self.assertRaises(ValueError):
+            updater.CdcRedirectHandler().redirect_request(
+                None, None, 302, '', {}, 'http://127.0.0.1/private')
+
+    @patch.object(updater, 'MAX_DOWNLOAD', 8)
+    @patch.object(updater, 'urlopen')
+    def test_bounds_downloads(self, open_url):
+        """Reject a response that exceeds the configured download budget."""
+        open_url.return_value = io.BytesIO(b'123456789')
+        with self.assertRaises(ValueError):
+            updater.download('https://www.cdc.gov/data.xlsx')
+
+    def test_rejects_xml_entities_in_multiple_encodings(self):
+        """Reject entity declarations before parsing UTF-8 or UTF-16 XML."""
+        xml = '<!DOCTYPE a [<!ENTITY x "payload">]><a>&x;</a>'
+        for encoding in ('utf-8', 'utf-16'):
+            with self.subTest(encoding=encoding), self.assertRaises(ValueError):
+                updater.parse_xml(xml.encode(encoding))
+
+    @patch.object(updater, 'MAX_WORKBOOK_XML', 1)
+    def test_bounds_uncompressed_workbooks(self):
+        """Reject a workbook before reading an excessive expanded payload."""
+        with self.assertRaises(ValueError):
+            list(updater.workbook_rows(xlsx([case()])))
 
 
 if __name__ == '__main__':

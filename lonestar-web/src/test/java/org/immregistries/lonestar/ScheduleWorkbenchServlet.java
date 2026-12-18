@@ -3,28 +3,32 @@ package org.immregistries.lonestar;
 import com.google.gson.*;
 import jakarta.servlet.http.*;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.nio.file.Path;
 import java.util.*;
 
-/** Registered explicitly by DevelopmentServer, never by the production WAR. */
+/* ScheduleWorkbenchServlet
+ * Registered explicitly by DevelopmentServer, never by the production WAR.
+ */
 public final class ScheduleWorkbenchServlet extends HttpServlet {
     private final Map<String,ScheduleWorkbench> workbenches = new HashMap<>();
     private final String token=UUID.randomUUID().toString();
+    /* Initializes the schedule workbench servlet. */
     public ScheduleWorkbenchServlet(Path repository) {
         for (String id : ScheduleWorkbench.GROUPS.keySet()) workbenches.put(id,new ScheduleWorkbench(repository,id));
     }
+    /* Performs the workbench operation. */
     private ScheduleWorkbench workbench(String group) {
         var result=workbenches.get(group == null ? "varicella" : group);
         if(result == null) throw new IllegalArgumentException("Unsupported vaccine group");
         return result;
     }
     private final Gson gson=new Gson();
+    /* Handles an incoming HTTP request. */
     @Override protected synchronized void service(HttpServletRequest request,HttpServletResponse response) throws IOException {
         response.setContentType("application/json;charset=UTF-8");
         response.setHeader("Cache-Control","no-store");
         try {
-            if(!InetAddress.getByName(request.getRemoteAddr()).isLoopbackAddress()) {
+            if(!WebAccess.isLocal(request)) {
                 response.setStatus(403); throw new IllegalArgumentException("Local development access only");
             }
             Object result;

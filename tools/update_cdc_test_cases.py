@@ -17,13 +17,37 @@ import tempfile
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 import xml.etree.ElementTree as ET
 import zipfile
 
 PAGE_URL = "https://www.cdc.gov/iis/cdsi/"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "lonestar-test-support/src/test/resources/fits/cdc/cases.json"
+MAX_DOWNLOAD = 32 * 1024 * 1024
+MAX_WORKBOOK_XML = 256 * 1024 * 1024
+
+
+def validate_url(url):
+    """Allow only HTTPS requests to the CDC's public hosts and default port."""
+    parsed = urlparse(url)
+    host = parsed.hostname or ""
+    if (parsed.scheme != "https" or parsed.username or parsed.password
+            or parsed.port not in (None, 443)
+            or not (host == "cdc.gov" or host.endswith(".cdc.gov"))):
+        raise ValueError("CDC downloads require an HTTPS CDC host")
+
+
+class CdcRedirectHandler(HTTPRedirectHandler):
+    """CdcRedirectHandler: validate redirects before opening a new connection."""
+
+    def redirect_request(self, request, fp, code, message, headers, new_url):
+        """Reject redirects outside the approved CDC download boundary."""
+        validate_url(new_url)
+        return super().redirect_request(request, fp, code, message, headers, new_url)
+
+
+urlopen = build_opener(CdcRedirectHandler()).open
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 RELATION_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 # The same group CVX values used by the existing frozen NIST fixture collection.
@@ -43,28 +67,34 @@ STATUSES = {"NOT_COMPLETE", "COMPLETE", "AGED_OUT", "CONTRAINDICATED", "IMMUNE",
 
 
 class Links(HTMLParser):
+    """Links: links behavior."""
     def __init__(self):
+        """Initializes this object."""
         super().__init__()
         self.links = []
         self.href = None
         self.parts = []
 
     def handle_starttag(self, tag, attrs):
+        """Performs the handle starttag operation."""
         if tag == "a":
             self.href = dict(attrs).get("href")
             self.parts = []
 
     def handle_data(self, text):
+        """Performs the handle data operation."""
         if self.href:
             self.parts.append(text)
 
     def handle_endtag(self, tag):
+        """Performs the handle endtag operation."""
         if tag == "a" and self.href:
             self.links.append((self.href, " ".join(self.parts)))
             self.href = None
 
 
 def workbook_kind(value):
+    """Performs the workbook kind operation."""
     normalized = re.sub(r"[^a-z]", "", value.lower())
     if "healthychildhoodandadult" in normalized:
         return "healthy"
@@ -74,6 +104,7 @@ def workbook_kind(value):
 
 
 def version(value):
+    """Performs the version operation."""
     match = re.search(r"(?:version\s*|[-_]v)(\d+(?:\.\d+)+)", value, re.I)
     if not match:
         raise ValueError(f"No workbook version found in {value!r}")
@@ -81,10 +112,12 @@ def version(value):
 
 
 def version_key(value):
+    """Performs the version key operation."""
     return tuple(int(part) for part in value.split("."))
 
 
 def discover(html, page_url=PAGE_URL):
+    """Performs the discover operation."""
     parser = Links()
     parser.feed(html)
     found = {}
@@ -105,11 +138,16 @@ def discover(html, page_url=PAGE_URL):
 
 
 def download(url):
+    """Download a bounded CDC document with retries for transient failures."""
+    validate_url(url)
     request = Request(url, headers={"User-Agent": "LoneStar-CDC-Test-Case-Updater/1.0", "Accept": "*/*"})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=45) as response:
-                return response.read()
+                content = response.read(MAX_DOWNLOAD + 1)
+                if len(content) > MAX_DOWNLOAD:
+                    raise ValueError("CDC download exceeds 32 MiB")
+                return content
         except HTTPError as error:
             if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
                 raise RuntimeError(f"CDC download failed with HTTP {error.code}: {url}") from error
@@ -120,20 +158,35 @@ def download(url):
 
 
 def xml_text(element):
+    """Performs the xml text operation."""
     if element is None:
         return ""
     return "".join(part.text or "" for part in element.findall(".//m:t", NS))
 
 
+def parse_xml(content):
+    """Reject entity declarations before parsing public workbook XML."""
+    declarations = content.replace(b"\x00", b"")
+    if b"<!DOCTYPE" in declarations or b"<!ENTITY" in declarations:
+        raise ValueError("Workbook XML must not declare DTDs or entities")
+    return ET.fromstring(content)
+
+
 def workbook_rows(content):
+    """Read workbook rows only within bounded ZIP and XML resources."""
+    if len(content) > MAX_DOWNLOAD:
+        raise ValueError("Workbook exceeds 32 MiB")
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        entries = archive.infolist()
+        if len(entries) > 10_000 or sum(item.file_size for item in entries) > MAX_WORKBOOK_XML:
+            raise ValueError("Workbook decompression exceeds its resource budget")
         strings = []
         if "xl/sharedStrings.xml" in archive.namelist():
-            strings = [xml_text(item) for item in ET.fromstring(archive.read("xl/sharedStrings.xml"))]
-        book = ET.fromstring(archive.read("xl/workbook.xml"))
+            strings = [xml_text(item) for item in parse_xml(archive.read("xl/sharedStrings.xml"))]
+        book = parse_xml(archive.read("xl/workbook.xml"))
         properties = book.find("m:workbookPr", NS)
         date1904 = properties is not None and properties.get("date1904") in {"1", "true"}
-        relations = {item.get("Id"): item.get("Target") for item in ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))}
+        relations = {item.get("Id"): item.get("Target") for item in parse_xml(archive.read("xl/_rels/workbook.xml.rels"))}
         matches = []
         for sheet in book.find("m:sheets", NS):
             if "deleted" in sheet.get("name", "").lower():
@@ -141,7 +194,7 @@ def workbook_rows(content):
             target = relations[sheet.get(RELATION_ID)]
             target = target.lstrip("/") if target.startswith("/") else posixpath.normpath("xl/" + target)
             rows = []
-            for row in ET.fromstring(archive.read(target)).findall("m:sheetData/m:row", NS):
+            for row in parse_xml(archive.read(target)).findall("m:sheetData/m:row", NS):
                 cells = {}
                 for cell in row.findall("m:c", NS):
                     column = re.sub(r"\d", "", cell.get("r", ""))
@@ -166,6 +219,7 @@ def workbook_rows(content):
 
 
 def date_value(value, date1904, required=False):
+    """Performs the date value operation."""
     if not value or value.strip().lower() in {"n/a", "na", "-"}:
         if required:
             raise ValueError("Required date is missing")
@@ -193,10 +247,12 @@ def date_value(value, date1904, required=False):
 
 
 def numbered_fields(row, prefix):
+    """Performs the numbered fields operation."""
     return sorted(int(match.group(1)) for key in row if (match := re.fullmatch(prefix + r"_(\d+)", key)))
 
 
 def normalize(content, source):
+    """Performs the normalize operation."""
     sheet, records, date1904 = workbook_rows(content)
     cases = []
     identities = set()
@@ -270,6 +326,7 @@ def normalize(content, source):
 
 @contextmanager
 def update_lock(output):
+    """Performs the update lock operation."""
     key = hashlib.sha256(str(output.resolve()).encode()).hexdigest()[:20]
     lock_path = Path(tempfile.gettempdir()) / ("lonestar-cdc-" + key + ".lock")
     with lock_path.open("a+b") as lock:
@@ -295,6 +352,7 @@ def update_lock(output):
 
 def refresh(sources, fetch, output=OUTPUT):
     # Download and validate both releases before replacing the single saved bundle.
+    """Performs the refresh operation."""
     cases = []
     metadata = []
     for source in sources:
@@ -334,6 +392,7 @@ def refresh(sources, fetch, output=OUTPUT):
 
 
 def local_sources(directory):
+    """Performs the local sources operation."""
     found = {}
     for file in directory.glob("*.xlsx"):
         if file.name.startswith("~$"):
@@ -351,6 +410,7 @@ def local_sources(directory):
 
 
 def main():
+    """Runs the command-line entry point."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-workbooks", type=Path, help="Import downloaded CDC workbooks without network access")
     parser.add_argument("--output", type=Path, default=OUTPUT)

@@ -1,23 +1,20 @@
 package org.immregistries.lonestar.core.logic;
 
-/******************************************************************************/
-/* FinishStep.java                                                            */
-/*                                                                            */
-/* Finalizes forecast results after schedule evaluation.                      */
-/******************************************************************************/
+/* FinishStep
+ * Finalizes forecast results after schedule evaluation.
+ */
 public class FinishStep extends ActionStep {
 
   public static final String NAME = "Finish";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Finalizes forecast results after schedule evaluation. Returns the next   */
-  /* workflow action.                                                         */
-  /****************************************************************************/
+  /* Finalizes forecast results after schedule evaluation. Returns the next
+   * workflow action. */
   @Override
   public String doAction(DataStore dataStore) throws Exception {
     dataStore.traces = null;

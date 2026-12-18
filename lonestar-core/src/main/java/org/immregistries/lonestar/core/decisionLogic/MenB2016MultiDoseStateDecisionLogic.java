@@ -4,26 +4,25 @@ import java.util.List;
 import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.logic.DataStore;
 
-/******************************************************************************/
-/* MenB2016MultiDoseStateDecisionLogic.java                                   */
-/*                                                                            */
-/* Selects the appropriate multidose meningococcal B schedule state.          */
-/******************************************************************************/
+/* MenB2016MultiDoseStateDecisionLogic
+ * Selects the appropriate multidose meningococcal B schedule state.
+ */
 public class MenB2016MultiDoseStateDecisionLogic extends MenB2016DecisionLogic {
 
-  /**
-   * Determines which schedule to transition to next.
-   * 
-   * This method is only entered if there are both Bexsero and Trumenba doses present.
-   */
+  /* Determines which schedule to transition to next. This method is only
+   * entered if there are both Bexsero and Trumenba doses present. */
   @Override
   public String getTransition(DataStore ds) {
     init(ds);
     ds.log("Start DL MenB Decision Logic for Multiple Dose State");
-    //    final String secondDoseNeeded = getTransitionValue(TRANSITION_SECOND_DOSE_NEEDED);
-    //    final String finalDoseNeeded = getTransitionValue(TRANSITION_FINAL_DOSE_NEEDED);
-    //    final String noMoreDosesNeeded = getTransitionValue(TRANSITION_NO_MORE_DOSES_NEEDED);
-    //    final String nextBexseroDoseNeeded = "B2";//getConstantValue(VALID_VACCINE);
+    // final String secondDoseNeeded =
+    // getTransitionValue(TRANSITION_SECOND_DOSE_NEEDED);
+    // final String finalDoseNeeded =
+    // getTransitionValue(TRANSITION_FINAL_DOSE_NEEDED);
+    // final String noMoreDosesNeeded =
+    // getTransitionValue(TRANSITION_NO_MORE_DOSES_NEEDED);
+    // final String nextBexseroDoseNeeded =
+    // "B2";//getConstantValue(VALID_VACCINE);
 
     List<VaccinationDoseDataBean> validVaccinations = ds.getDoseList();
 

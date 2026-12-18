@@ -6,23 +6,20 @@ import org.immregistries.lonestar.core.TimePeriod;
 import org.immregistries.lonestar.core.VaccineForecastDataBean;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.Contraindicate;
 
-/******************************************************************************/
-/* DetermineRangesStep.java                                                   */
-/*                                                                            */
-/* Calculates applicable age and interval ranges for a schedule dose.         */
-/******************************************************************************/
+/* DetermineRangesStep
+ * Calculates applicable age and interval ranges for a schedule dose.
+ */
 public class DetermineRangesStep extends ActionStep {
   public static final String NAME = "Determine Ranges";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Calculates applicable age and interval ranges for a schedule dose.       */
-  /* Returns the next workflow action.                                        */
-  /****************************************************************************/
+  /* Calculates applicable age and interval ranges for a schedule dose.
+   * Returns the next workflow action. */
   @Override
   public String doAction(DataStore ds) throws Exception {
     ds.log("Determine Ranges");
@@ -33,9 +30,7 @@ public class DetermineRangesStep extends ActionStep {
     return ChooseIndicatorStep.NAME;
   }
 
-  /****************************************************************************/
-  /* Calculates age and interval boundaries for the current schedule dose.    */
-  /****************************************************************************/
+  /* Calculates age and interval boundaries for the current schedule dose. */
   protected static void determineRanges(DataStore ds) {
     ds.whenValidText = "";
     ds.blackOutDates = new ArrayList<BlackOut>();
@@ -170,12 +165,15 @@ public class DetermineRangesStep extends ActionStep {
       if (beforePreviousInterval.isGreaterThan(ds.valid)) {
         ds.valid = new DateTime(beforePreviousInterval);
         // reversing fix as requested by TCH March 2017 (Brady)
-        // with this un-fixed, the "recommended date" is forecast correctly but still accepts early doses
+        // with this un-fixed, the "recommended date" is forecast correctly but
+        // still accepts early doses
         //        ds.validGrace = new DateTime(beforePreviousInterval);
-        //        
-        //        // apply check if the beforePreviousInterval grace period should be used instead
+        //
+        // // apply check if the beforePreviousInterval grace period should be
+        // used instead
         //        if ( ds.schedule.getBeforePreviousGrace() != null ) {
-        //          ds.validGrace = ds.schedule.getBeforePreviousGrace().getDateTimeBefore(ds.valid);
+        // ds.validGrace =
+        // ds.schedule.getBeforePreviousGrace().getDateTimeBefore(ds.valid);
         //        }
         validReason = ds.schedule.getBeforePreviousInterval()
             + " after valid dose given before previous valid dose";
@@ -238,7 +236,8 @@ public class DetermineRangesStep extends ActionStep {
       //        ds.valid = new DateTime(ds.seasonStartThis);
       //        validReason = "start of next season";
       //        validBecause = "SEASON";
-      //        ds.log("Season start is after valid date, moving valid date forward to " + ds.valid.toString("M/D/Y"));
+      // ds.log("Season start is after valid date, moving valid date forward to
+      // " + ds.valid.toString("M/D/Y"));
       //      }
       DateTime seasonDue = ds.seasonal.getDue().getDateTimeFrom(ds.seasonStartDateTime);
       if (seasonDue.isGreaterThan(ds.due)) {
@@ -349,20 +348,19 @@ public class DetermineRangesStep extends ActionStep {
 
   }
 
+  /* Updates the grace. */
   public static void setGrace(DataStore ds, TimePeriod grace) {
     if (notIgnoreGracePeriod(ds, grace)) {
       DateTime validIntervalGrace = grace.getDateTimeBefore(ds.valid);
       if (validIntervalGrace.isLessThan(ds.validGrace)) {
         // old line
-        //      if (validIntervalGrace.isGreaterThan(ds.validGrace)) { 
+        //      if (validIntervalGrace.isGreaterThan(ds.validGrace)) {
         ds.validGrace = validIntervalGrace;
       }
     }
   }
 
-  /****************************************************************************/
-  /* Determines whether grace-period rules should apply to the evaluation.    */
-  /****************************************************************************/
+  /* Determines whether grace-period rules should apply to the evaluation. */
   private static boolean notIgnoreGracePeriod(DataStore ds, TimePeriod validGrace) {
     boolean ignoreGrace = ds.getForecastOptions() != null
         && ds.getForecastOptions().isIgnoreFourDayGrace() && validGrace.isFourDay();
@@ -373,6 +371,7 @@ public class DetermineRangesStep extends ActionStep {
     return true;
   }
 
+  /* Returns the next valid dose. */
   protected static String getNextValidDose(DataStore ds,
       VaccineForecastDataBean.Schedule schedule) {
     String dose = schedule.getDose();

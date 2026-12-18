@@ -17,11 +17,17 @@ import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.fits.*;
 import org.immregistries.lonestar.tools.ScheduleTool;
 
-/** Repository editing is available only through the loopback development server. */
+/* ScheduleWorkbench
+ * Repository editing is available only through the loopback development
+ * server.
+ */
 final class ScheduleWorkbench {
     private final Path root;
     private final Path source;
     private final Group group;
+    /* Group
+     * Represents group data and operations.
+     */
     record Group(String id, String name, String file, Set<String> aliases, Set<String> cvx, String notes) {}
     static final Map<String,Group> GROUPS = Map.of(
         "varicella", new Group("varicella", "Varicella", "01-varicella.xml", Set.of("VAR","VARICELLA"), Set.of("21","94"),
@@ -29,32 +35,38 @@ final class ScheduleWorkbench {
         "hepb", new Group("hepb", "HepB", "07-hepb.xml", Set.of("HEPB","HEP B","HEPATITIS B"), Set.of("45"),
             "The saved LoneStar model has three dose branches. CDC 4.66 has 18 HepB series including Heplisav-B, Twinrix, adolescent, and risk-based pathways. Their presence in the reference does not mean those pathways are implemented. Review product-specific ages, intervals, conditional skips, and risk observations before mapping them."));
     private final Gson gson = new Gson();
+    /* Initializes the schedule workbench. */
     ScheduleWorkbench(Path root) {
         this(root, "varicella");
     }
+    /* Initializes the schedule workbench. */
     ScheduleWorkbench(Path root, String groupId) {
         this.root = root;
         group = GROUPS.get(groupId);
         if (group == null) throw new IllegalArgumentException("Unsupported vaccine group: " + groupId);
         source = root.resolve("lonestar-core/src/main/schedules/" + group.file());
     }
+    /* Performs the parse operation. */
     static Document parse(String xml) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
+        var factory = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
         return factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
     }
+    /* Performs the xml operation. */
     static String xml(Node document) throws Exception {
-        var transformer = TransformerFactory.newInstance().newTransformer();
+        var transformer = org.immregistries.lonestar.core.SecureXml.transformerFactory().newTransformer();
         transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
         var output = new StringWriter();
         transformer.transform(new DOMSource(document), new StreamResult(output));
         return output.toString();
     }
+    /* Performs the revision operation. */
     static String revision(String value) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
+    /* Performs the load operation. */
     synchronized Map<String,Object> load() throws Exception {
         String saved = Files.readString(source);
         Path reference = root.resolve("docs/reference/cdsi/4.66");
@@ -69,9 +81,11 @@ final class ScheduleWorkbench {
                 Files.readString(reference.resolve("AntigenSupportingData- " + group.name() + "-508.xml")),
                 "manifest", gson.fromJson(Files.readString(reference.resolve("manifest.json")), Map.class));
     }
+    /* Performs the bundle operation. */
     String bundle(String draft) throws Exception {
         var document = parse("<schedule/>");
-        // Match the actual runtime root attributes, including its schedule identifier.
+        // Match the actual runtime root attributes, including its schedule
+        // identifier.
         var runtime = parse(Files.readString(root.resolve("lonestar-core/src/main/resources/ForecastSchedule.xml")));
         var attributes = runtime.getDocumentElement().getAttributes();
         for (int i=0;i<attributes.getLength();i++) {
@@ -85,6 +99,7 @@ final class ScheduleWorkbench {
         }
         return xml(document);
     }
+    /* Performs the validate operation. */
     String validate(String draft) throws Exception {
         var document = parse(draft);
         if (!group.name().equals(document.getDocumentElement().getAttribute("seriesName")))
@@ -103,6 +118,7 @@ final class ScheduleWorkbench {
         var manager=new VaccineForecastManager(); manager.setForecastScheduleText(bundle); manager.init();
         return bundle;
     }
+    /* Performs the outcome operation. */
     private Map<String,Object> outcome(FitsTestCase fixture, String schedule) {
         try {
             var result=FitsEngineRunner.run(fixture,schedule);
@@ -127,9 +143,11 @@ final class ScheduleWorkbench {
             return Map.of("status","error","error",Objects.toString(error.getMessage(),error.getClass().getSimpleName()));
         }
     }
+    /* Performs the relevant operation. */
     static boolean relevant(FitsTestCase fixture) {
         return relevant(fixture, GROUPS.get("varicella"));
     }
+    /* Performs the relevant operation. */
     static boolean relevant(FitsTestCase fixture, Group group) {
         if (group.aliases().contains(Objects.toString(fixture.getGroupName(), "").toUpperCase(Locale.ROOT))) return true;
         for (var forecast : fixture.getExpectedForecasts()) {
@@ -137,9 +155,11 @@ final class ScheduleWorkbench {
         }
         return false;
     }
+    /* Performs the compare operation. */
     synchronized Map<String,Object> compare(String draft) throws Exception {
         return compare(draft, "relevant", "", "");
     }
+    /* Performs the compare operation. */
     synchronized Map<String,Object> compare(String draft, String scope, String caseNumber, String plan) throws Exception {
         if (!Set.of("relevant", "all", "case").contains(scope)) throw new IllegalArgumentException("Unknown comparison scope");
         caseNumber=caseNumber.trim(); plan=plan.trim();
@@ -168,6 +188,7 @@ final class ScheduleWorkbench {
             "errors",errors,"cases",rows,"draftRevision",revision(draft), "scope",scope,
             "selection", group.name() + " / " + ("case".equals(scope) ? caseNumber : scope));
     }
+    /* Performs the save operation. */
     synchronized Map<String,Object> save(String draft,String expectedRevision) throws Exception {
         String old=Files.readString(source);
         if(!revision(old).equals(expectedRevision)) throw new IllegalStateException("The source changed on disk. Reload before saving.");
@@ -194,6 +215,7 @@ final class ScheduleWorkbench {
         }
         return Map.of("revision",revision(draft),"message","Saved " + group.name() + " and regenerated runtime XML and schedule views. The next test dashboard run uses this saved schedule. Restart for the Forecast and Test pages.");
     }
+    /* Performs the replace operation. */
     private static void replace(Path path,String text) throws Exception {
         Path temporary=Files.createTempFile(path.getParent(),"schedule-",".tmp");
         try {

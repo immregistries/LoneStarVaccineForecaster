@@ -4,16 +4,12 @@ import java.util.List;
 import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.logic.DataStore;
 
-/******************************************************************************/
-/* MenB2017TwoDoseStateDecisionLogic.java                                     */
-/*                                                                            */
-/* Evaluates the two-dose meningococcal B schedule using the 2017 rules.      */
-/******************************************************************************/
+/* MenB2017TwoDoseStateDecisionLogic
+ * Evaluates the two-dose meningococcal B schedule using the 2017 rules.
+ */
 public class MenB2017TwoDoseStateDecisionLogic extends MenB2017DecisionLogic {
 
-  /**
-   * Determines which schedule to transition to next.
-   */
+  /* Determines which schedule to transition to next. */
   @Override
   public String getTransition(DataStore ds) {
     init(ds);

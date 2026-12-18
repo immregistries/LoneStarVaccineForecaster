@@ -8,7 +8,9 @@ import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Map;
 
-/** Serves the shared appearance assets used by web pages and offline reports. */
+/* AppearanceServlet
+ * Serves the shared appearance assets used by web pages and offline reports.
+ */
 public class AppearanceServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Map<String, String> ASSETS = Map.of(
@@ -17,11 +19,13 @@ public class AppearanceServlet extends HttpServlet {
             "/logo.png", "/bunker-logo.png",
             "/logo-dark.png", "/bunker-logo-dark.png");
 
+    /* Writes head. */
     public static void writeHead(PrintWriter out, String contextPath) {
         out.println("<link rel=\"stylesheet\" href=\"" + contextPath + "/appearance/theme.css\">");
         out.println("<script src=\"" + contextPath + "/appearance/theme.js\"></script>");
     }
 
+    /* Handles an HTTP GET request. */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String path = request.getPathInfo();

@@ -1,23 +1,20 @@
 package org.immregistries.lonestar.core.logic;
 
-/******************************************************************************/
-/* ChooseStartIndicatorStep.java                                              */
-/*                                                                            */
-/* Selects the initial indication for a vaccine series.                       */
-/******************************************************************************/
+/* ChooseStartIndicatorStep
+ * Selects the initial indication for a vaccine series.
+ */
 public class ChooseStartIndicatorStep extends ActionStep {
 
   public static final String NAME = "Choose Start Indicator";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Selects the initial indication for a vaccine series. Returns the next    */
-  /* workflow action.                                                         */
-  /****************************************************************************/
+  /* Selects the initial indication for a vaccine series. Returns the next
+   * workflow action. */
   @Override
   public String doAction(DataStore dataStore) throws Exception {
     dataStore.schedule = null;

@@ -1,6 +1,8 @@
-﻿'use strict';
+'use strict';
 
+// Finds a page element by its identifier.
 const element = id => document.getElementById(id);
+// Encodes untrusted text for HTML output.
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -13,12 +15,15 @@ let running = false;
 let loaded = false;
 let timer = null;
 let starting = false;
+let runToken = null;
 
+// Performs the show error operation.
 function showError(message) {
     element('error').textContent = message || '';
     element('error').hidden = !message;
 }
 
+// Performs the api operation.
 async function api(path, options) {
     const response = await fetch('fits-tests/' + path, { cache: 'no-store', ...options });
     const text = await response.text();
@@ -34,6 +39,7 @@ async function api(path, options) {
     return value;
 }
 
+// Performs the update buttons operation.
 function updateButtons() {
     const busy = running || starting || !loaded;
     element('run-matching').disabled = busy || !matching.length;
@@ -42,10 +48,12 @@ function updateButtons() {
     element('run-selected').textContent = `Run selected cases (${selected.size})`;
 }
 
+// Performs the page cases operation.
 function pageCases() {
     return matching.slice(page * pageSize, (page + 1) * pageSize);
 }
 
+// Performs the render operation.
 function render() {
     const pages = Math.max(1, Math.ceil(matching.length / pageSize));
     page = Math.min(page, pages - 1);
@@ -66,12 +74,14 @@ function render() {
     element('page').textContent = `Page ${page + 1} of ${pages}`;
     element('previous').disabled = page === 0;
     element('next').disabled = page + 1 >= pages;
+    // Performs the checked operation.
     const checked = pageCases().filter(item => selected.has(item.id)).length;
     element('select-page').checked = pageCases().length > 0 && checked === pageCases().length;
     element('select-page').indeterminate = checked > 0 && checked < pageCases().length;
     updateButtons();
 }
 
+// Performs the filter operation.
 function filter() {
     const query = element('search').value.trim().toLowerCase();
     matching = cases.filter(item => {
@@ -85,7 +95,9 @@ function filter() {
     render();
 }
 
+// Performs the show status operation.
 function showStatus(state) {
+    if (state.runToken) runToken = state.runToken;
     element('development-home').hidden = !state.development;
     element('xml-workbench').hidden = !state.development;
     if (state.development) {
@@ -120,6 +132,7 @@ function showStatus(state) {
     updateButtons();
 }
 
+// Performs the poll operation.
 async function poll() {
     clearTimeout(timer);
     try {
@@ -135,6 +148,7 @@ async function poll() {
     }
 }
 
+// Performs the run operation.
 async function run(items) {
     if (running || starting || !items.length) {
         return;
@@ -146,7 +160,7 @@ async function run(items) {
     try {
         const state = await api('run', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'X-LoneStar-Token': runToken },
             body: JSON.stringify({
                 caseIds: items.map(item => item.id),
                 strict: element('strict').checked
@@ -203,6 +217,7 @@ element('run-matching').onclick = () => run([...matching]);
 element('run-selected').onclick = () => run(cases.filter(item => selected.has(item.id)));
 element('refresh').onclick = poll;
 
+// Performs the initialize operation.
 async function initialize() {
     try {
         cases = await api('cases');
@@ -212,6 +227,7 @@ async function initialize() {
             option.textContent = group;
             element('group').append(option);
         }
+        // Performs the plans operation.
         const plans = new Map(cases.map(item => [item.plan, item.planName]));
         for (const [id, name] of plans) {
             const option = document.createElement('option');

@@ -12,10 +12,15 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/* FitsRunReportTest
+ * Verifies fits run report behavior.
+ */
 class FitsRunReportTest {
     @TempDir
     Path directory;
 
+    /* Performs the records failures and errors and escapes embedded data
+     * operation. */
     @Test
     void recordsFailuresAndErrorsAndEscapesEmbeddedData() throws Exception {
         FitsTestCase fixture = new Gson().fromJson("""

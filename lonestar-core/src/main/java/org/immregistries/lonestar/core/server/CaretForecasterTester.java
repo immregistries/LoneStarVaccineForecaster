@@ -5,12 +5,10 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.net.Socket;
 
-/******************************************************************************/
-/* CaretForecasterTester.java                                                 */
-/*                                                                            */
-/* Sends repeated requests to the TCP forecasting service for manual load     */
-/* testing.                                                                   */
-/******************************************************************************/
+/* CaretForecasterTester
+ * Sends repeated requests to the TCP forecasting service for manual load
+ * testing.
+ */
 public class CaretForecasterTester {
   private static String QUERY =
       "20140424^0^0^0^0^CREYG,ARLIE  Chart#: 00-00-31^31^19830215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3484^110^19830215^0^0^0|||";
@@ -21,10 +19,7 @@ public class CaretForecasterTester {
   private static int repeatCount = 100000;
   private static String versionString = null;
 
-  // java -classpath deploy/lsv-forecaster.jar org.immregistries.lonestar.core.server.CaretForecasterTester 100 5
-  /****************************************************************************/
-  /* Runs this command-line entry point using the supplied arguments.         */
-  /****************************************************************************/
+  /* Runs the socket forecasting test with the requested concurrency. */
   public static void main(String[] args) throws Exception {
     String problem = null;
     if (args.length == 0) {
@@ -78,26 +73,20 @@ public class CaretForecasterTester {
     System.out.println("Testing complete");
   }
 
-  /****************************************************************************/
-  /* CaretForecasterTester.java: TestThread                                   */
-  /*                                                                          */
-  /* Repeatedly submits test requests and measures TCP forecast responses.    */
-  /****************************************************************************/
+  /* TestThread
+   * Repeatedly submits test requests and measures TCP forecast responses.
+   */
   private static class TestThread extends Thread {
     private int id = 0;
     private int count = 0;
 
-    /**************************************************************************/
-    /* Initializes test thread state from the supplied values.                */
-    /**************************************************************************/
+    /* Initializes test thread state from the supplied values. */
     public TestThread(int id, int count) {
       this.id = id;
       this.count = count;
     }
 
-    /**************************************************************************/
-    /* Executes the work assigned to this thread.                             */
-    /**************************************************************************/
+    /* Executes the work assigned to this thread. */
     @Override
     public void run() {
       boolean goodToRun = true;

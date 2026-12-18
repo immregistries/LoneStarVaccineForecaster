@@ -13,33 +13,23 @@ import ca.uhn.fhir.validation.FhirValidator;
 import ca.uhn.fhir.validation.SingleValidationMessage;
 import ca.uhn.fhir.validation.ValidationResult;
 
-/******************************************************************************/
-/* ValidateServlet.java                                                       */
-/*                                                                            */
-/* Validates submitted FHIR resources and displays validation results.        */
-/******************************************************************************/
+/* ValidateServlet
+ * Validates submitted FHIR resources and displays validation results.
+ */
 public class ValidateServlet extends HttpServlet {
 
   private static final String ACTION_VALIDATE = "Validate";
   private static final String PARAM_ACTION = "action";
   private static final String FHIR_CONTENT = "fhirContent";
 
-  /**
-   * 
-   */
-
-  /****************************************************************************/
-  /* Processes an HTTP POST request and writes the endpoint response.         */
-  /****************************************************************************/
+  /* Processes an HTTP POST request and writes the endpoint response. */
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     doGet(req, resp);
   }
 
-  /****************************************************************************/
-  /* Processes an HTTP GET request and writes the endpoint response.          */
-  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response. */
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
 
@@ -72,7 +62,7 @@ public class ValidateServlet extends HttpServlet {
       out.println("    <form action=\"\" method=\"POST\">");
       out.println("    FHIR Content <br/>");
       out.println("    <textarea name=\"" + FHIR_CONTENT + "\" cols=\"100\" rows=\"5\">"
-          + fhirContent + "</textarea><br/>");
+          + org.immregistries.lonestar.WebOutput.html(fhirContent) + "</textarea><br/>");
       out.println("    <input type=\"submit\" name=\"" + PARAM_ACTION + "\" value=\""
           + ACTION_VALIDATE + "\"/> <br/>");
 
@@ -89,8 +79,8 @@ public class ValidateServlet extends HttpServlet {
           out.println("  </tr>");
           for (SingleValidationMessage next : result.getMessages()) {
             out.println("  <tr>");
-            out.println("    <td>" + next.getLocationString() + "</td>");
-            out.println("    <td>" + next.getMessage() + "</td>");
+            out.println("    <td>" + org.immregistries.lonestar.WebOutput.html(next.getLocationString()) + "</td>");
+            out.println("    <td>" + org.immregistries.lonestar.WebOutput.html(next.getMessage()) + "</td>");
             out.println("  </tr>");
           }
           out.println("</table>");
@@ -105,9 +95,7 @@ public class ValidateServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Writes an error response for a failed forecast request.                  */
-  /****************************************************************************/
+  /* Writes an error response for a failed forecast request. */
   protected void handleException(HttpServletResponse resp, Exception e) throws IOException {
     resp.setContentType("text/html");
     resp.setStatus(500);
@@ -124,7 +112,7 @@ public class ValidateServlet extends HttpServlet {
         "    <p>The Lone Star Vaccine Forecaster encountered a problem and was unable to evaluate the FHIR content. </p>");
     out.println("    <h2>Technical Details</h2>");
     out.println("    <pre>");
-    e.printStackTrace(out);
+    out.println("Request processing failed. Check the input and contact the administrator.");
     out.println("    </pre>");
     out.println("  </body>");
     out.println("</html>");

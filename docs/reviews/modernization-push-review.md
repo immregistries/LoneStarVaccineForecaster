@@ -1,69 +1,85 @@
 # Modernization branch publication review
 
 Prepared for Nathan Bunker (`nathanbunker`).
-
 Target: `immregistries/LoneStarVaccineForecaster`, base `master`.
 Review branch: `review/modernization-workbench-security`.
 
 ## Scope
 
-Includes the fourteen modernization commits already on `modernize-2026`, plus
-the local test dashboard, offline reports, CDC fixture importer and collection,
-Varicella/HepB XML workbench, local launcher, shared appearance, comment headers,
-and the project security/push requirements. The production core and web artifact
-split and Java 17/Jakarta migration are part of the modernization history.
+Includes the fourteen modernization commits on `modernize-2026`, the local test
+and XML maintenance workspace, reports, CDC fixture import, and project coding
+and security requirements. Nathan's approval is required before merge; this
+branch does not authorize deployment or automatic merging.
 
-## Validation
+## Security remediation
 
-- Full `mvn -q test`: passed. 6,338 tests; zero failures/errors; 3,133 skipped
-  exploratory conformance cases. The required regression baseline passed.
-- CDC importer unit tests: eight passed.
-- Working-tree whitespace check: passed. Archived upstream reference data is
-  exempt from whitespace normalization to preserve its recorded checksums.
-- Gitleaks 8.30.1 outgoing history scan (`origin/master..HEAD` before the
-  publication commit): no findings. Repeat after committing the pending files.
-- Gitleaks directory scan: two matches in the downloaded scanner README under
-  ignored `target/push-review/gitleaks`; these are outside the outgoing files.
-  No scanner allowlist or source suppression was added.
-- Earlier launcher smoke test: workspace/dashboard and both editors returned
-  HTTP 200; one live dashboard case passed using the generated disk schedule.
-- `mvn -q -DskipTests package` passed on an isolated staged-source copy. The
-  ordinary output directory is locked by an existing local server. Inspection
-  confirmed the production WAR excludes local editor classes, pages, and scripts.
-- Gitleaks 8.30.1 scan of the staged-source copy: no findings. The downloaded
-  release ZIP was verified against the official release SHA-256 checksum.
-- Final outgoing-commit scan results will be recorded in the PR.
+The initial scan matched 90 package/advisory pairs across 48 distinct advisories
+(six critical, 21 high, 16 moderate, five low). The user required remediation
+before publication. No publication exception or blanket suppression was taken.
 
-## Security findings and merge gate
+The updated resolved inventory contains 107 Maven packages and has zero OSV
+advisory matches. Coordinated updates include HAPI FHIR 9.0.1 and its BOM,
+FHIR core 6.10.3, Logback 1.5.38, Gson 2.15.0, Jackson 2.23.1,
+OpenTelemetry 1.67.0, and OGNL 3.4.13. Published HAPI metadata targets Java 17;
+compilation and runtime metadata checks verified this application's migration.
 
-The dependency scan queried OSV for 91 resolved Maven package/version pairs,
-including runtime and test dependencies. It returned 90 package/advisory matches
-across 22 packages and 48 distinct advisories: six critical,
-21 high, 16 moderate, and five low. Matches are advisory evidence, not proof
-that every vulnerable function is reachable in this application.
+Other addressed findings:
 
-These findings remain unresolved. This branch must not be treated as approved
-for production or merge until Nathan reviews remediation or a scoped exception.
-Publishing a review branch does not resolve or suppress these findings.
+- Shared bounded XML factories reject DTDs, external entities, external resource
+  access, and excessive nesting across core, web, and maintenance entry points.
+- Maintenance access requires explicit local development mode or a container
+  tester role. Socket/Host and browser-origin checks reject rebinding and
+  cross-origin requests. Production proxy loopback connections are not exempt.
+- Dashboard runs require a run token; request bodies, selections, and total run
+  time are bounded. Public forecast requests are limited to one MiB and 200
+  vaccinations. Schedule identifiers cannot contain resource traversal paths.
+- The validation form encodes submitted HTML; client error responses no longer
+  include exception stack traces. FHIR failure logging excludes request payloads.
+- CDC downloads and redirects are restricted to HTTPS CDC hosts, downloads and
+  ZIP expansion are bounded, and workbook XML entity declarations are rejected.
+- Legacy bundled JAR/WAR downloads are excluded from production packaging.
+- The CDC update workflow now creates reviewed PRs with pinned action revisions,
+  scoped permissions, and explicitly dispatched checks instead of direct writes
+  to the default branch. CODEOWNERS routes changes to Nathan.
+- Verify, CodeQL, and Dependabot configurations provide continuing checks.
+- Java class/function headers comply with the clarified 80-character/two-line
+  rules. Syntax-aware comment cleanup preserved all executable Java tokens.
+  Named Python/JavaScript helpers also received short description headers.
+- Upstream reference bytes are preserved for provenance checksums. Schedule
+  regeneration and whitespace cleanup do not change clinical rule values.
 
-Other open checklist items:
+## Validation evidence
 
-- No configured static-analysis gate, secret push protection, or required-check
-  GitHub ruleset was verified. Manual source review does not replace these.
-- The existing CDC refresh workflow writes directly to the default branch and
-  uses mutable action tags. It needs conversion to reviewed update PRs and
-  immutable action references before activation under the new policy.
-- Existing and newly added code has comment headers predating the clarified
-  two-line function-header rule. Full comment-convention cleanup is pending.
-- XML parser hardening, test endpoint access/resource limits, and generated
-  output handling need a focused security audit. This is not a clean security
-  attestation, and no dependency findings have been blanket-suppressed.
+- Exact staged-source `mvn verify` build: 6,354 tests, zero failures/errors;
+  3,133 exploratory conformance skips. All required regression cases passed.
+- Python importer/scanner tests: 16 passed.
+- OSV: 107 resolved runtime/test components, zero matches; scan errors fail closed.
+- Gitleaks 8.30.1: complete existing history and the staged-source scan passed.
+  Repeat for the final outgoing commit. No project secret suppressions were added.
+- Java comment audit: zero violations across 1,359 named functions.
+- JavaScript syntax checks and checksum-verified actionlint validation passed.
+- Local smoke: workspace/dashboard, both XML editors, and HAPI R4 metadata served;
+  a token-authorized dashboard case passed; missing tokens and hostile origins
+  were rejected, and submitted validation markup was escaped.
+- Packaging on isolated source avoids an unrelated running server's locked WAR
+  directory. The verified WAR has 214 entries, includes HAPI 9.0.1, and excludes
+  development editing components and the three obsolete download artifacts.
+- Integrity checks confirmed all 19 clinical source trees unchanged and all
+  seven CDC reference checksums preserved in the Git checkout.
 
-## Advisory inventory
+## Repository administration and review
 
-Scan source: OSV API (`api.osv.dev`); retrieved during this publication review.
-Raw local results and resolved dependency inventory are in ignored
-`target/push-review`. No credentials or patient payloads are included here.
+The current account has the `maintain` role, not administrator access. A GitHub
+administrator must enable required code owner approval, required Verify/CodeQL
+checks, restricted bypasses, and available secret push protection. Adding these
+workflow and CODEOWNERS files does not claim those settings are already enabled.
+CI outcomes are checked after publication; no merge or deployment is authorized.
+
+A zero-match dependency scan is not a guarantee that no vulnerability exists.
+The original advisory inventory below is retained as the remediation baseline;
+its old affected versions are no longer the resolved publication dependencies.
+
+## Original advisory inventory (remediated)
 
 | Advisory | Severity | Affected resolved packages |
 | --- | --- | --- |

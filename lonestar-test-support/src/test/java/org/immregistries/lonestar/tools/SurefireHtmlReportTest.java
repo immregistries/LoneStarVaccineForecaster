@@ -7,17 +7,13 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/******************************************************************************/
-/* SurefireHtmlReportTest.java                                                */
-/*                                                                            */
-/* Checks local report generation, outcome handling, and XML text escaping.  */
-/******************************************************************************/
+/* SurefireHtmlReportTest
+ * Checks local report generation, outcome handling, and XML text escaping.
+ */
 class SurefireHtmlReportTest {
     @TempDir Path temporary;
 
-    /**************************************************************************/
-    /* Checks every outcome and preserves diagnostics as escaped text.       */
-    /**************************************************************************/
+    /* Checks every outcome and preserves diagnostics as escaped text. */
     @Test
     void rendersOutcomesAndEscapesXmlText() throws Exception {
         Files.writeString(temporary.resolve("TEST-example.xml"), """
@@ -43,18 +39,14 @@ class SurefireHtmlReportTest {
         assertFalse(html.contains("<link "));
     }
 
-    /**************************************************************************/
-    /* Rejects an empty input directory instead of reporting a passing run.  */
-    /**************************************************************************/
+    /* Rejects an empty input directory instead of reporting a passing run. */
     @Test
     void rejectsMissingResults() throws Exception {
         assertNotEquals(0, generate());
         assertFalse(Files.exists(temporary.resolve("report.html")));
     }
 
-    /**************************************************************************/
-    /* Rejects external entity declarations in supplied report XML.          */
-    /**************************************************************************/
+    /* Rejects external entity declarations in supplied report XML. */
     @Test
     void rejectsExternalEntities() throws Exception {
         Files.writeString(temporary.resolve("TEST-unsafe.xml"), """
@@ -65,9 +57,7 @@ class SurefireHtmlReportTest {
         assertFalse(Files.exists(temporary.resolve("report.html")));
     }
 
-    /**************************************************************************/
-    /* Runs the standalone generator using the same JDK as the Maven tests.  */
-    /**************************************************************************/
+    /* Runs the standalone generator using the same JDK as the Maven tests. */
     private int generate() throws Exception {
         Path tool = Path.of("../tools/SurefireHtmlReport.java").toAbsolutePath().normalize();
         Path javaExecutable = Path.of(System.getProperty("java.home"), "bin", "java");

@@ -1,0 +1,62 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Run Java and Python regression tests and package artifacts
+        run: |
+          mvn -B -ntp verify
+          python -m unittest discover -s tools -p 'test_*.py'
+      - name: Check resolved dependencies against current advisories
+        run: |
+          mvn -B -ntp dependency:list -DincludeScope=test \
+            -DoutputFile=target/security-dependencies.txt -DappendOutput=false
+          python tools/security_scan.py
+      - name: Scan committed history for secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p target/security/gitleaks
+          cd target/security/gitleaks
+          gh release download v8.30.1 --repo gitleaks/gitleaks \
+            --pattern gitleaks_8.30.1_linux_x64.tar.gz \
+            --pattern gitleaks_8.30.1_checksums.txt
+          sha256sum --ignore-missing --check gitleaks_8.30.1_checksums.txt
+          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
+          cd ../../..
+          target/security/gitleaks/gitleaks git . --redact --no-banner
+      - name: Save test and dependency scan evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: validation-evidence
+          retention-days: 7
+          path: |
+            **/target/surefire-reports/*.xml
+            target/security/osv-report.json

@@ -15,16 +15,12 @@ import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 import org.junit.jupiter.api.Test;
 
-/******************************************************************************/
-/* ForecastHandlerCoreTest.java                                               */
-/*                                                                            */
-/* Verifies forecast handler core behavior through automated tests.           */
-/******************************************************************************/
+/* ForecastHandlerCoreTest
+ * Verifies forecast handler core behavior through automated tests.
+ */
 class ForecastHandlerCoreTest {
 
-    /**************************************************************************/
-    /* Checks that the core engine forecasts with its bundled schedule.       */
-    /**************************************************************************/
+    /* Checks that the core engine forecasts with its bundled schedule. */
     @Test
     void forecastsUsingTheBundledSchedule() throws Exception {
         PatientRecordDataBean patient = new PatientRecordDataBean();

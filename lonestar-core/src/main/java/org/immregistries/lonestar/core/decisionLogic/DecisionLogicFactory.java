@@ -1,19 +1,16 @@
 package org.immregistries.lonestar.core.decisionLogic;
 
-/******************************************************************************/
-/* DecisionLogicFactory.java                                                  */
-/*                                                                            */
-/* Resolves configured names to specialized vaccine decision logic.           */
-/******************************************************************************/
+/* DecisionLogicFactory
+ * Resolves configured names to specialized vaccine decision logic.
+ */
 public class DecisionLogicFactory {
   public static final String DL_FLU_2014 = "DL FLU 2014";
   public static final String DL_FLU_2015 = "DL FLU 2015";
   public static final String DL_MENB_TWO_DOSE_A = "DL Trumenba A";
   public static final String DL_MENB_TWO_DOSE_B = "DL Trumenba B";
   public static final String DL_MENB_TWO_DOSE_C = "DL Trumenba C";
-  //  public static final String DL_MENB_MULTI_DOSE = "DL MenB MultiDose";
-  //  public static final String DL_HPV_2ND_DOSE_2016= "DL HPV 2nd";
-
+  /* public static final String DL_MENB_MULTI_DOSE = "DL MenB MultiDose";
+   * public static final String DL_HPV_2ND_DOSE_2016= "DL HPV 2nd"; */
   public static DecisionLogic getDecisionLogic(String name) {
     DecisionLogic dl = null;
     if (name.equalsIgnoreCase(DL_FLU_2014)) {

@@ -13,12 +13,10 @@ import org.immregistries.lonestar.core.logic.DataStore;
 import org.immregistries.lonestar.core.logic.EndStep;
 import org.immregistries.lonestar.core.logic.StartStep;
 
-/******************************************************************************/
-/* Forecaster.java                                                            */
-/*                                                                            */
-/* Coordinates patient data, vaccination history, schedule traversal, and     */
-/* forecast generation.                                                       */
-/******************************************************************************/
+/* Forecaster
+ * Coordinates patient data, vaccination history, schedule traversal, and
+ * forecast generation.
+ */
 public class Forecaster {
 
   public static final int VARICELLA_HISTORY = 378;
@@ -32,47 +30,50 @@ public class Forecaster {
   private StringBuffer detailLog = null;
   private ForecastOptions forecastOptions = null;
 
+  /* Returns the forecast options. */
   public ForecastOptions getForecastOptions() {
     return forecastOptions;
   }
 
+  /* Updates the forecast options. */
   public void setForecastOptions(ForecastOptions forecastOptions) {
     this.forecastOptions = forecastOptions;
   }
 
+  /* Returns the traces. */
   public Map<String, List<Trace>> getTraces() {
     return traces;
   }
 
+  /* Returns the patient. */
   public PatientForecastRecordDataBean getPatient() {
     return patient;
   }
 
+  /* Updates the detail log. */
   public void setDetailLog(StringBuffer detailLog) {
     this.detailLog = detailLog;
   }
 
+  /* Returns the detail log. */
   public StringBuffer getDetailLog() {
     return detailLog;
   }
 
   private VaccineForecastManagerInterface forecastManager = null;
 
-  /****************************************************************************/
-  /* Initializes forecaster state from the supplied values.                   */
-  /****************************************************************************/
+  /* Initializes forecaster state from the supplied values. */
   public Forecaster(VaccineForecastManagerInterface forecastManager) {
     this.forecastManager = forecastManager;
   }
 
+  /* Returns the forecast schedule. */
   public ForecastSchedule getForecastSchedule() {
     return forecastManager.getForecastSchedule();
   }
 
-  /****************************************************************************/
-  /* Evaluates vaccination history and produces forecast recommendations and  */
-  /* dose details.                                                            */
-  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and
+   * dose details. */
   public List<ImmunizationForecastDataBean> forecast(List<ImmunizationForecastDataBean> resultList,
       List<VaccinationDoseDataBean> doseList, Map<String, List<Trace>> traces) throws Exception {
     if (forecastOptions == null) {
@@ -96,21 +97,22 @@ public class Forecaster {
     return dataStore.getResultList();
   }
 
+  /* Updates the patient. */
   public void setPatient(PatientForecastRecordDataBean patient) {
     this.patient = patient;
   }
 
+  /* Returns the vaccinations. */
   public List<ImmunizationInterface> getVaccinations() {
     return vaccinations;
   }
 
+  /* Updates the vaccinations. */
   public void setVaccinations(List<ImmunizationInterface> vaccList) {
     this.vaccinations = new ArrayList<ImmunizationInterface>(vaccList);
     vaccList = new ArrayList<ImmunizationInterface>(vaccList);
     Collections.sort(vaccList, new Comparator<ImmunizationInterface>() {
-      /************************************************************************/
-      /* Compares expected and actual values and records differences.         */
-      /************************************************************************/
+      /* Compares expected and actual values and records differences. */
       public int compare(ImmunizationInterface imm1, ImmunizationInterface imm2) {
         return imm1.getDateOfShot().compareTo(imm2.getDateOfShot());
       }
@@ -131,19 +133,19 @@ public class Forecaster {
     }
   }
 
+  /* Returns the forecast date. */
   public Date getForecastDate() {
     return forecastDate;
   }
 
+  /* Updates the forecast date. */
   public void setForecastDate(Date forecastDate) {
     this.forecastDate = forecastDate;
   }
 
-  /****************************************************************************/
-  /* Forecaster.java: Event                                                   */
-  /*                                                                          */
-  /* Represents a dated event considered during schedule evaluation.          */
-  /****************************************************************************/
+  /* Event
+   * Represents a dated event considered during schedule evaluation.
+   */
   private class Event {
     private Date eventDate = null;
     private List<ImmunizationInterface> immList = new ArrayList<ImmunizationInterface>();

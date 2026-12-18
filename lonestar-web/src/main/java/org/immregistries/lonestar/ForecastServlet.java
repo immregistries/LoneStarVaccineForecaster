@@ -26,12 +26,10 @@ import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 import org.immregistries.lonestar.core.server.ForecastReportPrinter;
 
-/******************************************************************************/
-/* ForecastServlet.java                                                       */
-/*                                                                            */
-/* Reads HTTP forecast parameters, invokes the engine, and formats the        */
-/* response.                                                                  */
-/******************************************************************************/
+/* ForecastServlet
+ * Reads HTTP forecast parameters, invokes the engine, and formats the
+ * response.
+ */
 public class ForecastServlet extends HttpServlet {
   // private static final String PARAM_VACCINE_MVX = "vaccineMvx";
   private static final String PARAM_VACCINE_CVX = "vaccineCvx";
@@ -64,21 +62,17 @@ public class ForecastServlet extends HttpServlet {
 
   protected static final String SCHEDULE_NAME_DEFAULT = "default";
 
-  /****************************************************************************/
-  /* Initializes resources required to handle requests.                       */
-  /****************************************************************************/
+  /* Initializes resources required to handle requests. */
   @Override
   public void init() throws ServletException {
 
     super.init();
   }
 
-  /****************************************************************************/
-  /* ForecastServlet.java: ForecastInput                                      */
-  /*                                                                          */
-  /* Collects parsed patient, vaccination, date, and option fields for a web  */
-  /* request.                                                                 */
-  /****************************************************************************/
+  /* ForecastInput
+   * Collects parsed patient, vaccination, date, and option fields for a web
+   * request.
+   */
   protected static class ForecastInput {
     protected List<VaccinationDoseDataBean> doseList = null;
     protected PatientRecordDataBean patient = null;
@@ -89,15 +83,16 @@ public class ForecastServlet extends HttpServlet {
 
   }
 
-  /****************************************************************************/
-  /* Processes an HTTP GET request and writes the endpoint response.          */
-  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response. */
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     try {
       ForecastInput forecastInput = new ForecastInput();
       ForecastHandlerCore forecastHandlerCore = readRequest(req, forecastInput);
+      if (forecastInput.imms.size() > 200) {
+        throw new ServletException("A request may contain at most 200 vaccinations");
+      }
       String resultFormat = req.getParameter(PARAM_RESULT_FORMAT);
       if (resultFormat == null || resultFormat.equals("")) {
         throw new ServletException("Parameter 'resultFormat' is required. ");
@@ -147,9 +142,7 @@ public class ForecastServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Writes an error response for a failed forecast request.                  */
-  /****************************************************************************/
+  /* Writes an error response for a failed forecast request. */
   protected void handleException(HttpServletResponse resp, Exception e) throws IOException {
     resp.setContentType("text/html");
     resp.setStatus(500);
@@ -166,24 +159,20 @@ public class ForecastServlet extends HttpServlet {
         "    <p>The Lone Star Vaccine Forecaster encountered a problem and was unable to return a forecast result. </p>");
     out.println("    <h2>Technical Details</h2>");
     out.println("    <pre>");
-    e.printStackTrace(out);
+    out.println("Request processing failed. Check the input and contact the administrator.");
     out.println("    </pre>");
     out.println("  </body>");
     out.println("</html>");
     out.close();
   }
 
-  /****************************************************************************/
-  /* Reads time period for this component.                                    */
-  /****************************************************************************/
+  /* Reads time period for this component. */
   public TimePeriod readTimePeriod(HttpServletRequest req, String key) {
     String value = req.getParameter(key);
     return value == null || value.equals("") ? null : new TimePeriod(value);
   }
 
-  /****************************************************************************/
-  /* Reads boolean for this component.                                        */
-  /****************************************************************************/
+  /* Reads boolean for this component. */
   public boolean readBoolean(HttpServletRequest req, String key) {
     String value = req.getParameter(key);
     if (value == null || value.equals("")) {
@@ -197,9 +186,7 @@ public class ForecastServlet extends HttpServlet {
     return false;
   }
 
-  /****************************************************************************/
-  /* Reads and validates request fields into forecast input data.             */
-  /****************************************************************************/
+  /* Reads and validates request fields into forecast input data. */
   protected ForecastHandlerCore readRequest(HttpServletRequest req, ForecastInput forecastInput)
       throws ServletException {
 
@@ -325,6 +312,7 @@ public class ForecastServlet extends HttpServlet {
     return forecastHandlerCore;
   }
 
+  /* Updates the assume param. */
   public void setAssumeParam(HttpServletRequest req, ForecastInput forecastInput,
       DateTime patientDob, String paramName, String label, int vaccineId) {
     TimePeriod assumeSeriesCompleteAtAge = readTimePeriod(req, paramName);

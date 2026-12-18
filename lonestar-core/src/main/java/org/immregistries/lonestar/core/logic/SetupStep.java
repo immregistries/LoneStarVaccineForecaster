@@ -10,25 +10,22 @@ import org.immregistries.lonestar.core.VaccineForecastDataBean.IndicationCriteri
 import org.immregistries.lonestar.core.VaccineForecastDataBean.Schedule;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 
-/******************************************************************************/
-/* SetupStep.java                                                             */
-/*                                                                            */
-/* Prepares patient and vaccination data for schedule evaluation.             */
-/******************************************************************************/
+/* SetupStep
+ * Prepares patient and vaccination data for schedule evaluation.
+ */
 public class SetupStep extends ActionStep {
   public static final String NAME = "Setup";
 
   public static final String DOSE_RECEIVED = "DOSERECEIVED";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Prepares patient and vaccination data for schedule evaluation. Returns   */
-  /* the next workflow action.                                                */
-  /****************************************************************************/
+  /* Prepares patient and vaccination data for schedule evaluation. Returns
+   * the next workflow action. */
   @Override
   public String doAction(DataStore dataStore) throws Exception {
     dataStore.scheduleList = new ArrayList<VaccineForecastDataBean.Schedule>();
@@ -49,9 +46,7 @@ public class SetupStep extends ActionStep {
     return ChooseStartIndicatorStep.NAME;
   }
 
-  /****************************************************************************/
-  /* Sets the up all.                                                         */
-  /****************************************************************************/
+  /* Sets the up all. */
   private void setupAll(String indication, DataStore ds) throws Exception {
     List<Schedule> vaccineForecastList = ds.forecastManager.getIndications(indication);
     if (vaccineForecastList == null) {
@@ -86,8 +81,10 @@ public class SetupStep extends ActionStep {
           ds.log("Schedule is indicated for age");
         }
 
-        // determines if this schedule is only used to forecast new vaccinations when a dose has been received
-        // e.g., only forecast for additional doses of trumenba if at least one dose has already been administered
+        // determines if this schedule is only used to forecast new vaccinations
+        // when a dose has been received
+        // e.g., only forecast for additional doses of trumenba if at least one
+        // dose has already been administered
         if (indication.equals(DOSE_RECEIVED)) {
           boolean hasMeningBVaccinations = false;
           VaccineForecastDataBean forecast = schedule.getVaccineForecast();
@@ -191,9 +188,7 @@ public class SetupStep extends ActionStep {
 
   }
 
-  /****************************************************************************/
-  /* Checks whether a vaccination event matches the configured indication.    */
-  /****************************************************************************/
+  /* Checks whether a vaccination event matches the configured indication. */
   public boolean eventIndicated(IndicationCriteria indicationCriteria,
       List<ImmunizationInterface> vaccinations, DataStore ds) {
     for (ImmunizationInterface vaccination : vaccinations) {

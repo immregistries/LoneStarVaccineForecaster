@@ -1,22 +1,19 @@
 package org.immregistries.lonestar.core.logic;
 
-/******************************************************************************/
-/* TraverseScheduleStep.java                                                  */
-/*                                                                            */
-/* Advances through the doses in a vaccine schedule.                          */
-/******************************************************************************/
+/* TraverseScheduleStep
+ * Advances through the doses in a vaccine schedule.
+ */
 public class TraverseScheduleStep extends ActionStep {
   public static final String NAME = "Traverse Schedule";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Advances through the doses in a vaccine schedule. Returns the next       */
-  /* workflow action.                                                         */
-  /****************************************************************************/
+  /* Advances through the doses in a vaccine schedule. Returns the next
+   * workflow action. */
   @Override
   public String doAction(DataStore ds) throws Exception {
     ds.log("Traverse Schedule");

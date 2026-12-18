@@ -26,12 +26,10 @@ import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.ImmunizationMDA;
 
-/******************************************************************************/
-/* CaretForecaster.java                                                       */
-/*                                                                            */
-/* Translates caret-delimited requests and responses for the legacy           */
-/* forecasting interface.                                                     */
-/******************************************************************************/
+/* CaretForecaster
+ * Translates caret-delimited requests and responses for the legacy forecasting
+ * interface.
+ */
 public class CaretForecaster {
 
   private static final String SECTION_SEPARATOR = "~~~";
@@ -71,7 +69,8 @@ public class CaretForecaster {
   // 9 Gender
   public static final int FIELD_IN_CASE_DETAIL_09_GENDER = 9;
   // 10 Mother HBsAg Status
-  public static final int FIELD_IN_CASE_DETAIL_10_MOTHER_HBSAG_STATUS = 10; // NOT USED YET
+  public static final int FIELD_IN_CASE_DETAIL_10_MOTHER_HBSAG_STATUS = 10;
+  // NOT USED YET
   // 11 Pertussis Contraindicated Indication
   public static final int FIELD_IN_CASE_DETAIL_11_PERTUSSIS_CONTRAINDICATED_INDICATION = 11;
   // 12 Diphtheria Contraindicated Indication
@@ -81,11 +80,13 @@ public class CaretForecaster {
   // 14 Hib Contraindicated Indication
   public static final int FIELD_IN_CASE_DETAIL_14_HIB_CONTRAINDICATED_INDICATION = 14;
   // 15 HBIG Contraindicated Indication
-  public static final int FIELD_IN_CASE_DETAIL_15_HBIG_CONTRAINDICATED_INDICATION = 15; // NOT USED YET
+  public static final int FIELD_IN_CASE_DETAIL_15_HBIG_CONTRAINDICATED_INDICATION = 15;
+  // NOT USED YET
   // 16 HepB Contraindicated Indication
   public static final int FIELD_IN_CASE_DETAIL_16_HEPB_CONTRAINDICATED_INDICATION = 16;
   // 17 OPV Contraindicated Indication
-  public static final int FIELD_IN_CASE_DETAIL_17_OPV_CONTRAINDICATED_INDICATION = 17; // NOT USED YET
+  public static final int FIELD_IN_CASE_DETAIL_17_OPV_CONTRAINDICATED_INDICATION = 17;
+  // NOT USED YET
   // 18 IPV Contraindicated Indication
   public static final int FIELD_IN_CASE_DETAIL_18_IPV_CONTRAINDICATED_INDICATION = 18;
   // 19 Measles Contraindicated Indication
@@ -109,7 +110,8 @@ public class CaretForecaster {
   // 28 HPV Contraindicated Indication
   public static final int FIELD_IN_CASE_DETAIL_28_HPV_CONTRAINDICATED_INDICATION = 28;
   // 29 H1N1 Contraindicated Indication
-  public static final int FIELD_IN_CASE_DETAIL_29_H1N1_CONTRAINDICATED_INDICATION = 29; // NOT USED YET
+  public static final int FIELD_IN_CASE_DETAIL_29_H1N1_CONTRAINDICATED_INDICATION = 29;
+  // NOT USED YET
 
   public static final int FIELD_IN_CASE_DETAIL_30_ZOSTER_CONTRAINDICATION = 30;
 
@@ -322,48 +324,98 @@ public class CaretForecaster {
     doseDueOutHash.put(ImmunizationForecastDataBean.MEASLES, "5"); // Measles
     doseDueOutHash.put(ImmunizationForecastDataBean.MUMPS, "07"); // Mumps
     doseDueOutHash.put(ImmunizationForecastDataBean.RUBELLA, "06"); // Rubella
-    doseDueOutHash.put(ImmunizationForecastDataBean.HEPB, "45"); // Hep B adolescent or pediatric
+    doseDueOutHash.put(ImmunizationForecastDataBean.HEPB, "45");
+    // Hep B adolescent or pediatric
     doseDueOutHash.put(ImmunizationForecastDataBean.TD, "9"); // Td adult
     doseDueOutHash.put(ImmunizationForecastDataBean.TDAP, "115"); // Tdap
-    doseDueOutHash.put(ImmunizationForecastDataBean.HIB, "17"); // Hib unspecified
+    doseDueOutHash.put(ImmunizationForecastDataBean.HIB, "17");
+    // Hib unspecified
     doseDueOutHash.put(ImmunizationForecastDataBean.DIPHTHERIA, "20"); // DTaP
     doseDueOutHash.put(ImmunizationForecastDataBean.DTAP, "20"); // DTaP
-    doseDueOutHash.put(ImmunizationForecastDataBean.VARICELLA, "21"); // Varicella
+    doseDueOutHash.put(ImmunizationForecastDataBean.VARICELLA, "21");
+    // Varicella
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"28"); // DT pediatric
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"30"); // HBIG
-    doseDueOutHash.put(ImmunizationForecastDataBean.HEPA, "85"); // Hep A pediatric
-    doseDueOutHash.put(ImmunizationForecastDataBean.PCV13, "133"); // Strep Pneumococcal (polysacchoride)
-    doseDueOutHash.put(ImmunizationForecastDataBean.PNEUMO, "133"); // Strep Pneumococcal (polysacchoride)
+    doseDueOutHash.put(ImmunizationForecastDataBean.HEPA, "85");
+    // Hep A pediatric
+    doseDueOutHash.put(ImmunizationForecastDataBean.PCV13, "133");
+    // Strep Pneumococcal (polysacchoride)
+    doseDueOutHash.put(ImmunizationForecastDataBean.PNEUMO, "133");
+    // Strep Pneumococcal (polysacchoride)
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"49"); // Hib PRP-OMP
-    doseDueOutHash.put(ImmunizationForecastDataBean.HPV, "137"); // HPV, quadrivalent
-    doseDueOutHash.put(ImmunizationForecastDataBean.POLIO, "89"); // Unspecified Polio
-    doseDueOutHash.put(ImmunizationForecastDataBean.MCV4, "147"); // Meningococcal (MCV4)
-    doseDueOutHash.put(ImmunizationForecastDataBean.MENING, "147"); // Meningococcal (MCV4)
-    doseDueOutHash.put(ImmunizationForecastDataBean.MENINGOCOCCAL_B, "164"); // meningococcal B, unspecified
-    doseDueOutHash.put(ImmunizationForecastDataBean.MENING_BEXSERO, "163"); // meningococcal B, OMV
-    doseDueOutHash.put(ImmunizationForecastDataBean.MENING_TRUMEMBA, "162"); // meningococcal B, recombinant
+    doseDueOutHash.put(ImmunizationForecastDataBean.HPV, "137");
+    // HPV, quadrivalent
+    doseDueOutHash.put(ImmunizationForecastDataBean.POLIO, "89");
+    // Unspecified Polio
+    doseDueOutHash.put(ImmunizationForecastDataBean.MCV4, "147");
+    // Meningococcal (MCV4)
+    doseDueOutHash.put(ImmunizationForecastDataBean.MENING, "147");
+    // Meningococcal (MCV4)
+    doseDueOutHash.put(ImmunizationForecastDataBean.MENINGOCOCCAL_B, "164");
+    // meningococcal B, unspecified
+    doseDueOutHash.put(ImmunizationForecastDataBean.MENING_BEXSERO, "163");
+    // meningococcal B, OMV
+    doseDueOutHash.put(ImmunizationForecastDataBean.MENING_TRUMEMBA, "162");
+    // meningococcal B, recombinant
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"116"); // Rotavirus,
     // pentavalent
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"119"); //
     // Rotavirus,monovalent
-    doseDueOutHash.put(ImmunizationForecastDataBean.ROTAVIRUS, "122"); // Rotavirus, NOS
+    doseDueOutHash.put(ImmunizationForecastDataBean.ROTAVIRUS, "122");
+    // Rotavirus, NOS
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"128"); // H1N1-09, NOS
-    doseDueOutHash.put(ImmunizationForecastDataBean.PPSV, "33"); // Pneumococcal, PCV13
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA, "88"); // Influenza, seasonal, injectable
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "141"); // Influenza, seasonal, injectable
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "168"); // Influenza, trivalent, adjuvanted
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "171"); // Influenza, injectable, MDCK, preservative
-                                                                           // free, quadrivalent
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_LAIV, "151"); // Influenza nasal, unspecified formulation
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "171"); // Influenza, injectable, MDCK, preservative
-                                                                           // free, quadrivalent
-    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "171"); // Influenza, injectable, MDCK, preservative
-                                                                           // free, quadrivalent
-    doseDueOutHash.put(ImmunizationForecastDataBean.ZOSTER, "187"); // Shingrix (Zoster)
-    doseDueOutHash.put(ImmunizationForecastDataBean.COVID, "113"); // Hep A pediatric
+    doseDueOutHash.put(ImmunizationForecastDataBean.PPSV, "33");
+    // Pneumococcal, PCV13
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA, "88");
+    // Influenza, seasonal, injectable
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "141");
+    // Influenza, seasonal, injectable
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "168");
+    // Influenza, trivalent, adjuvanted
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "171");
+    // Influenza, injectable, MDCK, preservative
+                                                                           // fr
+                                                                           // ee
+                                                                           // ,
+                                                                           // qu
+                                                                           // ad
+                                                                           // ri
+                                                                           // va
+                                                                           // le
+                                                                           // nt
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_LAIV, "151");
+    // Influenza nasal, unspecified formulation
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "171");
+    // Influenza, injectable, MDCK, preservative
+                                                                           // fr
+                                                                           // ee
+                                                                           // ,
+                                                                           // qu
+                                                                           // ad
+                                                                           // ri
+                                                                           // va
+                                                                           // le
+                                                                           // nt
+    doseDueOutHash.put(ImmunizationForecastDataBean.INFLUENZA_IIV, "171");
+    // Influenza, injectable, MDCK, preservative
+                                                                           // fr
+                                                                           // ee
+                                                                           // ,
+                                                                           // qu
+                                                                           // ad
+                                                                           // ri
+                                                                           // va
+                                                                           // le
+                                                                           // nt
+    doseDueOutHash.put(ImmunizationForecastDataBean.ZOSTER, "187");
+    // Shingrix (Zoster)
+    doseDueOutHash.put(ImmunizationForecastDataBean.COVID, "113");
+    // Hep A pediatric
 
-    // doseDueOutHash.put(ImmunizationForecastDataBean. ,"-10"); // Td Adult Booster
-    // doseDueOutHash.put(ImmunizationForecastDataBean. ,"-12"); // Unspecified D/T
+    // doseDueOutHash.put(ImmunizationForecastDataBean. ,"-10"); // Td Adult
+    // Booster
+    // doseDueOutHash.put(ImmunizationForecastDataBean. ,"-12"); // Unspecified
+    // D/T
     // doseDueOutHash.put(ImmunizationForecastDataBean. ,"-13"); // Tdap Adult
     // Booster
 
@@ -468,21 +520,22 @@ public class CaretForecaster {
   private boolean keepDetailLog = false;
   private StringBuffer detailLog = null;
 
+  /* Checks whether keep detail log. */
   public boolean isKeepDetailLog() {
     return keepDetailLog;
   }
 
+  /* Updates the keep detail log. */
   public void setKeepDetailLog(boolean keepDetailLog) {
     this.keepDetailLog = keepDetailLog;
   }
 
+  /* Returns the detail log. */
   public StringBuffer getDetailLog() {
     return detailLog;
   }
 
-  /****************************************************************************/
-  /* Initializes caret forecaster state from the supplied values.             */
-  /****************************************************************************/
+  /* Initializes caret forecaster state from the supplied values. */
   public CaretForecaster(String request) throws Exception {
     this.request = request;
 
@@ -524,9 +577,7 @@ public class CaretForecaster {
 
   }
 
-  /****************************************************************************/
-  /* Extracts the next delimited section from the request text.               */
-  /****************************************************************************/
+  /* Extracts the next delimited section from the request text. */
   public String chopRequest(String request, int i) {
     i = i + 3;
     if (i < request.length()) {
@@ -537,9 +588,7 @@ public class CaretForecaster {
     return request;
   }
 
-  /****************************************************************************/
-  /* Parses section for this component.                                       */
-  /****************************************************************************/
+  /* Parses section for this component. */
   public void parseSection(List<String> fieldList, String request) {
     StringBuilder sb = new StringBuilder();
     for (char c : request.toCharArray()) {
@@ -560,10 +609,8 @@ public class CaretForecaster {
 
   }
 
-  /****************************************************************************/
-  /* Evaluates vaccination history and produces forecast recommendations and  */
-  /* dose details.                                                            */
-  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and
+   * dose details. */
   public String forecast(VaccineForecastManager vaccineForecastManager,
       Map<String, Integer> cvxToVaccineIdMap) throws Exception {
 
@@ -661,7 +708,8 @@ public class CaretForecaster {
                 influenzaControlField.substring(0, pos).trim(), true);
             fluSeasonFinished = determineTimePeriod(null, influenzaControlField.substring(pos + 1).trim(), true);
           } catch (Exception e) {
-            // problem happened while trying to setup forecast dates, just ignore it and
+            // problem happened while trying to setup forecast dates, just
+            // ignore it and
             // continue
             e.printStackTrace();
           }
@@ -828,7 +876,8 @@ public class CaretForecaster {
             for (VaccinationDoseDataBean dose : forecastRunner.getDoseList()) {
               if (dose.getVaccinationId() == imm.getVaccinationId()) {
                 if (dose.getStatusCode().equals(VaccinationDoseDataBean.STATUS_INVALID)) {
-                  // adding special rule to skip marking a Hep B as invalid for third dose that is
+                  // adding special rule to skip marking a Hep B as invalid for
+                  // third dose that is
                   // pediatric
                   if (dose.getForecastCode().equals(ImmunizationForecastDataBean.HEPB)
                       && dose.getDoseCode().equals("3") && imm.getCvx().equals("110")) {
@@ -878,7 +927,8 @@ public class CaretForecaster {
 
       boolean inInfluenzaSuppressRange = false;
       if (fluSeasonFinished == null) {
-        // special suppress flu forecast for first dose between 04/01 and 07/01 of this
+        // special suppress flu forecast for first dose between 04/01 and 07/01
+        // of this
         // year
         DateTime startSuppressDate = new DateTime(forecastDate);
         startSuppressDate.setMonth(4);
@@ -928,12 +978,14 @@ public class CaretForecaster {
             currentPosition = 1;
             String doseDueCode = doseDueOutHash.get(forecastResult.getForecastName());
 
-            // String doseHL7Code = doseDueOutHash.get(forecastResult.getForecastName());
+            // String doseHL7Code =
+            // doseDueOutHash.get(forecastResult.getForecastName());
             // if (doseHL7Code == null) {
             // doseHL7Code = "";
             // }
             addValue(doseDueCode, FIELD_OUT_DOSE_DUE_1_DOSE_DUE_IMM_SERVE_SERIES_CODE);
-            // addValue(doseHL7Code, FIELD_OUT_140_DOSE_DUE_DOSE_HL7_CODE + base);
+            // addValue(doseHL7Code, FIELD_OUT_140_DOSE_DUE_DOSE_HL7_CODE +
+            // base);
             // addValue(forecastResult.getForecastLabel(),
             // FIELD_OUT_141_DOSE_DUE_HL7_CODE_PRINT_STRING + base);
             addValue(forecastResult.getDose(), FIELD_OUT_DOSE_DUE_02_DOSE_DUE_DOSE_NUMBER);
@@ -946,9 +998,11 @@ public class CaretForecaster {
             // FIELD_OUT_147_DOSE_DUE_MINIMUM_REMINDER_DATE + base);
             // addValue(d(forecastResult.getOverdue()),
             // FIELD_OUT_148_DOSE_DUE_RECOMMENDED_REMINDER_DATE + base);
-            // addValue(overdue ? "1" : "0", FIELD_OUT_149_DOSE_DUE_EXCEEDS_REMINDER_DATE +
+            // addValue(overdue ? "1" : "0",
+            // FIELD_OUT_149_DOSE_DUE_EXCEEDS_REMINDER_DATE +
             // base);
-            // addValue("", FIELD_OUT_150_DOSE_DUE_VFC_PAYMENT_INDICATOR + base);
+            // addValue("", FIELD_OUT_150_DOSE_DUE_VFC_PAYMENT_INDICATOR +
+            // base);
             addValue("", FIELD_OUT_DOSE_DUE_08_RESERVED_FOR_FUTURE_USE);
 
           }
@@ -975,12 +1029,14 @@ public class CaretForecaster {
             }
             currentPosition = 1;
             String doseDueCode = doseDueOutHash.get(forecastResult.getForecastName());
-            // String doseHL7Code = doseDueOutHash.get(forecastResult.getForecastName());
+            // String doseHL7Code =
+            // doseDueOutHash.get(forecastResult.getForecastName());
             // if (doseHL7Code == null) {
             // doseHL7Code = "";
             // }
             addValue(doseDueCode, FIELD_OUT_DOSE_DUE_NEXT_1_DOSE_DUE_NEXT_IMM_SERVE_SERIES_CODE);
-            // addValue(doseHL7Code, FIELD_OUT_153_DOSE_DUE_NEXT_DOSE_HL7_CODE + base);
+            // addValue(doseHL7Code, FIELD_OUT_153_DOSE_DUE_NEXT_DOSE_HL7_CODE +
+            // base);
             // addValue(forecastResult.getForecastLabel(),
             // FIELD_OUT_154_DOSE_DUE_NEXT_HL7_CODE_PRINT_STRING + base);
             addValue(forecastResult.getDose(), FIELD_OUT_DOSE_DUE_NEXT_3_DOSE_DUE_NEXT_DOSE_NUMBER);
@@ -991,7 +1047,8 @@ public class CaretForecaster {
                 FIELD_OUT_DOSE_DUE_NEXT_6_DOSE_DUE_NEXT_RECOMMENDED_ADMINISTRATION_DATE);
             addValue(d(forecastResult.getOverdue()),
                 FIELD_OUT_DOSE_DUE_NEXT_7_DOSE_DUE_NEXT_EXCEEDS_DATE);
-            // addValue("", FIELD_OUT_160_DOSE_DUE_NEXT_VFC_PAYMENT_INDICATOR + base);
+            // addValue("", FIELD_OUT_160_DOSE_DUE_NEXT_VFC_PAYMENT_INDICATOR +
+            // base);
             addValue("", FIELD_OUT_DOSE_DUE_NEXT_8_RESERVED_FOR_FUTURE_USE);
             response.append(DOSE_SEPARATOR);
           }
@@ -1038,9 +1095,7 @@ public class CaretForecaster {
     return errorCode + "&&&" + response.toString() + "&&&" + description;
   }
 
-  /****************************************************************************/
-  /* Resolves the configured duration into a schedule timing constraint.      */
-  /****************************************************************************/
+  /* Resolves the configured duration into a schedule timing constraint. */
   private TimePeriod determineTimePeriod(TimePeriod tp, String startDateString,
       boolean subtractDay) {
     int pos2 = startDateString.indexOf("/");
@@ -1065,9 +1120,7 @@ public class CaretForecaster {
     return tp;
   }
 
-  /****************************************************************************/
-  /* Determines if adult when dose given for this component.                  */
-  /****************************************************************************/
+  /* Determines if adult when dose given for this component. */
   public boolean determineIfAdultWhenDoseGiven(Date dateOfBirth, Date doseAdminDate) {
     Calendar eighteenYears = Calendar.getInstance();
     eighteenYears.setTime(dateOfBirth);
@@ -1075,9 +1128,7 @@ public class CaretForecaster {
     return !eighteenYears.getTime().after(doseAdminDate);
   }
 
-  /****************************************************************************/
-  /* Adjusts hepatitis A results after evaluating the available schedules.    */
-  /****************************************************************************/
+  /* Adjusts hepatitis A results after evaluating the available schedules. */
   public String cleanupHepA(boolean adultRecord, String cvxCode) {
     if (adultRecord) {
       // force all Hep A's to be adult
@@ -1094,6 +1145,7 @@ public class CaretForecaster {
     return cvxCode;
   }
 
+  /* Updates the assume param. */
   public void setAssumeParam(ForecastRunner forecastRunner, String label, int vaccineId) {
     TimePeriod assumeSeriesCompleteAtAge = new TimePeriod("18 years");
 
@@ -1111,10 +1163,8 @@ public class CaretForecaster {
     }
   }
 
-  /****************************************************************************/
-  /* Removes excluded forecast groups and handles their combination-vaccine   */
-  /* results.                                                                 */
-  /****************************************************************************/
+  /* Removes excluded forecast groups and handles their combination-vaccine
+   * results. */
   public boolean filter(Set<String> filterSet,
       List<ImmunizationForecastDataBean> forecastListDueTodayAdd,
       Iterator<ImmunizationForecastDataBean> it, ImmunizationForecastDataBean forecastResult) {
@@ -1169,9 +1219,7 @@ public class CaretForecaster {
     return false;
   }
 
-  /****************************************************************************/
-  /* Creates forecast copy for this component.                                */
-  /****************************************************************************/
+  /* Creates forecast copy for this component. */
   public ImmunizationForecastDataBean createForecastCopy(
       ImmunizationForecastDataBean forecastResult) {
     ImmunizationForecastDataBean forecastResultAdd = new ImmunizationForecastDataBean();
@@ -1195,25 +1243,19 @@ public class CaretForecaster {
     return forecastResultAdd;
   }
 
-  /****************************************************************************/
-  /* Returns the completion flag for the requested forecast series.           */
-  /****************************************************************************/
+  /* Returns the completion flag for the requested forecast series. */
   public String c(Set<String> notCompleted, String forecastName) {
     return notCompleted.contains(forecastName) ? "0" : "1";
   }
 
   private SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
 
-  /****************************************************************************/
-  /* Formats a date value for output.                                         */
-  /****************************************************************************/
+  /* Formats a date value for output. */
   private String d(Date d) {
     return new DateTime(d).toString("YMD");
   }
 
-  /****************************************************************************/
-  /* Reads date for this component.                                           */
-  /****************************************************************************/
+  /* Reads date for this component. */
   private Date readDate(List<String> fieldList, int position) throws Exception {
     String value = readField(fieldList, position);
     if (value.equals("")) {
@@ -1222,9 +1264,7 @@ public class CaretForecaster {
     return sdf.parse(value);
   }
 
-  /****************************************************************************/
-  /* Reads field for this component.                                          */
-  /****************************************************************************/
+  /* Reads field for this component. */
   private String readField(List<String> fieldList, int position) {
     position--;
     if (position < fieldList.size()) {
@@ -1237,9 +1277,7 @@ public class CaretForecaster {
     return "";
   }
 
-  /****************************************************************************/
-  /* Adds value for this component.                                           */
-  /****************************************************************************/
+  /* Adds value for this component. */
   private void addValue(String value, int position) {
     if (position < currentPosition) {
       throw new IllegalArgumentException("Unable to add value to output in position " + position
@@ -1254,89 +1292,7 @@ public class CaretForecaster {
     currentPosition++;
   }
 
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20131118^R^IHS_6m26^0^0^FURRAST,JOHN DELBERT Chart#:
-  // 00-00-55^55^19571122^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~2272^20^20080118^0^0^0|||2273^20^20080122^0^0^0|||2271^21^20080118^0^0^0|||2663^111^20081212^0^0^0|||
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140201^R^IHS_6m26^0^0^^55^19481128^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~55079^9^19990706^0^0^0|||180404^115^20110504^0^0^0|||55078^45^19990706^0^0^0|||183899^33^20060101^0^0^0"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140306^0^1^0^0^BERLASA,ERIN GEORGE Chart#:
-  // 00-00-25^25^19881225^Female^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3367^21^20120415^0^0^0|||3366^141^20131001^0^0^0|||"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140310^0^1^0^0^UVARECKAR,ROSE ANNA Chart#:
-  // 00-01-04^104^20131104^Female^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140328^0^1^0^0^UVARECKAR,TEST^104^20100307^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~^20^20100601^0^0^|||^110^20100801^0^0^|||^20^20110901^0^0^|||^20^20120101^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140328^0^1^0^0^UVARECKAR,TEST
-  // 2^104^20000307^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~^20^20000601^0^0^|||^110^20000801^0^0^|||^20^20010901^0^0^|||^20^20120001^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140328^0^0^0^0^HUEMS,SHEILA LYNN Chart#:
-  // 174226^27654^19620922^Female^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140328^0^0^0^0^HUEMS,TEST 2 Chart#:
-  // 174226^27654^20020701^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~^138^20140320^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140401^0^1^0^0^ORR,ALBERT JOSEPH Chart#:
-  // 105237^1745^19490331^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^1^0^0^0^0^0^~~~43177^9^19970424^0^0^0|||137440^115^20080820^0^0^0|||183911^121^19980331^1^0^0|||57611^88^19991116^0^0^0|||183909^33^20070410^0^0^0"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140401^0^1^0^0^ORR,ALBERT JOSEPH Chart#:
-  // 105237^1745^19490331^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~43177^9^19970424^0^0^0|||137440^115^20080820^0^0^0|||183911^121^19980331^5^0^0|||57611^88^19991116^0^0^0|||183909^33^20070410^0^0^0"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140402^0^1^0^0^DEMO, BABYMALE Chart#:
-  // 105237^1745^20140219^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^1^0^0^0^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140402^1^1^0^0^DEMO, BABYMALE Chart#:
-  // 105237^1745^20140219^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^1^0^0^0^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20100527^1^1^0^0^DEMO, PATIENT
-  // BILL^1745^20100527^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^1^0^0^0^0^0^~~~^8^20100527^0^0^|||^110^20100714^0^0^|||^110^20100914^0^0^"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140421^0^0^0^0^CREYG,ALLISON RAE Chart#:
-  // 00-00-30^30^19840216^Female^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3477^21^20140328^0^0^0|||3478^149^20140404^0^0^0|||"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140424^0^0^0^0^CREYG,ARLIE Chart#:
-  // 00-00-31^31^19830215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3484^149^20140414^0^0^0|||3482^111^20140421^0^0^0|||"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140424^0^0^0^0^CREYG,ARLIE Chart#:
-  // 00-00-31^31^19830215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3484^52^20140414^0^0^0|||"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140424^0^0^0^0^CREYG,ARLIE Chart#:
-  // 00-00-31^31^19830215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3484^03^20140414^0^0^0|||"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140424^0^0^0^0^CREYG,ARLIE Chart#:
-  // 00-00-31^31^19830215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3484^110^19830215^0^0^0|||"
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.server.CaretForecaster
-  // "20140424^0^0^0^0^CREYG,ARLIE Chart#:
-  // 00-00-31^31^19330215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~3484^110^19830215^0^0^0|||"
-
-  // 110
-
-  /****************************************************************************/
-  /* Runs this command-line entry point using the supplied arguments.         */
-  /****************************************************************************/
+  /* Runs the command-line forecaster with an optional detail log. */
   public static void main(String[] args) throws Exception {
     boolean displayDetailLog = false;
     String request = ForecastServer.TEST[0];
@@ -1371,31 +1327,23 @@ public class CaretForecaster {
 
   }
 
-  /****************************************************************************/
-  /* CaretForecaster.java: RpmsWriter                                         */
-  /*                                                                          */
-  /* Builds sections and fields for the legacy RPMs response format.          */
-  /****************************************************************************/
+  /* RpmsWriter
+   * Builds sections and fields for the legacy RPMs response format.
+   */
   private static class RpmsWriter extends PrintWriter {
 
-    /**************************************************************************/
-    /* Initializes rpms writer state from the supplied values.                */
-    /**************************************************************************/
+    /* Initializes rpms writer state from the supplied values. */
     public RpmsWriter(Writer out) {
       super(out);
     }
 
-    /**************************************************************************/
-    /* Writes a line of report output.                                        */
-    /**************************************************************************/
+    /* Writes a line of report output. */
     @Override
     public void println() {
       super.print("|||");
     }
 
-    /**************************************************************************/
-    /* Writes a line of report output.                                        */
-    /**************************************************************************/
+    /* Writes a line of report output. */
     @Override
     public void println(String x) {
       super.print(x);

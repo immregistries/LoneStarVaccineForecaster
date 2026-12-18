@@ -21,3 +21,19 @@ for details, including commands for editing other vaccine groups in an XML edito
 Development follows [the project requirements](AGENTS.md) and the
 [security first standard and GitHub push checklist](docs/security-and-push-checklist.md).
 Complete the applicable checks before pushing and record the evidence in the PR.
+
+Production maintenance endpoints require a container-authenticated
+`lonestar-tester` role. Anonymous loopback access is enabled only by the local
+development launcher; production proxy connections do not grant testing access.
+Remote deployments must configure their authentication realm and constraints.
+
+To check resolved Maven dependencies against current vulnerability advisories:
+
+```powershell
+mvn dependency:list '-DincludeScope=test' '-DoutputFile=target/security-dependencies.txt' '-DappendOutput=false'
+python tools/security_scan.py
+```
+
+The scan uses the OSV service and fails for advisory matches or incomplete data.
+See [the modernization review](docs/reviews/modernization-push-review.md) for the
+remediation record and validation evidence.

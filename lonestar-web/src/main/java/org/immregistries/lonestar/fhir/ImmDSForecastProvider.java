@@ -40,11 +40,9 @@ import ca.uhn.fhir.rest.server.exceptions.BaseServerResponseException;
 import ca.uhn.fhir.rest.server.exceptions.UnclassifiedServerFailureException;
 import ca.uhn.fhir.rest.server.exceptions.UnprocessableEntityException;
 
-/******************************************************************************/
-/* ImmDSForecastProvider.java                                                 */
-/*                                                                            */
-/* Implements the FHIR R4 immunization decision support forecast operation.   */
-/******************************************************************************/
+/* ImmDSForecastProvider
+ * Implements the FHIR R4 immunization decision support forecast operation.
+ */
 public class ImmDSForecastProvider {
 
         private static final String IR_STATUS_DUE = "due";
@@ -135,10 +133,8 @@ public class ImmDSForecastProvider {
                                 new Coding[] { DISEASE_MENINGOCOCCAL_INFECTIOUS_DISEASE });
         }
 
-        /**********************************************************************/
-        /* Converts FHIR inputs into a forecast and returns evaluations and   */
-        /* recommendations.                                                   */
-        /**********************************************************************/
+        /* Converts FHIR inputs into a forecast and returns evaluations and
+         * recommendations. */
         @Operation(global = true, idempotent = true, name = "$immds-forecast")
         public Parameters ImmDSForecastOperation(
                         @OperationParam(name = "assessmentDate") DateParam assessmentDate,
@@ -147,7 +143,11 @@ public class ImmDSForecastProvider {
                         @OperationParam(name = "Immunization") List<Immunization> immunizationList2)
                         throws BaseServerResponseException {
 
-                System.out.println("--> Calling ImmDSForecastOperation");
+                int count = (immunizationList == null ? 0 : immunizationList.size())
+                        + (immunizationList2 == null ? 0 : immunizationList2.size());
+                if (count > 200) {
+                        throw new UnprocessableEntityException("At most 200 immunizations are allowed");
+                }
                 try {
                         List<VaccinationDoseDataBean> doseList = new ArrayList<VaccinationDoseDataBean>();
                         PatientRecordDataBean patientRecord = new PatientRecordDataBean();
@@ -166,18 +166,13 @@ public class ImmDSForecastProvider {
                         } catch (Exception e) {
                                 throw new UnclassifiedServerFailureException(500, "Unable to load CVX map");
                         }
-
-                        System.out.println("--> Reading patient");
                         readPatient(patient, patientRecord);
-                        System.out.println("--> Reading immunizations");
                         if (immunizationList == null) {
                                 immunizationList = immunizationList2;
                         }
                         if (immunizationList != null) {
                                 readImmunization(immunizationList, imms, cvxToVaccineIdMap);
                         }
-
-                        System.out.println("--> Forecasting");
                         ForecastHandlerCore forecastHandlerCore = ForecastManagerSingleton.getForecastManagerSingleton()
                                         .getForecastHandlerCore();
 
@@ -191,8 +186,6 @@ public class ImmDSForecastProvider {
                                                 "Unexpected exception when trying to generate forecast");
                         }
                         ForecastHandlerCore.sort(resultList);
-
-                        System.out.println("--> Writing out response");
 
                         Parameters parameters = new Parameters();
 
@@ -299,19 +292,14 @@ public class ImmDSForecastProvider {
                                 addDateCriterion(comp, IR_DATE_CRITERION_EARLIEST, "Valid", forecast.getValid());
                         }
                         parameters.addParameter().setName("recommendation").setResource(immunizationRecommendation);
-                        System.out.println("--> Returning result");
                         return parameters;
                 } catch (Exception e) {
-                        e.printStackTrace();
-                        throw e;
-                } finally {
-                        System.out.println("--> Finally");
+                        org.slf4j.LoggerFactory.getLogger(ImmDSForecastProvider.class).warn("Forecast request failed ({})", e.getClass().getSimpleName());
+                        throw new UnclassifiedServerFailureException(500, "Unable to process the forecast request");
                 }
         }
 
-        /**********************************************************************/
-        /* Adds date criterion for this component.                            */
-        /**********************************************************************/
+        /* Adds date criterion for this component. */
         private void addDateCriterion(ImmunizationRecommendationRecommendationComponent comp,
                         String dcCode, String dcLabel, Date date) {
                 if (date != null) {
@@ -324,10 +312,8 @@ public class ImmDSForecastProvider {
                 }
         }
 
-        /**********************************************************************/
-        /* Converts an immunization resource into the internal vaccination    */
-        /* model.                                                             */
-        /**********************************************************************/
+        /* Converts an immunization resource into the internal vaccination
+         * model. */
         private void readImmunization(List<Immunization> immunizationList,
                         List<ImmunizationInterface> imms, Map<String, CvxCode> cvxToVaccineIdMap) {
                 int vaccCount = 0;
@@ -387,9 +373,7 @@ public class ImmDSForecastProvider {
                 }
         }
 
-        /**********************************************************************/
-        /* Converts patient resource data into the internal patient model.    */
-        /**********************************************************************/
+        /* Converts patient resource data into the internal patient model. */
         private void readPatient(Patient patient, PatientRecordDataBean patientRecord) {
                 if (patient.getBirthDate() == null) {
                         throw new UnprocessableEntityException("Patient birth date was not specified");

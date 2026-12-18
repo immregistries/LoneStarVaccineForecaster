@@ -4,21 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
 
-/******************************************************************************/
-/* FitsComparison.java                                                        */
-/*                                                                            */
-/* Compares engine recommendations with expected FITS status and dates.       */
-/******************************************************************************/
+/* FitsComparison
+ * Compares engine recommendations with expected FITS status and dates.
+ */
 public final class FitsComparison {
-    /**************************************************************************/
-    /* Initializes fits comparison state from the supplied values.            */
-    /**************************************************************************/
+    /* Initializes fits comparison state from the supplied values. */
     private FitsComparison() {
     }
 
-    /**************************************************************************/
-    /* Checks actual forecast output against the expected fixture values.     */
-    /**************************************************************************/
+    /* Checks actual forecast output against the expected fixture values. */
     public static void assertMatches(FitsTestCase fixture, FitsEngineRunner.Result result) {
         List<String> differences = differences(fixture, result);
         if (!differences.isEmpty()) {
@@ -26,6 +20,7 @@ public final class FitsComparison {
         }
     }
 
+    /* Performs the differences operation. */
     public static List<String> differences(FitsTestCase fixture, FitsEngineRunner.Result result) {
         List<String> differences = new ArrayList<>();
         if (!"TCH-2018-08-24".equals(result.getScheduleName())) {
@@ -52,9 +47,7 @@ public final class FitsComparison {
         return differences;
     }
 
-    /**************************************************************************/
-    /* Finds a matching entry in the source data.                             */
-    /**************************************************************************/
+    /* Finds a matching entry in the source data. */
     private static ImmunizationForecastDataBean find(FitsEngineRunner.Result result,
             FitsTestCase.ExpectedForecast expected, ScheduleCvxIndex cvxIndex) {
         for (ImmunizationForecastDataBean recommendation : result.getRecommendations()) {
@@ -71,9 +64,7 @@ public final class FitsComparison {
         return null;
     }
 
-    /**************************************************************************/
-    /* Normalizes status for this component.                                  */
-    /**************************************************************************/
+    /* Normalizes status for this component. */
     private static String normalizeStatus(String status) {
         if (status == null) {
             return null;
@@ -93,9 +84,7 @@ public final class FitsComparison {
         return status.replace('_', ' ');
     }
 
-    /**************************************************************************/
-    /* Checks one forecast field and reports a descriptive mismatch.          */
-    /**************************************************************************/
+    /* Checks one forecast field and reports a descriptive mismatch. */
     private static void compareField(List<String> differences, String field, String expected, String actual) {
         if (expected != null && !expected.equalsIgnoreCase(actual)) {
             differences.add(field + ": expected " + expected + ", actual " + actual);

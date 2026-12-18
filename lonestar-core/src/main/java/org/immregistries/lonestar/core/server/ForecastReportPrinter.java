@@ -20,26 +20,20 @@ import org.immregistries.lonestar.core.api.model.ForecastVaccinationInterface;
 import org.immregistries.lonestar.core.model.Assumption;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
-/******************************************************************************/
-/* ForecastReportPrinter.java                                                 */
-/*                                                                            */
-/* Formats forecast recommendations and dose evaluations for text, HTML, and  */
-/* FHIR output.                                                               */
-/******************************************************************************/
+/* ForecastReportPrinter
+ * Formats forecast recommendations and dose evaluations for text, HTML, and
+ * FHIR output.
+ */
 public class ForecastReportPrinter {
 
   private VaccineForecastManagerInterface forecastManager = null;
 
-  /****************************************************************************/
-  /* Initializes forecast report printer state from the supplied values.      */
-  /****************************************************************************/
+  /* Initializes forecast report printer state from the supplied values. */
   public ForecastReportPrinter(VaccineForecastManagerInterface forecastManager) {
     this.forecastManager = forecastManager;
   }
 
-  /****************************************************************************/
-  /* Prints html version of forecast for this component.                      */
-  /****************************************************************************/
+  /* Prints html version of forecast for this component. */
   public void printHTMLVersionOfForecast(List<ImmunizationForecastDataBean> resultList,
       List<ImmunizationInterface> imms, String forecasterScheduleName, DateTime forecastDate,
       List<VaccinationDoseDataBean> doseList, PrintWriter out) {
@@ -216,9 +210,7 @@ public class ForecastReportPrinter {
     out.println("</html>");
   }
 
-  /****************************************************************************/
-  /* Prints text version of forecast for this component.                      */
-  /****************************************************************************/
+  /* Prints text version of forecast for this component. */
   public void printTextVersionOfForecast(List<ImmunizationForecastDataBean> resultList,
       List<ImmunizationInterface> imms, String forecasterScheduleName, DateTime forecastDate,
       List<VaccinationDoseDataBean> doseList, PrintWriter out) {
@@ -374,9 +366,7 @@ public class ForecastReportPrinter {
         + " of the Lone Star Vaccine Forecaster.");
   }
 
-  /****************************************************************************/
-  /* Prints fhir version of forecast xml for this component.                  */
-  /****************************************************************************/
+  /* Prints fhir version of forecast xml for this component. */
   public void printFhirVersionOfForecastXML(List<ImmunizationForecastDataBean> resultList,
       List<ImmunizationInterface> imms, String forecasterScheduleName, DateTime forecastDate,
       List<VaccinationDoseDataBean> doseList, PrintWriter out, PatientRecordDataBean patient) {
@@ -570,6 +560,7 @@ public class ForecastReportPrinter {
   private static long recommendationId = 1;
   private static String recommendationBase = System.currentTimeMillis() + ".";
 
+  /* Returns the next recommendation id. */
   private static String getNextRecommendationId() {
     synchronized (recommendationBase) {
       recommendationId++;
@@ -577,9 +568,7 @@ public class ForecastReportPrinter {
     return recommendationBase + recommendationId;
   }
 
-  /****************************************************************************/
-  /* Prints fhir version of forecast json for this component.                 */
-  /****************************************************************************/
+  /* Prints fhir version of forecast json for this component. */
   public void printFhirVersionOfForecastJSON(List<ImmunizationForecastDataBean> resultList,
       List<ImmunizationInterface> imms, String forecasterScheduleName, DateTime forecastDate,
       List<VaccinationDoseDataBean> doseList, PrintWriter out, PatientRecordDataBean patient) {
@@ -975,9 +964,7 @@ public class ForecastReportPrinter {
     }
   }
 
-  /****************************************************************************/
-  /* Builds check for list for this component.                                */
-  /****************************************************************************/
+  /* Builds check for list for this component. */
   private String makeCheckForList(List<ImmunizationForecastDataBean> resultList, String checkFor) {
     String dueString = "";
     for (ImmunizationForecastDataBean forecast : resultList) {
@@ -992,9 +979,7 @@ public class ForecastReportPrinter {
     return dueString;
   }
 
-  /****************************************************************************/
-  /* Prints narrow text version of forecast for this component.               */
-  /****************************************************************************/
+  /* Prints narrow text version of forecast for this component. */
   public void printNarrowTextVersionOfForecast(List<ImmunizationForecastDataBean> resultList,
       List<ImmunizationInterface> imms, String forecasterScheduleName, DateTime forecastDate,
       List<VaccinationDoseDataBean> doseList, PrintWriter out, boolean suppressExtraInfo,
@@ -1190,9 +1175,7 @@ public class ForecastReportPrinter {
 
   }
 
-  /****************************************************************************/
-  /* Converts a nullable string to a printable value.                         */
-  /****************************************************************************/
+  /* Converts a nullable string to a printable value. */
   public static String n(String s) {
     if (s == null || s.equals("")) {
       return "&nbsp;";
@@ -1200,9 +1183,7 @@ public class ForecastReportPrinter {
       return s;
   }
 
-  /****************************************************************************/
-  /* Pads or truncates text to the requested field width.                     */
-  /****************************************************************************/
+  /* Pads or truncates text to the requested field width. */
   public static String pad(String s, int size) {
     if (s.length() > size) {
       return s.substring(0, size);
@@ -1214,9 +1195,7 @@ public class ForecastReportPrinter {
     return s;
   }
 
-  /****************************************************************************/
-  /* Prints tables for this component.                                        */
-  /****************************************************************************/
+  /* Prints tables for this component. */
   public static void printTables(SimpleDateFormat sdf, ForecastResponseInterface response,
       PrintStream out) {
     out.println();
@@ -1304,10 +1283,8 @@ public class ForecastReportPrinter {
     out.println("------------------------------------------------------------------------------");
   }
 
-  /****************************************************************************/
-  /* Prints words that fit the available width and returns the remaining      */
-  /* text.                                                                    */
-  /****************************************************************************/
+  /* Prints words that fit the available width and returns the remaining
+   * text. */
   private static String printFirstWords(PrintWriter out, String s, int length) {
     if (s == null) {
       return null;

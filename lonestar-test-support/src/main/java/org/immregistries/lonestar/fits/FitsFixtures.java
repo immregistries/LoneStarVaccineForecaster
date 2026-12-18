@@ -15,25 +15,20 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/******************************************************************************/
-/* FitsFixtures.java                                                          */
-/*                                                                            */
-/* Discovers and loads frozen FITS JSON test fixtures.                        */
-/******************************************************************************/
+/* FitsFixtures
+ * Discovers and loads frozen FITS JSON test fixtures.
+ */
 public final class FitsFixtures {
-    /**************************************************************************/
-    /* Initializes fits fixtures state from the supplied values.              */
-    /**************************************************************************/
+    /* Initializes fits fixtures state from the supplied values. */
     private FitsFixtures() {
     }
 
-    /**************************************************************************/
-    /* Loads all for this component.                                          */
-    /**************************************************************************/
+    /* Loads all for this component. */
     public static List<FitsTestCase> loadAll() throws Exception {
         return loadAll(FitsFixtures.class.getClassLoader());
     }
 
+    /* Loads all. */
     public static List<FitsTestCase> loadAll(ClassLoader loader) throws Exception {
         URL resource = loader.getResource("fits");
         if (resource == null) {
@@ -62,9 +57,7 @@ public final class FitsFixtures {
         return fixtures;
     }
 
-    /**************************************************************************/
-    /* Loads all for this component.                                          */
-    /**************************************************************************/
+    /* Loads all for this component. */
     public static List<FitsTestCase> loadAll(Path directory) throws Exception {
         if (!Files.isDirectory(directory)) {
             return Collections.emptyList();
@@ -83,6 +76,7 @@ public final class FitsFixtures {
         return fixtures;
     }
 
+    /* Performs the parse operation. */
     private static List<FitsTestCase> parse(String json, String source) {
         JsonElement root = JsonParser.parseString(json);
         JsonArray entries = new JsonArray();

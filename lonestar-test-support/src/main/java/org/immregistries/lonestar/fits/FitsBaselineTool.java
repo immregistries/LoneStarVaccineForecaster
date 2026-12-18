@@ -9,25 +9,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
+/* FitsBaselineTool
  * Deliberately regenerates the candidate FITS pass baseline after a full-suite
- * review.
+ * review. Runs FITS fixtures and writes a baseline of passing cases.
  */
-/******************************************************************************/
-/* FitsBaselineTool.java                                                      */
-/*                                                                            */
-/* Runs FITS fixtures and writes a baseline of passing cases.                 */
-/******************************************************************************/
 public final class FitsBaselineTool {
-    /**************************************************************************/
-    /* Initializes fits baseline tool state from the supplied values.         */
-    /**************************************************************************/
+    /* Initializes fits baseline tool state from the supplied values. */
     private FitsBaselineTool() {
     }
 
-    /**************************************************************************/
-    /* Runs this command-line entry point using the supplied arguments.       */
-    /**************************************************************************/
+    /* Runs this command-line entry point using the supplied arguments. */
     public static void main(String[] args) throws Exception {
         if (args.length != 1 || !"--update".equals(args[0])) {
             throw new IllegalArgumentException("Usage: FitsBaselineTool --update");
@@ -44,9 +35,11 @@ public final class FitsBaselineTool {
                 FitsComparison.assertMatches(fixture, FitsEngineRunner.run(fixture));
                 passing.add(FitsPassBaseline.CaseIdentity.from(fixture));
             } catch (Exception exception) {
-                // A candidate baseline intentionally includes only cases that currently pass.
+                // A candidate baseline intentionally includes only cases that
+                // currently pass.
             } catch (AssertionError error) {
-                // Outcome mismatches remain outside the required regression gate until
+                // Outcome mismatches remain outside the required regression
+                // gate until
                 // reviewed.
             }
         }
@@ -59,9 +52,7 @@ public final class FitsBaselineTool {
         System.out.println("Wrote " + passing.size() + " required passing FITS cases to " + output);
     }
 
-    /**************************************************************************/
-    /* Locates the repository root used by the tooling.                       */
-    /**************************************************************************/
+    /* Locates the repository root used by the tooling. */
     private static Path repositoryRoot() {
         Path root = Paths.get("").toAbsolutePath();
         if (!Files.isDirectory(root.resolve("lonestar-core"))) {

@@ -16,28 +16,21 @@ import org.immregistries.lonestar.core.api.impl.CvxCode;
 import org.immregistries.lonestar.core.api.impl.ForecastHandler;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 
-/******************************************************************************/
-/* ListCodes.java                                                             */
-/*                                                                            */
-/* Prints supported vaccine codes using the core API.                         */
-/******************************************************************************/
+/* ListCodes
+ * Prints supported vaccine codes using the core API.
+ */
 public class ListCodes {
 
-  /****************************************************************************/
-  /* ListCodes.java: Format                                                   */
-  /*                                                                          */
-  /* Enumerates the supported code-list output formats.                       */
-  /****************************************************************************/
+  /* Format
+   * Enumerates the supported code-list output formats.
+   */
   public static enum Format {
     SPACED,
     STANDARD
   }
 
-  // java -classpath deploy/lsv-forecaster.jar
-  // org.immregistries.lonestar.core.api.test.ListCodes
-  /****************************************************************************/
-  /* Runs this command-line entry point using the supplied arguments.         */
-  /****************************************************************************/
+  /* java -classpath deploy/lsv-forecaster.jar
+   * org.immregistries.lonestar.core.api.test.ListCodes Runs this command-. */
   public static void main(String[] args) throws Exception {
 
     PrintStream out = System.out;
@@ -54,36 +47,35 @@ public class ListCodes {
   private List<CvxCode> cvxCodeList = null;
   private List<String> forecastCodeList = null;
 
+  /* Returns the cvx code list. */
   public List<CvxCode> getCvxCodeList() {
     return cvxCodeList;
   }
 
+  /* Updates the cvx code list. */
   public void setCvxCodeList(List<CvxCode> cvxCodeList) {
     this.cvxCodeList = cvxCodeList;
   }
 
+  /* Returns the forecast code list. */
   public List<String> getForecastCodeList() {
     return forecastCodeList;
   }
 
+  /* Updates the forecast code list. */
   public void setForecastCodeList(List<String> forecastCodeList) {
     this.forecastCodeList = forecastCodeList;
   }
 
-  /****************************************************************************/
-  /* Initializes list codes state from the supplied values.                   */
-  /****************************************************************************/
+  /* Initializes list codes state from the supplied values. */
   public ListCodes() throws Exception {
     Map<String, CvxCode> cvxToVaccineIdMap = ForecastHandler.getCvxToVaccineIdMap();
     VaccineForecastManager vaccineForecastManager = new VaccineForecastManager();
     cvxCodeList = new ArrayList<CvxCode>(cvxToVaccineIdMap.values());
 
     Collections.sort(cvxCodeList, new Comparator<CvxCode>() {
-      // JDK 1.5 Override is not applicable to interfaces
-      // Override
-      /************************************************************************/
-      /* Compares expected and actual values and records differences.         */
-      /************************************************************************/
+      /* JDK 1.5 Override is not applicable to interfaces Override Compares
+       * expected and actual values and records differences. */
       public int compare(CvxCode o1, CvxCode o2) {
         return o1.getCvxLabel().compareTo(o2.getCvxLabel());
       }
@@ -152,9 +144,7 @@ public class ListCodes {
 
   }
 
-  /****************************************************************************/
-  /* Prints codes for this component.                                         */
-  /****************************************************************************/
+  /* Prints codes for this component. */
   public void printCodes(Format format, PrintStream out) throws Exception {
 
     if (format == Format.SPACED) {
@@ -243,9 +233,7 @@ public class ListCodes {
     }
   }
 
-  /****************************************************************************/
-  /* Pads or truncates text to the requested field width.                     */
-  /****************************************************************************/
+  /* Pads or truncates text to the requested field width. */
   private static String pad(String s, int size) {
     if (s.length() > size) {
       return s.substring(0, size);

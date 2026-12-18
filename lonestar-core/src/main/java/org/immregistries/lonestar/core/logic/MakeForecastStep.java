@@ -6,32 +6,27 @@ import org.immregistries.lonestar.core.TraceList;
 import org.immregistries.lonestar.core.VaccineForecastDataBean;
 import org.immregistries.lonestar.core.model.Assumption;
 
-/******************************************************************************/
-/* MakeForecastStep.java                                                      */
-/*                                                                            */
-/* Builds a recommendation from the current schedule and timing constraints.  */
-/******************************************************************************/
+/* MakeForecastStep
+ * Builds a recommendation from the current schedule and timing constraints.
+ */
 public class MakeForecastStep extends ActionStep {
   public static final String NAME = "Make Forecast";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Builds a recommendation from the current schedule and timing             */
-  /* constraints. Returns the next workflow action.                           */
-  /****************************************************************************/
+  /* Builds a recommendation from the current schedule and timing
+   * constraints. Returns the next workflow action. */
   @Override
   public String doAction(DataStore ds) throws Exception {
     addForecastRecommendations(ds);
     return FinishScheduleStep.NAME;
   }
 
-  /****************************************************************************/
-  /* Adds forecast recommendations for this component.                        */
-  /****************************************************************************/
+  /* Adds forecast recommendations for this component. */
   private void addForecastRecommendations(DataStore ds) {
     ds.log("Making recommendations");
     // if (ds.seasonStartThis != null && ds.seasonCompleted) {
@@ -248,7 +243,8 @@ public class MakeForecastStep extends ActionStep {
             }
             if (contraFinished.isLessThan(contraValid)) {
               contraValid = new DateTime(contraFinished);
-              // validReason = "because it is too late to administer vaccination";
+              // validReason = "because it is too late to administer
+              // vaccination";
             }
 
             ds.log("Administration is contraindicated now or sometime in the future for "
@@ -306,6 +302,7 @@ public class MakeForecastStep extends ActionStep {
 
   }
 
+  /* Checks whether assume complete. */
   private boolean isAssumeComplete(DataStore ds) {
     if (!ds.forecastOptions.getAssumeCompleteScheduleNameSet()
         .contains(ds.schedule.getForecastCode()) || ds.schedule.getAssumeCompleteAge() == null) {
@@ -315,6 +312,7 @@ public class MakeForecastStep extends ActionStep {
     return !ds.forecastDateTime.isLessThan(ds.finished);
   }
 
+  /* Returns the valid dose. */
   private String getValidDose(DataStore ds, VaccineForecastDataBean.Schedule schedule) {
     String dose = schedule.getDose();
     if (dose.equals("*")) {

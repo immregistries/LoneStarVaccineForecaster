@@ -10,7 +10,7 @@ try {
         throw 'Maven is required. Install Maven and a JDK 17 or later, then run this launcher again.'
     }
     $java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin/java.exe' } else { 'java' }
-    # Check before building, to avoid waiting for a build when another server is running.
+    # Check the port before building when another server may be running.
     $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
     try { $listener.Start() }
     catch { throw "Port $Port is already in use. Open http://127.0.0.1:$Port/lonestar/development.html for an existing LoneStar server, or use -Port 8082." }

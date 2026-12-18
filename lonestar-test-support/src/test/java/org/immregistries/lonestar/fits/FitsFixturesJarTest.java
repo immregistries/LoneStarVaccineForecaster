@@ -13,10 +13,14 @@ import java.util.jar.JarOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/* FitsFixturesJarTest
+ * Verifies fits fixtures jar behavior.
+ */
 class FitsFixturesJarTest {
     @TempDir
     Path directory;
 
+    /* Loads s fixtures from packaged jar and excludes baseline. */
     @Test
     void loadsFixturesFromPackagedJarAndExcludesBaseline() throws Exception {
         Path archive = directory.resolve("fixtures.jar");
@@ -43,6 +47,7 @@ class FitsFixturesJarTest {
         }
     }
 
+    /* Loads s cdc bundle and reports unsupported observations. */
     @Test
     void loadsCdcBundleAndReportsUnsupportedObservations() throws Exception {
         Files.writeString(directory.resolve("cases.json"), cdcBundle());
@@ -52,6 +57,7 @@ class FitsFixturesJarTest {
         assertThrows(UnsupportedOperationException.class, () -> FitsEngineRunner.run(fixture));
     }
 
+    /* Performs the cdc bundle operation. */
     private String cdcBundle() {
         return """
                 {"schemaVersion":1,"caseCount":1,"testCases":[

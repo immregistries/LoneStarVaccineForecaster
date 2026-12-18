@@ -6,11 +6,15 @@ import org.apache.catalina.Context;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.tomcat.util.scan.StandardJarScanner;
 
-/** Starts the web application from its source directory for IDE Run/Debug. */
+/* DevelopmentServer
+ * Starts the web application from its source directory for IDE Run/Debug.
+ */
 public final class DevelopmentServer {
+    /* Initializes the development server. */
     private DevelopmentServer() {
     }
 
+    /* Runs the command-line entry point. */
     public static void main(String[] args) throws Exception {
         int port = args.length == 0 ? 8081 : Integer.parseInt(args[0]);
         Path module = Path.of("").toAbsolutePath();
@@ -30,6 +34,7 @@ public final class DevelopmentServer {
         tomcat.getConnector().setProperty("address", "127.0.0.1");
         tomcat.setAddDefaultWebXmlToWebapp(false);
         Context context = tomcat.addWebapp("/lonestar", webapp.toString());
+        context.addParameter("localDevelopment", "true");
         context.addParameter("localSchedulePath",
                 repository.resolve("lonestar-core/src/main/resources/ForecastSchedule.xml").toString());
         var resources = new org.apache.catalina.webresources.StandardRoot(context);

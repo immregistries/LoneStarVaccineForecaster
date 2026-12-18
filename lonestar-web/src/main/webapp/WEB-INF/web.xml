@@ -4,7 +4,17 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
        version="6.0">
-  <!-- logging-->
+  <filter>
+    <filter-name>requestSecurity</filter-name>
+    <filter-class>org.immregistries.lonestar.RequestSecurityFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>requestSecurity</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <security-role>
+    <role-name>lonestar-tester</role-name>
+  </security-role>
     <servlet>
         <servlet-name>appearance</servlet-name>
         <servlet-class>org.immregistries.lonestar.AppearanceServlet</servlet-class>
@@ -21,16 +31,16 @@
         <servlet-name>fitsTests</servlet-name>
         <url-pattern>/fits-tests/*</url-pattern>
     </servlet-mapping>
-  
-  
+
+
   <!-- refresh after session timeout  -->
-  
-    
+
+
   <!-- // -->
-  
+
   <!-- Standard Action Servlet Configuration (with debugging) -->
-	
-	
+
+
 	<servlet>
         <servlet-name>step</servlet-name>
         <servlet-class>org.immregistries.lonestar.StepServlet</servlet-class>
@@ -46,23 +56,23 @@
 	<servlet>
         <servlet-name>forecast</servlet-name>
         <servlet-class>org.immregistries.lonestar.ForecastServlet</servlet-class>
-    </servlet> 
+    </servlet>
 	<servlet>
         <servlet-name>fhir</servlet-name>
         <servlet-class>org.immregistries.lonestar.FhirServlet</servlet-class>
-    </servlet> 
+    </servlet>
 	<servlet>
         <servlet-name>fhirValidate</servlet-name>
         <servlet-class>org.immregistries.lonestar.fhir.ValidateServlet</servlet-class>
-    </servlet> 
+    </servlet>
 	<servlet>
         <servlet-name>fhirr4</servlet-name>
         <servlet-class>org.immregistries.lonestar.fhir.FhirR4Servlet</servlet-class>
-    </servlet> 
+    </servlet>
 	<servlet>
         <servlet-name>fhirTest</servlet-name>
         <servlet-class>org.immregistries.lonestar.FhirTestServlet</servlet-class>
-    </servlet> 
+    </servlet>
     <servlet-mapping>
         <servlet-name>forecast</servlet-name>
         <url-pattern>/forecast</url-pattern>
@@ -71,7 +81,7 @@
         <servlet-name>fhirr4</servlet-name>
         <url-pattern>/fhir/*</url-pattern>
     </servlet-mapping>
-<!-- 
+<!--
     <servlet-mapping>
         <servlet-name>fhir</servlet-name>
         <url-pattern>Patient/$cdsimmunization</url-pattern>
@@ -80,45 +90,45 @@
     <servlet-mapping>
         <servlet-name>fhirValidate</servlet-name>
         <url-pattern>/fhirValidate</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
     <servlet-mapping>
         <servlet-name>fhirTest</servlet-name>
         <url-pattern>/fhirTest</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
     <servlet-mapping>
         <servlet-name>step</servlet-name>
         <url-pattern>/fv/step</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
     <servlet-mapping>
         <servlet-name>step</servlet-name>
         <url-pattern>/step</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
     <servlet-mapping>
         <servlet-name>step</servlet-name>
         <url-pattern>/step/step</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
     <servlet-mapping>
         <servlet-name>listCodes</servlet-name>
         <url-pattern>/listCodes</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
     <servlet-mapping>
         <servlet-name>caret</servlet-name>
         <url-pattern>/fv/caret</url-pattern>
-    </servlet-mapping>	 
+    </servlet-mapping>
 
 
   <session-config>
-      <session-timeout>20</session-timeout>    
+      <session-timeout>20</session-timeout>
     </session-config>
 
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
-  </welcome-file-list>  
+  </welcome-file-list>
 
   <!-- Struts Tag Library Descriptors -->
-  
+
 
 
  <!-- Default login configuration uses form-based authentication -->
- 
+
 </web-app>

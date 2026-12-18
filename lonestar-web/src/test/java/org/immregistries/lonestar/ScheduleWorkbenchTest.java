@@ -6,9 +6,13 @@ import java.util.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
 
+/* ScheduleWorkbenchTest
+ * Verifies schedule workbench behavior.
+ */
 class ScheduleWorkbenchTest {
     @TempDir Path directory;
     private ScheduleWorkbench workbench;
+    /* Updates the up. */
     @BeforeEach void setup() throws Exception {
         Path repo=Path.of("").toAbsolutePath();
         if(!Files.isDirectory(repo.resolve("lonestar-core"))) repo=repo.getParent();
@@ -25,6 +29,8 @@ class ScheduleWorkbenchTest {
         Files.createDirectories(runtime.getParent());Files.copy(repo.resolve("lonestar-core/src/main/resources/ForecastSchedule.xml"),runtime);
         workbench=new ScheduleWorkbench(directory);
     }
+    /* Performs the validates references durations and rejects external
+     * entities operation. */
     @Test void validatesReferencesDurationsAndRejectsExternalEntities() throws Exception {
         String xml=(String)workbench.load().get("xml");
         assertNotNull(workbench.validate(xml));
@@ -33,6 +39,8 @@ class ScheduleWorkbenchTest {
         assertThrows(Exception.class,()->workbench.validate("<!DOCTYPE forecast SYSTEM 'file:///not-allowed'>"+xml));
         assertThrows(Exception.class,()->workbench.validate(xml.replace("seriesName=\"Varicella\"","seriesName=\"HepA\"")));
     }
+    /* Performs the compares saved and draft without changing files
+     * operation. */
     @Test @Timeout(120) void comparesSavedAndDraftWithoutChangingFiles() throws Exception {
         String xml=(String)workbench.load().get("xml");
         var identical=workbench.compare(xml);
@@ -43,6 +51,7 @@ class ScheduleWorkbenchTest {
         assertEquals(xml,workbench.load().get("xml"));
         assertTrue((int)changed.get("errors")>0,"Observation cases must remain explicit errors");
     }
+    /* Saves s regenerates and rejects stale writes. */
     @Test void savesRegeneratesAndRejectsStaleWrites() throws Exception {
         var loaded=workbench.load();String xml=(String)loaded.get("xml"),revision=(String)loaded.get("revision");
         String draft=xml.replace("label=\"1 year\"","label=\"12 months\"");
@@ -55,6 +64,8 @@ class ScheduleWorkbenchTest {
         assertThrows(Exception.class,()->workbench.save(draft.replace("12 months","nonsense"),current));
         assertEquals(draft,workbench.load().get("xml"));
     }
+    /* Performs the restores exact source and runtime if generation fails
+     * operation. */
     @Test void restoresExactSourceAndRuntimeIfGenerationFails() throws Exception {
         var loaded=workbench.load();
         String xml=(String)loaded.get("xml");
@@ -66,6 +77,8 @@ class ScheduleWorkbenchTest {
         assertArrayEquals(original,Files.readAllBytes(runtime));
     }
 
+    /* Performs the selects exact case numbers across plans and supports
+     * other vaccine groups operation. */
     @Test void selectsExactCaseNumbersAcrossPlansAndSupportsOtherVaccineGroups() throws Exception {
         String xml=(String)workbench.load().get("xml");
         var cases=org.immregistries.lonestar.fits.FitsFixtures.loadAll();
@@ -81,6 +94,8 @@ class ScheduleWorkbenchTest {
         assertThrows(IllegalArgumentException.class,()->workbench.compare(xml,"case","",""));
         assertThrows(IllegalArgumentException.class,()->workbench.compare(xml,"invalid","",""));
     }
+    /* Performs the includes varicella expectations regardless of group label
+     * operation. */
     @Test void includesVaricellaExpectationsRegardlessOfGroupLabel() {
         var gson=new com.google.gson.Gson();
         var fixture=gson.fromJson("{\"groupName\":\"Mixed\",\"expectedForecasts\":[{\"vaccineCvx\":\"21\"}]}",org.immregistries.lonestar.fits.FitsTestCase.class);
@@ -91,6 +106,8 @@ class ScheduleWorkbenchTest {
         assertTrue(ScheduleWorkbench.relevant(fixture));
     }
 
+    /* Performs the compares hep bdrafts using its own fixtures and reference
+     * operation. */
     @Test @Timeout(120) void comparesHepBDraftsUsingItsOwnFixturesAndReference() throws Exception {
         var hepb=new ScheduleWorkbench(directory,"hepb");
         var loaded=hepb.load();String xml=(String)loaded.get("xml");
@@ -114,6 +131,7 @@ class ScheduleWorkbenchTest {
         var example=fixtures.stream().filter(f->ScheduleWorkbench.relevant(f,ScheduleWorkbench.GROUPS.get("hepb"))).findFirst().orElseThrow();
         assertEquals(1,hepb.compare(draft,"case",example.getUid(),example.getTestPlanId()).get("total"));
     }
+    /* Saves s only selected group and rejects cross group drafts. */
     @Test void savesOnlySelectedGroupAndRejectsCrossGroupDrafts() throws Exception {
         var hepb=new ScheduleWorkbench(directory,"hepb");var loaded=hepb.load();
         String varicella=(String)workbench.load().get("xml"),xml=(String)loaded.get("xml");

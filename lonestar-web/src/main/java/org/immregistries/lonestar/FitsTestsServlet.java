@@ -28,7 +28,9 @@ import org.immregistries.lonestar.fits.FitsPassBaseline;
 import org.immregistries.lonestar.fits.FitsRunReport;
 import org.immregistries.lonestar.fits.FitsTestCase;
 
-/** Runs bundled FITS cases in the background and serves their report. */
+/* FitsTestsServlet
+ * Runs bundled FITS cases in the background and serves their report.
+ */
 public class FitsTestsServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private final Gson gson = new Gson();
@@ -37,7 +39,9 @@ public class FitsTestsServlet extends HttpServlet {
     private Set<FitsPassBaseline.CaseIdentity> baseline;
     private ExecutorService executor;
     private Path reportDirectory;
+    private final String runToken = UUID.randomUUID().toString();
 
+    /* Initializes component resources. */
     @Override
     public void init() throws ServletException {
         try {
@@ -66,8 +70,13 @@ public class FitsTestsServlet extends HttpServlet {
         }
     }
 
+    /* Handles an HTTP GET request. */
     @Override
     protected synchronized void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        if (!WebAccess.mayTest(request)) {
+            response.sendError(403, "Test runner access is restricted");
+            return;
+        }
         response.setHeader("Cache-Control", "no-store");
         String path = request.getPathInfo();
         if ("/cases".equals(path)) {
@@ -88,6 +97,7 @@ public class FitsTestsServlet extends HttpServlet {
         } else if ("/status".equals(path)) {
             Map<String, Object> status = new LinkedHashMap<>(state);
             status.put("development", getServletContext().getInitParameter("localSchedulePath") != null);
+            status.put("runToken", runToken);
             json(response, status);
         } else if ("/report".equals(path) || "/results".equals(path)) {
             if (!"COMPLETE".equals(state.get("status"))) {
@@ -105,8 +115,14 @@ public class FitsTestsServlet extends HttpServlet {
         }
     }
 
+    /* Handles an HTTP POST request. */
     @Override
     protected synchronized void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        if (!WebAccess.mayTest(request)
+                || !runToken.equals(request.getHeader("X-LoneStar-Token"))) {
+            response.sendError(403, "Reload the test dashboard to authorize a run");
+            return;
+        }
         response.setHeader("Cache-Control", "no-store");
         if (!"/run".equals(request.getPathInfo())) {
             response.sendError(404);
@@ -119,13 +135,27 @@ public class FitsTestsServlet extends HttpServlet {
         }
         StartRequest selection;
         try {
-            selection = gson.fromJson(request.getReader(), StartRequest.class);
+            char[] buffer = new char[1_048_577];
+            int length = 0;
+            int count;
+            var reader = request.getReader();
+            while (length < buffer.length
+                    && (count = reader.read(buffer, length, buffer.length - length)) != -1) {
+                length += count;
+            }
+            String body = new String(buffer, 0, length);
+            if (body.length() > 1_048_576) {
+                response.sendError(413, "Test selection exceeds the request limit");
+                return;
+            }
+            selection = gson.fromJson(body, StartRequest.class);
         } catch (JsonParseException failure) {
             response.setStatus(400);
             json(response, Map.of("error", "Invalid test selection."));
             return;
         }
         if (selection == null || selection.caseIds == null || selection.caseIds.isEmpty()
+                || selection.caseIds.size() > fixtures.size()
                 || !fixtures.keySet().containsAll(selection.caseIds)) {
             response.setStatus(400);
             json(response, Map.of("error", "Select one or more available test cases."));
@@ -151,14 +181,19 @@ public class FitsTestsServlet extends HttpServlet {
         json(response, state);
     }
 
+    /* Performs the run cases operation. */
     private void runCases(List<FitsTestCase> selected, boolean strict) {
         FitsRunReport report = new FitsRunReport(strict);
         try {
+            long deadline = System.nanoTime() + java.time.Duration.ofMinutes(5).toNanos();
             // The local development server supplies the generated source file.
             // Read once so a save during a run cannot mix schedule versions.
             String schedulePath = getServletContext().getInitParameter("localSchedulePath");
             String scheduleXml = schedulePath == null ? null : Files.readString(Path.of(schedulePath));
             for (FitsTestCase fixture : selected) {
+                if (System.nanoTime() > deadline) {
+                    throw new IllegalStateException("Test run exceeded five minutes");
+                }
                 if (Thread.currentThread().isInterrupted()) {
                     return;
                 }
@@ -195,28 +230,33 @@ public class FitsTestsServlet extends HttpServlet {
             getServletContext().log("FITS run failed", failure);
             synchronized (this) {
                 state.put("status", "ERROR");
-                state.put("error", failure.toString());
+                state.put("error", "Test run failed. Check the server diagnostics.");
             }
         }
     }
 
+    /* Checks whether required. */
     private boolean isRequired(FitsTestCase fixture) {
         return "local".equals(fixture.getTestPlanId()) || baseline.contains(FitsPassBaseline.CaseIdentity.from(fixture));
     }
 
+    /* Performs the case id operation. */
     private String caseId(FitsTestCase fixture) {
         return gson.toJson(Arrays.asList(fixture.getTestPlanId(), fixture.getGroupName(), fixture.getUid()));
     }
 
+    /* Performs the increment operation. */
     private void increment(String name) {
         state.put(name, (Integer) state.get(name) + 1);
     }
 
+    /* Performs the json operation. */
     private void json(HttpServletResponse response, Object value) throws IOException {
         response.setContentType("application/json;charset=UTF-8");
         gson.toJson(value, response.getWriter());
     }
 
+    /* Releases component resources. */
     @Override
     public void destroy() {
         if (executor != null) {
@@ -224,6 +264,9 @@ public class FitsTestsServlet extends HttpServlet {
         }
     }
 
+    /* StartRequest
+     * Represents start request data and operations.
+     */
     private static class StartRequest {
         private List<String> caseIds;
         private boolean strict;

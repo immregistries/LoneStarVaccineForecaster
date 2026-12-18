@@ -15,27 +15,21 @@ import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.model.Immunization;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
-/******************************************************************************/
-/* FitsEngineRunner.java                                                      */
-/*                                                                            */
-/* Converts frozen FITS cases into engine inputs and captures forecast        */
-/* results.                                                                   */
-/******************************************************************************/
+/* FitsEngineRunner
+ * Converts frozen FITS cases into engine inputs and captures forecast results.
+ */
 public final class FitsEngineRunner {
-    /**************************************************************************/
-    /* Initializes fits engine runner state from the supplied values.         */
-    /**************************************************************************/
+    /* Initializes fits engine runner state from the supplied values. */
     private FitsEngineRunner() {
     }
 
-    /**************************************************************************/
-    /* Executes the work assigned to this thread.                             */
-    /**************************************************************************/
+    /* Executes the work assigned to this thread. */
     public static Result run(FitsTestCase fixture) throws Exception {
         return run(fixture, null);
     }
 
-    /** Runs against an isolated schedule without changing application configuration. */
+    /* Runs against an isolated schedule without changing application
+     * configuration. */
     public static Result run(FitsTestCase fixture, String scheduleXml) throws Exception {
         if (fixture.getUnsupportedReason() != null) {
             throw new UnsupportedOperationException(fixture.getUnsupportedReason());
@@ -71,19 +65,15 @@ public final class FitsEngineRunner {
         return new Result(scheduleName, recommendations, evaluations);
     }
 
-    /**************************************************************************/
-    /* FitsEngineRunner.java: Result                                          */
-    /*                                                                        */
-    /* Holds recommendations returned by a FITS engine invocation.            */
-    /**************************************************************************/
+    /* Result
+     * Holds recommendations returned by a FITS engine invocation.
+     */
     public static final class Result {
         private final String scheduleName;
         private final List<ImmunizationForecastDataBean> recommendations;
         private final List<VaccinationDoseDataBean> evaluations;
 
-        /**********************************************************************/
-        /* Initializes result state from the supplied values.                 */
-        /**********************************************************************/
+        /* Initializes result state from the supplied values. */
         Result(String scheduleName, List<ImmunizationForecastDataBean> recommendations,
                 List<VaccinationDoseDataBean> evaluations) {
             this.scheduleName = scheduleName;
@@ -91,14 +81,17 @@ public final class FitsEngineRunner {
             this.evaluations = evaluations;
         }
 
+        /* Returns the schedule name. */
         public String getScheduleName() {
             return scheduleName;
         }
 
+        /* Returns the recommendations. */
         public List<ImmunizationForecastDataBean> getRecommendations() {
             return recommendations;
         }
 
+        /* Returns the evaluations. */
         public List<VaccinationDoseDataBean> getEvaluations() {
             return evaluations;
         }

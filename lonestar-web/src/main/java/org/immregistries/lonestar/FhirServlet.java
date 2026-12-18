@@ -40,20 +40,16 @@ import org.xml.sax.SAXException;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 
-/******************************************************************************/
-/* FhirServlet.java                                                           */
-/*                                                                            */
-/* Adapts HTTP and FHIR-formatted input to the forecasting engine.            */
-/******************************************************************************/
+/* FhirServlet
+ * Adapts HTTP and FHIR-formatted input to the forecasting engine.
+ */
 public class FhirServlet extends HttpServlet {
 
   private static final long serialVersionUID = 2387316620226319243L;
 
   protected static final String SCHEDULE_NAME_DEFAULT = "default";
 
-  /****************************************************************************/
-  /* Initializes resources required to handle requests.                       */
-  /****************************************************************************/
+  /* Initializes resources required to handle requests. */
   @Override
   public void init() throws ServletException {
 
@@ -68,9 +64,7 @@ public class FhirServlet extends HttpServlet {
   protected VaccineForecastManager forecastManager = null;
   protected ForecastHandlerCore forecastHandlerCore = null;
 
-  /****************************************************************************/
-  /* Initializes schedule for this component.                                 */
-  /****************************************************************************/
+  /* Initializes schedule for this component. */
   protected void initSchedule(String scheduleName) throws ServletException {
     forecastHandlerCore = forecastHandlerCoreMap.get(scheduleName);
     forecastManager = forecastManagerMap.get(scheduleName);
@@ -91,12 +85,10 @@ public class FhirServlet extends HttpServlet {
 
   }
 
-  /****************************************************************************/
-  /* FhirServlet.java: ForecastInput                                          */
-  /*                                                                          */
-  /* Collects parsed patient, vaccination, date, and option fields for a web  */
-  /* request.                                                                 */
-  /****************************************************************************/
+  /* ForecastInput
+   * Collects parsed patient, vaccination, date, and option fields for a web
+   * request.
+   */
   protected static class ForecastInput {
     protected List<VaccinationDoseDataBean> doseList = null;
     protected PatientRecordDataBean patient = null;
@@ -108,9 +100,7 @@ public class FhirServlet extends HttpServlet {
 
   }
 
-  /****************************************************************************/
-  /* Processes an HTTP GET request and writes the endpoint response.          */
-  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response. */
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
@@ -126,9 +116,7 @@ public class FhirServlet extends HttpServlet {
     out.close();
   }
 
-  /****************************************************************************/
-  /* Processes an HTTP POST request and writes the endpoint response.         */
-  /****************************************************************************/
+  /* Processes an HTTP POST request and writes the endpoint response. */
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
@@ -141,11 +129,12 @@ public class FhirServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Writes the formatted response to the caller.                             */
-  /****************************************************************************/
+  /* Writes the formatted response to the caller. */
   protected void respond(HttpServletResponse resp, ForecastInput forecastInput)
       throws ServletException, IOException {
+    if (forecastInput.imms.size() > 200) {
+      throw new ServletException("A request may contain at most 200 vaccinations");
+    }
     initSchedule(SCHEDULE_NAME_DEFAULT);
     List<ImmunizationForecastDataBean> resultList = new ArrayList<ImmunizationForecastDataBean>();
     String forecasterScheduleName = "";
@@ -179,9 +168,7 @@ public class FhirServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Writes an error response for a failed forecast request.                  */
-  /****************************************************************************/
+  /* Writes an error response for a failed forecast request. */
   protected void handleException(HttpServletResponse resp, Exception e) throws IOException {
     resp.setContentType("text/html");
     resp.setStatus(500);
@@ -198,24 +185,20 @@ public class FhirServlet extends HttpServlet {
         "    <p>The Lone Star Vaccine Forecaster encountered a problem and was unable to return a forecast result. </p>");
     out.println("    <h2>Technical Details</h2>");
     out.println("    <pre>");
-    e.printStackTrace(out);
+    out.println("Request processing failed. Check the input and contact the administrator.");
     out.println("    </pre>");
     out.println("  </body>");
     out.println("</html>");
     out.close();
   }
 
-  /****************************************************************************/
-  /* Reads time period for this component.                                    */
-  /****************************************************************************/
+  /* Reads time period for this component. */
   public TimePeriod readTimePeriod(HttpServletRequest req, String key) {
     String value = req.getParameter(key);
     return value == null || value.equals("") ? null : new TimePeriod(value);
   }
 
-  /****************************************************************************/
-  /* Reads boolean for this component.                                        */
-  /****************************************************************************/
+  /* Reads boolean for this component. */
   public boolean readBoolean(HttpServletRequest req, String key) {
     String value = req.getParameter(key);
     if (value == null || value.equals("")) {
@@ -229,9 +212,7 @@ public class FhirServlet extends HttpServlet {
     return false;
   }
 
-  /****************************************************************************/
-  /* Reads resource for this component.                                       */
-  /****************************************************************************/
+  /* Reads resource for this component. */
   private void readResource(Node node, ForecastInput forecastInput,
       Map<String, CvxCode> cvxToVaccineIdMap) {
     Node immNode = null;
@@ -313,9 +294,7 @@ public class FhirServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Reads parameter for this component.                                      */
-  /****************************************************************************/
+  /* Reads parameter for this component. */
   private void readParameter(Node node, ForecastInput forecastInput,
       Map<String, CvxCode> cvxToVaccineIdMap) {
     NodeList l = node.getChildNodes();
@@ -345,9 +324,7 @@ public class FhirServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Reads and validates request fields into forecast input data.             */
-  /****************************************************************************/
+  /* Reads and validates request fields into forecast input data. */
   protected void readRequest(HttpServletRequest req, ForecastInput forecastInput)
       throws ServletException, IOException {
 
@@ -361,9 +338,7 @@ public class FhirServlet extends HttpServlet {
   }
 
 
-  /****************************************************************************/
-  /* Reads JSON request data into forecast input data.                        */
-  /****************************************************************************/
+  /* Reads JSON request data into forecast input data. */
   protected void readRequestJSON(ForecastInput forecastInput, InputStream in)
       throws ParserConfigurationException, SAXException, IOException, Exception {
     forecastInput.doseList = new ArrayList<VaccinationDoseDataBean>();
@@ -389,9 +364,7 @@ public class FhirServlet extends HttpServlet {
     forecastInput.patient.setDob(new DateTime());
   }
 
-  /****************************************************************************/
-  /* Handles array for this component.                                        */
-  /****************************************************************************/
+  /* Handles array for this component. */
   private static void handleArray(JsonReader reader, ForecastInput forecastInput, String indent,
       Map<String, CvxCode> cvxToVaccineIdMap) throws IOException {
     reader.beginArray();
@@ -418,18 +391,7 @@ public class FhirServlet extends HttpServlet {
     }
   }
 
-  /**
-   * Handle an Object. Consume the first token which is BEGIN_OBJECT. Within the
-   * Object there could be array or non array tokens. We write handler methods for
-   * both. Note the peek() method. It is used to find out the type of the next
-   * token without actually consuming it.
-   *
-   * @param reader
-   * @throws IOException
-   */
-  /****************************************************************************/
-  /* Handles object for this component.                                       */
-  /****************************************************************************/
+  /* Handle an Object. */
   private static void handleObject(JsonReader reader, ForecastInput forecastInput, String indent,
       Map<String, CvxCode> cvxToVaccineIdMap) throws IOException {
     reader.beginObject();
@@ -469,9 +431,7 @@ public class FhirServlet extends HttpServlet {
   private static final String VACCINATION_DATE = "parameter.resource.occurrenceDateTime";
   private static final String VACCINATION_CODE = "parameter.resource.vaccineCode.coding.code";
 
-  /****************************************************************************/
-  /* Handles non array token for this component.                              */
-  /****************************************************************************/
+  /* Handles non array token for this component. */
   private static String handleNonArrayToken(JsonReader reader, JsonToken token,
       ForecastInput forecastInput, String name, String indent,
       Map<String, CvxCode> cvxToVaccineIdMap) throws IOException {
@@ -521,9 +481,7 @@ public class FhirServlet extends HttpServlet {
     return name;
   }
 
-  /****************************************************************************/
-  /* Parses date for this component.                                          */
-  /****************************************************************************/
+  /* Parses date for this component. */
   private static DateTime parseDate(String s) {
     Date d = null;
     if (s != null) {
@@ -540,9 +498,7 @@ public class FhirServlet extends HttpServlet {
     return new DateTime(d);
   }
 
-  /****************************************************************************/
-  /* Reads XML request data into forecast input data.                         */
-  /****************************************************************************/
+  /* Reads XML request data into forecast input data. */
   protected void readRequestXML(ForecastInput forecastInput, InputStream in)
       throws ParserConfigurationException, SAXException, IOException, Exception {
     Map<String, CvxCode> cvxToVaccineIdMap = null;
@@ -559,7 +515,7 @@ public class FhirServlet extends HttpServlet {
 
     DocumentBuilderFactory factory;
     DocumentBuilder builder;
-    factory = DocumentBuilderFactory.newInstance();
+    factory = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory();
     factory.setIgnoringComments(true);
     factory.setIgnoringElementContentWhitespace(true);
     factory.setNamespaceAware(true);
@@ -583,6 +539,7 @@ public class FhirServlet extends HttpServlet {
     }
   }
 
+  /* Updates the assume param. */
   public void setAssumeParam(HttpServletRequest req, ForecastInput forecastInput,
       DateTime patientDob, String paramName, String label, int vaccineId) {
     TimePeriod assumeSeriesCompleteAtAge = readTimePeriod(req, paramName);

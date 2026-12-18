@@ -16,16 +16,20 @@ import java.util.Map;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
 import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 
-/** Collects case results and writes a portable, offline HTML report. */
+/* FitsRunReport
+ * Collects case results and writes a portable, offline HTML report.
+ */
 public final class FitsRunReport {
     private final String startedAt = Instant.now().toString();
     private final boolean strict;
     private final List<Map<String, Object>> cases = new ArrayList<>();
 
+    /* Initializes the fits run report. */
     public FitsRunReport(boolean strict) {
         this.strict = strict;
     }
 
+    /* Performs the record operation. */
     public synchronized void record(FitsTestCase fixture, boolean required, FitsEngineRunner.Result result,
             List<String> differences, Throwable error, long durationMs) {
         Map<String, Object> entry = new LinkedHashMap<>();
@@ -65,6 +69,7 @@ public final class FitsRunReport {
         cases.add(entry);
     }
 
+    /* Performs the write operation. */
     public synchronized void write(Path directory) throws IOException {
         Files.createDirectories(directory);
         Map<String, Object> report = new LinkedHashMap<>();
@@ -74,7 +79,8 @@ public final class FitsRunReport {
         report.put("cases", cases);
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         String json = gson.toJson(report);
-        // Default Gson HTML escaping protects script data, including closing tags.
+        // Default Gson HTML escaping protects script data, including closing
+        // tags.
         String html = resource("fits-report.html")
                 .replace("__THEME_CSS__", resource("lonestar-theme.css"))
                 .replace("__THEME_JS__", resource("lonestar-theme.js"))
@@ -89,10 +95,12 @@ public final class FitsRunReport {
         Files.writeString(directory.resolve("results.json"), json);
     }
 
+    /* Performs the resource operation. */
     private static String resource(String name) throws IOException {
         return new String(resourceBytes(name), StandardCharsets.UTF_8);
     }
 
+    /* Performs the resource bytes operation. */
     private static byte[] resourceBytes(String name) throws IOException {
         try (InputStream input = FitsRunReport.class.getResourceAsStream("/" + name)) {
             if (input == null) {

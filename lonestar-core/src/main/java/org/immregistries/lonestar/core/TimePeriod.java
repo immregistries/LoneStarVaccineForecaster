@@ -2,11 +2,9 @@ package org.immregistries.lonestar.core;
 
 import java.util.Date;
 
-/******************************************************************************/
-/* TimePeriod.java                                                            */
-/*                                                                            */
-/* Represents age and interval durations used by vaccine schedule rules.      */
-/******************************************************************************/
+/* TimePeriod
+ * Represents age and interval durations used by vaccine schedule rules.
+ */
 public class TimePeriod {
   public static final String MONTH = "M";
   public static final String DAY = "D";
@@ -16,9 +14,7 @@ public class TimePeriod {
   private TimePeriod addPeriod = null;
   private boolean even = false;
 
-  /****************************************************************************/
-  /* Returns a text representation of this value.                             */
-  /****************************************************************************/
+  /* Returns a text representation of this value. */
   public String toString() {
     if (period.equals("")) {
       return "";
@@ -28,6 +24,7 @@ public class TimePeriod {
         + (addPeriod == null ? "" : " " + addPeriod);
   }
 
+  /* Returns the period description. */
   private String getPeriodDescription() {
     if (period.equals(MONTH)) {
       if (even) {
@@ -43,36 +40,37 @@ public class TimePeriod {
     return "";
   }
 
+  /* Returns the amount. */
   public int getAmount() {
     return amount;
   }
 
+  /* Checks whether four day. */
   public boolean isFourDay() {
     return isDay() && getAmount() == 4 && addPeriod == null;
   }
 
+  /* Checks whether month. */
   public boolean isMonth() {
     return period.equals(MONTH);
   }
 
+  /* Checks whether day. */
   public boolean isDay() {
     return period.equals(DAY);
   }
 
-  /****************************************************************************/
-  /* Initializes time period state from the supplied values.                  */
-  /****************************************************************************/
+  /* Initializes time period state from the supplied values. */
   public TimePeriod() {
     period = DAY;
   }
 
+  /* Checks whether empty. */
   public boolean isEmpty() {
     return period.equals("");
   }
 
-  /****************************************************************************/
-  /* Initializes time period state from the supplied values.                  */
-  /****************************************************************************/
+  /* Initializes time period state from the supplied values. */
   public TimePeriod(String s) {
     if (s != null && s.length() > 0) {
       String[] parts = s.trim().split("\\s++");
@@ -83,16 +81,12 @@ public class TimePeriod {
     }
   }
 
-  /****************************************************************************/
-  /* Initializes time period state from the supplied values.                  */
-  /****************************************************************************/
+  /* Initializes time period state from the supplied values. */
   private TimePeriod(String[] parts, int i) {
     init(parts, i);
   }
 
-  /****************************************************************************/
-  /* Initializes resources required to handle requests.                       */
-  /****************************************************************************/
+  /* Initializes resources required to handle requests. */
   private void init(String[] parts, int i) {
     String part1 = parts[i++];
     String part2 = parts[i++];
@@ -123,27 +117,28 @@ public class TimePeriod {
     }
   }
 
+  /* Returns the date time from. */
   public DateTime getDateTimeFrom(Date date) {
     DateTime dt = new DateTime(date);
     add(dt);
     return dt;
   }
 
+  /* Returns the date time from. */
   public DateTime getDateTimeFrom(DateTime dt) {
     dt = new DateTime(dt);
     add(dt);
     return dt;
   }
 
+  /* Returns the date time before. */
   public DateTime getDateTimeBefore(DateTime dt) {
     dt = new DateTime(dt);
     sub(dt);
     return dt;
   }
 
-  /****************************************************************************/
-  /* Adds an entry to the collection.                                         */
-  /****************************************************************************/
+  /* Adds an entry to the collection. */
   private void add(DateTime dt) {
     if (!isEmpty()) {
       if (isMonth()) {
@@ -157,9 +152,7 @@ public class TimePeriod {
     }
   }
 
-  /****************************************************************************/
-  /* Extracts the requested portion of a text value.                          */
-  /****************************************************************************/
+  /* Extracts the requested portion of a text value. */
   private void sub(DateTime dt) {
     if (!isEmpty()) {
       if (isMonth()) {

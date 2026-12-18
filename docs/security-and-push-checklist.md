@@ -111,34 +111,49 @@ Keep reports free of patient data and secrets.
 
 ## Automation and enforcement rollout
 
-This document and the PR template establish the review process. They do not
-install a local push hook, enable scanners, or change GitHub repository settings.
-Hooks may help locally but can be bypassed; enforce merge gates on GitHub.
+The repository includes a PR template, Nathan's CODEOWNERS entry, and pinned
+GitHub Actions workflows for Maven/Python regression checks, OSV dependency
+scanning, Gitleaks history scanning, and Java/JavaScript CodeQL analysis.
+Dependabot proposes Maven and workflow updates weekly. These workflows take
+effect after publication; their actual run results must still be reviewed.
 
-Configure the following checks before treating the process as automated:
+Run the local dependency check before pushing:
 
-- Java 17 Maven build/regression checks and relevant script tests on PRs/pushes.
-- Java and JavaScript static analysis (for example, CodeQL where available).
-- Dependency review for PR changes and scheduled scans of the full resolved
-  dependency tree, with advisory databases refreshed during security scans.
-- Secret scanning/push protection where available, plus a scanner that covers
-  the outgoing commit range locally or in CI.
-- Dependency update automation for Maven and GitHub Actions.
-- A ruleset requiring review, these checks, and restricted bypass permissions.
+```powershell
+mvn dependency:list '-DincludeScope=test' '-DoutputFile=target/security-dependencies.txt' '-DappendOutput=false'
+python tools/security_scan.py
+```
 
-GitHub feature availability depends on repository visibility and account plan.
-Choose supported alternatives when a hosted feature is unavailable. Verify tool
-versions and permissions when implementing workflows; do not copy stale examples.
+Run Gitleaks against the outgoing commit range, with secret values redacted.
+Follow the comment rules and execute relevant negative tests as well as the
+normal regression suite. Scanner results are evidence, not proof of complete
+security or clinical conformance. OSV queries public Maven package coordinates;
+do not submit private patient input or credentials to scanners.
 
-The existing CDC refresh workflow directly commits and pushes to the default
-branch. Move it to a reviewable update PR with importer tests and the same merge
-gates. Until migrated, record this as a process gap; the current job is not proof
-that the full checklist is enforced. A future automatic merge must use the same
-required checks and an explicitly defined bot policy.
+The CDC refresh job creates a separate update PR, requests Nathan's review, and
+explicitly dispatches its checks. It does not push to the default branch or merge
+updates. Its write permissions are restricted to the update job; checkout does
+not persist credentials. All referenced actions use verified commit SHAs.
 
-Initial audit targets are XML entry points, test/report endpoint access and work
-limits, HTML generation, resolved dependency advisories, and workflow permissions
-and action pinning. These are review targets, not confirmed vulnerability reports.
+A GitHub administrator must configure a default-branch ruleset requiring Nathan's
+code owner approval, passing Verify and CodeQL checks, and restricted bypasses.
+CODEOWNERS and workflow files alone do not enforce merge protection. The current
+maintainer account cannot configure administrator-only settings. Secret push
+protection should also be enabled when available. Local hooks are optional aids
+and cannot replace server-side merge rules.
+
+Production maintenance endpoints require the container's `lonestar-tester` role.
+Anonymous loopback access is available only when the test-only development
+launcher explicitly enables development mode. A production reverse proxy's
+loopback socket must never grant that exemption. Configure an authentication
+realm and constraints for remote maintenance, and preserve the container's
+accurate scheme/host information for origin checking. Public forecast APIs are
+separate and accept bounded requests without granting maintenance privileges.
+
+Known findings and remediation evidence belong in
+`docs/reviews/modernization-push-review.md`. An advisory scan failure, unavailable
+service, or missing inventory must fail the dependency check rather than produce
+a passing result. No blanket vulnerability suppression is permitted.
 
 ## References
 

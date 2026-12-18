@@ -8,12 +8,9 @@ import org.immregistries.lonestar.core.model.Assumption;
 /**
  * @author Nathan Bunker
  */
-/******************************************************************************/
-/* ImmunizationForecastDataBean.java                                          */
-/*                                                                            */
-/* Stores forecast dates, status, and explanatory details for a vaccine       */
-/* series.                                                                    */
-/******************************************************************************/
+/* ImmunizationForecastDataBean
+ * Stores forecast dates, status, and explanatory details for a vaccine series.
+ */
 public class ImmunizationForecastDataBean {
 
   public static final String HIB = "Hib";
@@ -83,18 +80,14 @@ public class ImmunizationForecastDataBean {
   private Date seasonEnd = null;
   private List<Assumption> assumptionList = new ArrayList<Assumption>();
 
-  /****************************************************************************/
-  /* Initializes immunization forecast data bean state from the supplied      */
-  /* values.                                                                  */
-  /****************************************************************************/
+  /* Initializes immunization forecast data bean state from the supplied
+   * values. */
   public ImmunizationForecastDataBean() {
     // default constructor
   }
 
-  /****************************************************************************/
-  /* Initializes immunization forecast data bean state from the supplied      */
-  /* values.                                                                  */
-  /****************************************************************************/
+  /* Initializes immunization forecast data bean state from the supplied
+   * values. */
   public ImmunizationForecastDataBean(ImmunizationForecastDataBean copy) {
     this.forecastNameOriginal = copy.getForecastNameOriginal();
     this.forecastName = copy.getForecastName();
@@ -116,96 +109,108 @@ public class ImmunizationForecastDataBean {
     this.assumptionList = copy.getAssumptionList();
   }
 
+  /* Returns the assumption list. */
   public List<Assumption> getAssumptionList() {
     return assumptionList;
   }
 
-  /****************************************************************************/
-  /* Checks for assumptions.                                                  */
-  /****************************************************************************/
+  /* Checks for assumptions. */
   public boolean hasAssumptions() {
     return assumptionList.size() > 0;
   }
 
+  /* Returns the season start. */
   public Date getSeasonStart() {
     return seasonStart;
   }
 
+  /* Updates the season start. */
   public void setSeasonStart(Date seasonStart) {
     this.seasonStart = seasonStart;
   }
 
+  /* Returns the season end. */
   public Date getSeasonEnd() {
     return seasonEnd;
   }
 
+  /* Updates the season end. */
   public void setSeasonEnd(Date seasonEnd) {
     this.seasonEnd = seasonEnd;
   }
 
+  /* Returns the forecast name original. */
   public String getForecastNameOriginal() {
     return forecastNameOriginal;
   }
 
+  /* Updates the forecast name original. */
   public void setForecastNameOriginal(String forecastNameOrginal) {
     this.forecastNameOriginal = forecastNameOrginal;
   }
 
+  /* Returns the status description external. */
   public String getStatusDescriptionExternal() {
     return statusDescriptionExternal;
   }
 
+  /* Updates the status description external. */
   public void setStatusDescriptionExternal(String dueDescription) {
     this.statusDescriptionExternal = dueDescription;
   }
 
+  /* Returns the trace list. */
   public TraceList getTraceList() {
     return traceList;
   }
 
+  /* Updates the trace list. */
   public void setTraceList(TraceList traceList) {
     this.traceList = traceList;
   }
 
+  /* Returns the comment. */
   public String getComment() {
     return comment;
   }
 
+  /* Updates the comment. */
   public void setComment(String comment) {
     this.comment = comment;
   }
 
-  /**
-   * @see java.lang.Object#toString()
-   */
-  /****************************************************************************/
-  /* Returns a text representation of this value.                             */
-  /****************************************************************************/
+  /* Returns a readable representation of this value. */
   public String toString() {
     return " {" + immregid + "," + forecastName + ","
         + new DateTime(due == null ? 0 : due.getTime()).toString("M/D/Y") + "}";
   }
 
+  /* Returns the date due. */
   public Date getDateDue() {
     return this.due;
   }
 
+  /* Updates the date due. */
   public void setDateDue(Date dateDue) {
     this.due = dateDue;
   }
 
+  /* Returns the immregid. */
   public int getImmregid() {
     return this.immregid;
   }
 
+  /* Updates the immregid. */
   public void setImmregid(int immregid) {
     this.immregid = immregid;
   }
 
+  /* Returns the forecast name. */
   public String getForecastName() {
     return this.forecastName;
   }
 
+  /* Updates the forecast name. */
   public void setForecastName(String forecastName) {
     if (this.forecastNameOriginal.equals("")) {
       this.forecastNameOriginal = forecastName;
@@ -213,74 +218,92 @@ public class ImmunizationForecastDataBean {
     this.forecastName = forecastName;
   }
 
+  /* Returns the valid. */
   public Date getValid() {
     return valid;
   }
 
+  /* Updates the valid. */
   public void setValid(Date valid) {
     this.valid = valid;
   }
 
+  /* Returns the due. */
   public Date getDue() {
     return due;
   }
 
+  /* Updates the due. */
   public void setDue(Date due) {
     this.due = due;
   }
 
+  /* Returns the overdue. */
   public Date getOverdue() {
     return overdue;
   }
 
+  /* Updates the overdue. */
   public void setOverdue(Date overdue) {
     this.overdue = overdue;
   }
 
+  /* Returns the finished. */
   public Date getFinished() {
     return finished;
   }
 
+  /* Updates the finished. */
   public void setFinished(Date finished) {
     this.finished = finished;
   }
 
+  /* Returns the dose. */
   public String getDose() {
     return dose;
   }
 
+  /* Updates the dose. */
   public void setDose(String dose) {
     this.dose = dose;
   }
 
+  /* Returns the schedule. */
   public String getSchedule() {
     return schedule;
   }
 
+  /* Updates the schedule. */
   public void setSchedule(String schedule) {
     this.schedule = schedule;
   }
 
+  /* Returns the forecast label. */
   public String getForecastLabel() {
     return forecastLabel;
   }
 
+  /* Updates the forecast label. */
   public void setForecastLabel(String forecastLabel) {
     this.forecastLabel = forecastLabel;
   }
 
+  /* Returns the sort order. */
   public int getSortOrder() {
     return sortOrder;
   }
 
+  /* Updates the sort order. */
   public void setSortOrder(int sortOrder) {
     this.sortOrder = sortOrder;
   }
 
+  /* Returns the status description internal. */
   public String getStatusDescriptionInternal() {
     return statusDescriptionInternal;
   }
 
+  /* Updates the status description internal. */
   public void setStatusDescriptionInternal(String statusDescriptionOriginal) {
     this.statusDescriptionInternal = statusDescriptionOriginal;
   }

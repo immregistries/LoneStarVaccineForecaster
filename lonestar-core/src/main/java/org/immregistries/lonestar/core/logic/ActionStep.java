@@ -3,22 +3,17 @@ package org.immregistries.lonestar.core.logic;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
 import org.immregistries.lonestar.core.api.impl.ForecastAntigen;
 
-/******************************************************************************/
-/* ActionStep.java                                                            */
-/*                                                                            */
-/* Defines an operation in the schedule evaluation workflow.                  */
-/******************************************************************************/
+/* ActionStep
+ * Defines an operation in the schedule evaluation workflow.
+ */
 public abstract class ActionStep {
+  /* Returns the name. */
   public abstract String getName();
 
-  /****************************************************************************/
-  /* Executes this workflow step and returns the next action to perform.      */
-  /****************************************************************************/
+  /* Executes this workflow step and returns the next action to perform. */
   public abstract String doAction(DataStore dataStore) throws Exception;
 
-  /****************************************************************************/
-  /* Adds result to list for this component.                                  */
-  /****************************************************************************/
+  /* Adds result to list for this component. */
   public void addResultToList(DataStore ds, ImmunizationForecastDataBean forecastBean) {
     boolean added = false;
     if (forecastBean.getStatusDescriptionExternal()

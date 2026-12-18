@@ -17,61 +17,71 @@ import org.immregistries.lonestar.core.api.impl.ForecastOptions;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.model.PatientRecordDataBean;
 
-/******************************************************************************/
-/* ForecastRunner.java                                                        */
-/*                                                                            */
-/* Collects forecast inputs, invokes the engine, and groups resulting         */
-/* recommendations.                                                           */
-/******************************************************************************/
+/* ForecastRunner
+ * Collects forecast inputs, invokes the engine, and groups resulting
+ * recommendations.
+ */
 public class ForecastRunner {
   private VaccineForecastManager vaccineForecastManager;
 
   private List<VaccinationDoseDataBean> doseList = new ArrayList<VaccinationDoseDataBean>();
 
+  /* Returns the dose list. */
   public List<VaccinationDoseDataBean> getDoseList() {
     return doseList;
   }
 
+  /* Updates the dose list. */
   public void setDoseList(List<VaccinationDoseDataBean> doseList) {
     this.doseList = doseList;
   }
 
+  /* Returns the patient. */
   public PatientRecordDataBean getPatient() {
     return patient;
   }
 
+  /* Updates the patient. */
   public void setPatient(PatientRecordDataBean patient) {
     this.patient = patient;
   }
 
+  /* Returns the imms. */
   public List<ImmunizationInterface> getImms() {
     return imms;
   }
 
+  /* Updates the imms. */
   public void setImms(List<ImmunizationInterface> imms) {
     this.imms = imms;
   }
 
+  /* Returns the forecast date. */
   public Date getForecastDate() {
     return forecastDate;
   }
 
+  /* Updates the forecast date. */
   public void setForecastDate(Date forecastDate) {
     this.forecastDate = forecastDate;
   }
 
+  /* Returns the result list. */
   public List<ImmunizationForecastDataBean> getResultList() {
     return resultList;
   }
 
+  /* Updates the result list. */
   public void setResultList(List<ImmunizationForecastDataBean> resultList) {
     this.resultList = resultList;
   }
 
+  /* Returns the trace map. */
   public Map<String, List<Trace>> getTraceMap() {
     return traceMap;
   }
 
+  /* Updates the trace map. */
   public void setTraceMap(Map<String, List<Trace>> traceMap) {
     this.traceMap = traceMap;
   }
@@ -85,33 +95,37 @@ public class ForecastRunner {
   private List<ImmunizationForecastDataBean> forecastListDueLater;
   private String forecasterScheduleName = "";
 
+  /* Returns the forecaster schedule name. */
   public String getForecasterScheduleName() {
     return forecasterScheduleName;
   }
 
+  /* Returns the forecast list due today. */
   public List<ImmunizationForecastDataBean> getForecastListDueToday() {
     return forecastListDueToday;
   }
 
+  /* Updates the forecast list due today. */
   public void setForecastListDueToday(List<ImmunizationForecastDataBean> forecastListDueToday) {
     this.forecastListDueToday = forecastListDueToday;
   }
 
+  /* Returns the forecast list due later. */
   public List<ImmunizationForecastDataBean> getForecastListDueLater() {
     return forecastListDueLater;
   }
 
+  /* Updates the forecast list due later. */
   public void setForecastListDueLater(List<ImmunizationForecastDataBean> forecastListDueLater) {
     this.forecastListDueLater = forecastListDueLater;
   }
 
-  /****************************************************************************/
-  /* Initializes forecast runner state from the supplied values.              */
-  /****************************************************************************/
+  /* Initializes forecast runner state from the supplied values. */
   public ForecastRunner(VaccineForecastManager vaccineForecastManager) throws Exception {
     this.vaccineForecastManager = vaccineForecastManager;
   }
 
+  /* Returns the text report. */
   public String getTextReport(boolean dueUseEarly) {
     StringWriter stringOut = new StringWriter();
     PrintWriter out = new PrintWriter(stringOut);
@@ -122,9 +136,7 @@ public class ForecastRunner {
     return stringOut.toString();
   }
 
-  /****************************************************************************/
-  /* Prints text report for this component.                                   */
-  /****************************************************************************/
+  /* Prints text report for this component. */
   public void printTextReport(PrintWriter out) {
     ForecastReportPrinter forecastReportPrinter = new ForecastReportPrinter(vaccineForecastManager);
     forecastReportPrinter.printNarrowTextVersionOfForecast(resultList, imms, forecasterScheduleName,
@@ -134,10 +146,12 @@ public class ForecastRunner {
 
   private ForecastOptions forecastOptions = new ForecastOptions();
 
+  /* Returns the forecast options. */
   public ForecastOptions getForecastOptions() {
     return forecastOptions;
   }
 
+  /* Updates the forecast options. */
   public void setForecastOptions(ForecastOptions forecastOptions) {
     this.forecastOptions = forecastOptions;
   }
@@ -145,22 +159,23 @@ public class ForecastRunner {
   private boolean keepDetailLog = false;
   private StringBuffer detailLog = null;
 
+  /* Checks whether keep detail log. */
   public boolean isKeepDetailLog() {
     return keepDetailLog;
   }
 
+  /* Updates the keep detail log. */
   public void setKeepDetailLog(boolean keepDetailLog) {
     this.keepDetailLog = keepDetailLog;
   }
 
+  /* Returns the detail log. */
   public StringBuffer getDetailLog() {
     return detailLog;
   }
 
-  /****************************************************************************/
-  /* Evaluates vaccination history and produces forecast recommendations and  */
-  /* dose details.                                                            */
-  /****************************************************************************/
+  /* Evaluates vaccination history and produces forecast recommendations and
+   * dose details. */
   public void forecast() throws Exception {
 
     ForecastHandlerCore forecastHandlerCore = new ForecastHandlerCore(vaccineForecastManager);

@@ -4,216 +4,90 @@ import java.util.Date;
 
 /**
  * Represents a vaccination given to a patient.
- * 
+ *
  * @author Nathan Bunker
- * 
+ *
  */
-/******************************************************************************/
-/* ForecastVaccinationInterface.java                                          */
-/*                                                                            */
-/* Defines the contract for forecast vaccination data and operations.         */
-/******************************************************************************/
+/* ForecastVaccinationInterface
+ * Defines the contract for forecast vaccination data and operations.
+ */
 public interface ForecastVaccinationInterface {
 
   public static final String STATUS_VALID = "V";
   public static final String STATUS_INVALID = "I";
   public static final String STATUS_MISSED = "M";
 
-  /**
-   * The date the vaccination was administered. This is required. If the date is
-   * not know then the vaccination should not be included in the evaluation.
-   * 
-   * @return
-   */
+  /* The date the vaccination was administered. */
   public Date getAdminDate();
 
-  /**
-   * The date the vaccination was administered. This is required. If the date is
-   * not know then the vaccination should not be included in the evaluation.
-   * 
-   * @param adminDate
-   */
+  /* The date the vaccination was administered. */
   public void setAdminDate(Date adminDate);
 
-  /**
-   * The CDC assigned CVX code for the vaccination. This is required. If the
-   * code is not known then the vaccination should not be included in the
-   * evaluation. For the list of the most current CVX codes please see <a
-   * href="http://www.cdc.gov/vaccines/programs/iis/code-sets.html">CDC Code
-   * Sets</a>
-   * 
-   * @return
-   */
+  /* The CDC assigned CVX code for the vaccination. */
   public String getCvxCode();
 
-  /**
-   * The CDC assigned CVX code for the vaccination. This is required. If the
-   * code is not known then the vaccination should not be included in the
-   * evaluation. For the list of the most current CVX codes please see <a
-   * href="http://www.cdc.gov/vaccines/programs/iis/code-sets.html">CDC Code
-   * Sets</a>
-   * 
-   * @param cvxCode
-   */
+  /* The CDC assigned CVX code for the vaccination. */
   public void setCvxCode(String cvxCode);
 
-  /**
-   * The CDC assigned MVX code for the manufacturer. This is optional. For the
-   * list of the most current CVX codes please see <a
-   * href="http://www.cdc.gov/vaccines/programs/iis/code-sets.html">CDC Code
-   * Sets</a>
-   * 
-   * @return
-   */
+  /* The CDC assigned MVX code for the manufacturer. */
   public String getMvxCode();
 
-  /**
-   * The CDC assigned MVX code for the manufacturer. This is optional. For the
-   * list of the most current CVX codes please see <a
-   * href="http://www.cdc.gov/vaccines/programs/iis/code-sets.html">CDC Code
-   * Sets</a>
-   * 
-   * @param mvxCode
-   */
+  /* The CDC assigned MVX code for the manufacturer. */
   public void setMvxCode(String mvxCode);
 
-  /**
-   * The internal code assigned to this dose for the purposes of
-   * forecasting.
-   * 
-   * @return
-   */
+  /* The internal code assigned to this dose for the purposes of forecasting. */
   public String getInternalCode();
 
-  /**
-   * The internal code assigned to this dose for the purposes of
-   * forecasting.
-   * 
-   * @param internalCode
-   */
+  /* The internal code assigned to this dose for the purposes of forecasting. */
   public void setInternalCode(String internalCode);
 
-  /**
-   * The type of antigen this vaccination was evaluated against. A combination
-   * vaccination is normally evaulated against more than one antigen.
-   * 
-   * @return
-   */
+  /* The type of antigen this vaccination was evaluated against. */
   public String getForecastCode();
 
-  /**
-   * The type of antigen this vaccination was evaluated against. A combination
-   * vaccination is normally evaulated against more than one antigen.
-   * 
-   * @param forecastCode
-   */
+  /* The type of antigen this vaccination was evaluated against. */
   public void setForecastCode(String forecastCode);
 
-  /**
-   * The specific schedule this dose was evaluated against. The forecaster
-   * breaks a series up into a set of schedule steps. This indicates which
-   * schedule step this dose was evaluated on.
-   * 
-   * @return
-   */
+  /* The specific schedule this dose was evaluated against. */
   public String getScheduleCode();
 
-  /**
-   * The specific schedule this dose was evaluated against. The forecaster
-   * breaks a series up into a set of schedule steps. This indicates which
-   * schedule step this dose was evaluated on.
-   * 
-   * @param scheduleCode
-   */
+  /* The specific schedule this dose was evaluated against. */
   public void setScheduleCode(String scheduleCode);
 
-  /**
-   * The dose code that this vacccination was matched to. Does not indicate that
-   * this dose was valid, but only that it was considered to be the indicated
-   * dose.
-   * 
-   * @return
-   */
+  /* The dose code that this vacccination was matched to. */
   public String getDoseCode();
 
-  /**
-   * The dose code that this vacccination was matched to. Does not indicate that
-   * this dose was valid, but only that it was considered to be the indicated
-   * dose.
-   * 
-   * @param doseCode
-   */
+  /* The dose code that this vacccination was matched to. */
   public void setDoseCode(String doseCode);
 
-  /**
-   * Indicates the validity of the vaccination for the specific forecast. A
-   * combination may be valid for one forecast and invalid for another.
-   * 
-   * @return
-   */
+  /* Indicates the validity of the vaccination for the specific forecast. A
+   * combination may be valid for one forecast and invalid for another. */
   public String getStatusCode();
 
-  /**
-   * Indicates the validity of the vaccination for the specific forecast. A
-   * combination may be valid for one forecast and invalid for another.
-   * 
-   * @param statusCode
-   */
+  /* Indicates the validity of the vaccination for the specific forecast. A
+   * combination may be valid for one forecast and invalid for another. */
   public void setStatusCode(String statusCode);
 
-  /**
-   * Gives a human readable description of the reason why the determination was
-   * made.
-   * 
-   * @return
-   */
+  /* Gives a human readable description of the reason why the determination
+   * was made. */
   public String getReasonText();
 
-  /**
-   * Gives a human readable description of the reason why the determination was
-   * made.
-   * 
-   * @param reasonText
-   */
+  /* Gives a human readable description of the reason why the determination
+   * was made. */
   public void setReasonText(String reasonText);
 
-  /**
-   * A unique identifier for this particular vaccination event that is assigned
-   * by the submitter in order to connect the validation of the vaccinations to
-   * what was submitted. This is not required but will be reported back just as
-   * submitted.
-   * 
-   * @return
-   */
+  /* A unique identifier for this particular vaccination event that is
+   * assigned by the submitter in order to connect the validation of the. */
   public String getVaccinationId();
 
-  /**
-   * A unique identifier for this particular vaccination event that is assigned
-   * by the submitter in order to connect the validation of the vaccinations to
-   * what was submitted. This is not required but will be reported back just as
-   * submitted.
-   * 
-   * @param vaccinationId
-   */
+  /* A unique identifier for this particular vaccination event that is
+   * assigned by the submitter in order to connect the validation of the. */
   public void setVaccinationId(String vaccinationId);
 
-  /**
-   * A human readable text that describes which valid date was chosen and why.
-   * This helps providers understand whether the date was selected because of
-   * the age of the patient, the interval since the last vaccination, or to
-   * space it away from a conflicting vaccinations.
-   * 
-   * @return
-   */
+  /* A human readable text that describes which valid date was chosen and
+   * why. */
   public String getWhenValidText();
 
-  /**
-   * A human readable text that describes which valid date was chosen and why.
-   * This helps providers understand whether the date was selected because of
-   * the age of the patient, the interval since the last vaccination, or to
-   * space it away from a conflicting vaccinations.
-   * 
-   * @param whenValidText
-   */
+  /* A human readable text that describes which valid date was chosen and
+   * why. */
   public void setWhenValidText(String whenValidText);
 }

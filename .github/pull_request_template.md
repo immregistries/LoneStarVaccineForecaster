@@ -9,7 +9,7 @@ checks. For schedule changes, describe FITS improvements and regressions.
 
 ## Security and push checklist
 
-Follow [the full checklist](../docs/security-and-push-checklist.md).
+Follow `docs/security-and-push-checklist.md` in this branch.
 Mark non-applicable items with a short explanation.
 
 - [ ] Reviewed all outgoing commits; no unrelated files, secrets, or patient data.

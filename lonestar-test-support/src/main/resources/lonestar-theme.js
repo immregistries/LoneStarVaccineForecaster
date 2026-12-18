@@ -10,9 +10,11 @@
     } catch {
         // Theme selection also works when browser storage is unavailable.
     }
+    // Performs the valid operation.
     function valid(value) {
         return value === 'dark' || value === 'light';
     }
+    // Performs the update operation.
     function update(theme) {
         document.documentElement.dataset.theme = theme;
         for (const button of document.querySelectorAll('[data-theme-toggle]')) {
@@ -25,6 +27,7 @@
     update(valid(saved) ? saved : preference.matches ? 'dark' : 'light');
     window.lonestarTheme = { update };
 
+    // Performs the initialize operation.
     function initialize() {
         let button = document.querySelector('[data-theme-toggle]');
         if (!button) {

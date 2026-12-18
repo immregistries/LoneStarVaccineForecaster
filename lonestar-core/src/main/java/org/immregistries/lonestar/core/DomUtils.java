@@ -3,13 +3,12 @@ package org.immregistries.lonestar.core;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
-/******************************************************************************/
-/* DomUtils.java                                                              */
-/*                                                                            */
-/* Provides helpers for reading schedule data from XML DOM nodes.             */
-/******************************************************************************/
+/* DomUtils
+ * Provides helpers for reading schedule data from XML DOM nodes.
+ */
 public class DomUtils {
 
+  /* Returns the attribute value. */
   public static String getAttributeValue(Node node, String attributeName) {
     String result = "";
 
@@ -27,6 +26,7 @@ public class DomUtils {
     return result;
   }
 
+  /* Returns the attribute value int. */
   public static int getAttributeValueInt(Node node, String attributeName) {
     String result = "0";
 
@@ -44,6 +44,7 @@ public class DomUtils {
     return Integer.parseInt(result);
   }
 
+  /* Returns the attribute value boolean. */
   public static boolean getAttributeValueBoolean(Node node, String attributeName) {
     String result = "false";
 
@@ -62,6 +63,7 @@ public class DomUtils {
     return result.equals("t") || result.equals("y");
   }
 
+  /* Returns the internal value. */
   public static String getInternalValue(Node node) {
     String s = "";
     node = node.getFirstChild();
@@ -74,6 +76,7 @@ public class DomUtils {
     return s;
   }
 
+  /* Returns the internal value int. */
   public static int getInternalValueInt(Node node) {
     String s = "0";
     node = node.getFirstChild();
@@ -86,6 +89,7 @@ public class DomUtils {
     return Integer.parseInt(s);
   }
 
+  /* Returns the internal value boolean. */
   public static boolean getInternalValueBoolean(Node node) {
     String s = "false";
     node = node.getFirstChild();
@@ -99,9 +103,7 @@ public class DomUtils {
     return s.equals("t") || s.equals("y");
   }
 
-  /****************************************************************************/
-  /* Escapes special characters for output.                                   */
-  /****************************************************************************/
+  /* Escapes special characters for output. */
   public static String escape(String s) {
     String result = "";
     if (s != null) {

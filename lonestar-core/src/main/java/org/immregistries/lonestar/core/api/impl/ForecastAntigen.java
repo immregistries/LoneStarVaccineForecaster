@@ -6,53 +6,51 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/******************************************************************************/
-/* ForecastAntigen.java                                                       */
-/*                                                                            */
-/* Represents an antigen included in a vaccine forecast.                      */
-/******************************************************************************/
+/* ForecastAntigen
+ * Represents an antigen included in a vaccine forecast.
+ */
 public class ForecastAntigen implements Comparable<ForecastAntigen> {
   private String forecastCode = "";
   private String forecastLabel = "";
   private int sortOrder = 0;
   private String[] alternateNames = new String[0];
 
-  // JDK 1.5 Override is not applicable to interfaces
-  //@Override
-  /****************************************************************************/
-  /* Compares this value with another value to determine ordering.            */
-  /****************************************************************************/
+  /* JDK 1.5 Override is not applicable to interfaces */
   public int compareTo(ForecastAntigen o) {
     return this.getSortOrder() - o.getSortOrder();
   }
 
+  /* Returns the forecast code. */
   public String getForecastCode() {
     return forecastCode;
   }
 
+  /* Updates the forecast code. */
   public void setForecastCode(String forecastCode) {
     this.forecastCode = forecastCode;
   }
 
+  /* Returns the forecast label. */
   public String getForecastLabel() {
     return forecastLabel;
   }
 
+  /* Updates the forecast label. */
   public void setForecastLabel(String forecastLabel) {
     this.forecastLabel = forecastLabel;
   }
 
+  /* Returns the sort order. */
   public int getSortOrder() {
     return sortOrder;
   }
 
+  /* Updates the sort order. */
   public void setSortOrder(int sortOrder) {
     this.sortOrder = sortOrder;
   }
 
-  /****************************************************************************/
-  /* Initializes forecast antigen state from the supplied values.             */
-  /****************************************************************************/
+  /* Initializes forecast antigen state from the supplied values. */
   private ForecastAntigen(String forecastCode, String forecastLabel, int sortOrder,
       String[] alternateNames) {
     this.forecastCode = forecastCode;
@@ -61,9 +59,7 @@ public class ForecastAntigen implements Comparable<ForecastAntigen> {
     this.alternateNames = alternateNames;
   }
 
-  /****************************************************************************/
-  /* Initializes forecast antigen state from the supplied values.             */
-  /****************************************************************************/
+  /* Initializes forecast antigen state from the supplied values. */
   private ForecastAntigen(String forecastCode, String forecastLabel, int sortOrder) {
     this.forecastCode = forecastCode;
     this.forecastLabel = forecastLabel;
@@ -74,10 +70,12 @@ public class ForecastAntigen implements Comparable<ForecastAntigen> {
   private static Map<String, ForecastAntigen> forecastAntigenMap =
       new HashMap<String, ForecastAntigen>();
 
+  /* Returns the forecast antigen. */
   public static ForecastAntigen getForecastAntigen(String forecastCode) {
     return forecastAntigenMap.get(forecastCode);
   }
 
+  /* Returns the forecast antigen list. */
   public static List<ForecastAntigen> getForecastAntigenList() {
     return forecastAntigenList;
   }
@@ -114,7 +112,8 @@ public class ForecastAntigen implements Comparable<ForecastAntigen> {
     }
     // addition antigens that have not schedule, but may be forecasted
     {
-      ForecastAntigen forecastAntigen = new ForecastAntigen("PPSV", "PPSV", 7); // replaced by Pneumo65
+      ForecastAntigen forecastAntigen = new ForecastAntigen("PPSV", "PPSV", 7);
+      // replaced by Pneumo65
       forecastAntigenMap.put(forecastAntigen.getForecastCode(), forecastAntigen);
     }
 

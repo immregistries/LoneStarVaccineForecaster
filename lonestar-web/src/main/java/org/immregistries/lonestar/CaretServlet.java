@@ -14,19 +14,15 @@ import org.immregistries.lonestar.core.api.impl.CvxCodes;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 import org.immregistries.lonestar.core.server.CaretForecaster;
 
-/******************************************************************************/
-/* CaretServlet.java                                                          */
-/*                                                                            */
-/* Exposes the caret-delimited forecasting adapter through HTTP requests.     */
-/******************************************************************************/
+/* CaretServlet
+ * Exposes the caret-delimited forecasting adapter through HTTP requests.
+ */
 public class CaretServlet extends HttpServlet {
 
   private static final String EXAMPLE1 =
       "20150924^0^0^0^0^CREYG,ARLIE  Chart#: 00-00-31^31^19830215^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^10/01%03/01^0^0^0^0^~~~3484^110^19830215^0^0^0|||";
 
-  /****************************************************************************/
-  /* Processes an HTTP GET request and writes the endpoint response.          */
-  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response. */
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
@@ -76,9 +72,7 @@ public class CaretServlet extends HttpServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Processes an HTTP POST request and writes the endpoint response.         */
-  /****************************************************************************/
+  /* Processes an HTTP POST request and writes the endpoint response. */
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
 

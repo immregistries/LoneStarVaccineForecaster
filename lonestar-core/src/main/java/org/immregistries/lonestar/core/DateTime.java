@@ -10,14 +10,34 @@ import java.util.Date;
 /**
  * @author Nathan Bunker
  */
-/******************************************************************************/
-/* DateTime.java                                                              */
-/*                                                                            */
-/* Wraps calendar operations and date comparisons used in vaccine timing      */
-/* calculations.                                                              */
-/******************************************************************************/
+/* DateTime
+ * Wraps calendar operations and date comparisons used in vaccine timing
+ * calculations.
+ */
 public class DateTime implements Serializable {
 
+  /* Formatting reference
+   * Format codes Year Y : '2003' y : '03' Month M : '01' m : '1' N : 'January'
+   * n : 'Jan', 'Feb' Day
+   * D : '09' d : '9', '10' O : '2nd', '3rd' Day of week W : 'Sunday' Long
+   * format w : 'Sun' Short
+   * format I : 'Su', 'M' Shortest format i : '1', '2' i'th day in week Hour H
+   * : '12', '13' Military
+   * time h : '12', '1' 12-hour clock time Minute T : '01', '02' Second S :
+   * '01', '02' AM/PM A :
+   * 'AM', 'PM' a : 'am', 'pm' Use quotes to indicate string literals, use
+   * backslash to escape any
+   * character. If the datetime object does not hold a date or time the date or
+   * time codes will not
+   * be resolved (will print blank) (hint: you will need to use \\ in the java
+   * string literal to
+   * ensure that the character \ is put in the string.) | : This special
+   * character splits the time
+   * section from the date section. The date section first, the time section
+   * second. If there is no
+   * date the first part will not print, if there is no time the second part
+   * will not print.
+   */
   private static final long ONE_HOUR = 60 * 60 * 1000l;
   private static final long ONE_DAY = 24 * ONE_HOUR;
 
@@ -44,31 +64,13 @@ public class DateTime implements Serializable {
   private static String[] weekNamesVeryShort = {"Su", "M", "Tu", "W", "Th", "F", "Sa"};
   public static final String YESTERDAY = "yesterday";
 
-  /*
-   * Format codes Year Y : '2003' y : '03' Month M : '01' m : '1' N : 'January' n : 'Jan', 'Feb' Day
-   * D : '09' d : '9', '10' O : '2nd', '3rd' Day of week W : 'Sunday' Long format w : 'Sun' Short
-   * format I : 'Su', 'M' Shortest format i : '1', '2' i'th day in week Hour H : '12', '13' Military
-   * time h : '12', '1' 12-hour clock time Minute T : '01', '02' Second S : '01', '02' AM/PM A :
-   * 'AM', 'PM' a : 'am', 'pm' Use quotes to indicate string literals, use backslash to escape any
-   * character. If the datetime object does not hold a date or time the date or time codes will not
-   * be resolved (will print blank) (hint: you will need to use \\ in the java string literal to
-   * ensure that the character \ is put in the string.) | : This special character splits the time
-   * section from the date section. The date section first, the time section second. If there is no
-   * date the first part will not print, if there is no time the second part will not print.
-   */
-
-  /****************************************************************************/
-  /* Formats a value for output.                                              */
-  /****************************************************************************/
+  /* Formats a date string using the requested pattern. */
   public static String format(String date, String format) {
     DateTime dt = new DateTime(date);
     return dt.toString(format);
   }
 
-  // public static String formatHL7(String s) {
-  // DateTime dt = new DateTime(s);
-  // return dt.formatHL7();
-  // }
+  /* Returns the number of days in the supplied month and year. */
   public static int getDaysInMonth(int year, int month) {
     if (month == 4 || month == 6 || month == 9 || month == 11) {
       return 30;
@@ -88,6 +90,7 @@ public class DateTime implements Serializable {
 
   }
 
+  /* Returns the month long name. */
   public static String getMonthLongName(int i) {
     i--;
     if (i >= 0 && i < monthNamesShort.length) {
@@ -96,6 +99,7 @@ public class DateTime implements Serializable {
     return "";
   }
 
+  /* Returns the month short name. */
   public static String getMonthShortName(int i) {
     i--;
     if (i >= 0 && i < monthNamesShort.length) {
@@ -105,6 +109,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Returns the ordinal. */
   private static String getOrdinal(int i) {
     int last_one_digit = i % 10;
     int last_two_digits = i % 100;
@@ -123,9 +128,7 @@ public class DateTime implements Serializable {
     return i + "th";
   }
 
-  /****************************************************************************/
-  /* Runs this command-line entry point using the supplied arguments.         */
-  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments. */
   public static void main(String[] argvs) {
     String s = "";
     if (argvs.length > 0) {
@@ -143,9 +146,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Parses int for this component.                                           */
-  /****************************************************************************/
+  /* Parses int for this component. */
   private static int parseInt(String s) {
     int i = 0;
     try {
@@ -156,9 +157,7 @@ public class DateTime implements Serializable {
     return i;
   }
 
-  /****************************************************************************/
-  /* Adds leading zeros to reach the requested field width.                   */
-  /****************************************************************************/
+  /* Adds leading zeros to reach the requested field width. */
   private static String zeroPad(int i) {
     if (i < 10) {
       return "0" + i;
@@ -176,25 +175,19 @@ public class DateTime implements Serializable {
 
   private int year = 0;
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime() {
     setToday();
   }
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime(Date d) {
     if (d != null) {
       set(d);
     }
   }
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime(DateTime dt) {
     this.year = dt.year;
     this.month = dt.month;
@@ -204,18 +197,14 @@ public class DateTime implements Serializable {
     this.second = dt.second;
   }
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime(int year, int month, int day) {
     this.year = year;
     this.month = month;
     this.day = day;
   }
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime(int year, int month, int day, int hour, int minute, int second) {
 
     this.year = year;
@@ -226,16 +215,12 @@ public class DateTime implements Serializable {
     this.second = second;
   }
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime(long timestamp) {
     set(new Date(timestamp));
   }
 
-  /****************************************************************************/
-  /* Initializes date time state from the supplied values.                    */
-  /****************************************************************************/
+  /* Initializes date time state from the supplied values. */
   public DateTime(String s) {
     if (s == null) {
       s = NONE;
@@ -243,9 +228,7 @@ public class DateTime implements Serializable {
     set(s);
   }
 
-  /****************************************************************************/
-  /* Adds days for this component.                                            */
-  /****************************************************************************/
+  /* Adds days for this component. */
   public void addDays(int i) {
     int d = getDaysInMonth();
     day = day + i;
@@ -268,9 +251,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Adds hours for this component.                                           */
-  /****************************************************************************/
+  /* Adds hours for this component. */
   public void addHours(int i) {
     if (hour == 24) {
       hour = 0;
@@ -287,9 +268,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Adds minutes for this component.                                         */
-  /****************************************************************************/
+  /* Adds minutes for this component. */
   public void addMinutes(int i) {
     minute = minute + i;
     if (minute >= 60) {
@@ -303,9 +282,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Adds months for this component.                                          */
-  /****************************************************************************/
+  /* Adds months for this component. */
   public void addMonths(int i) {
     month = month + i;
     if (month > 12) {
@@ -323,9 +300,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Adds seconds for this component.                                         */
-  /****************************************************************************/
+  /* Adds seconds for this component. */
   public void addSeconds(int i) {
     second = second + i;
     if (second >= 60) {
@@ -339,9 +314,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Adds years for this component.                                           */
-  /****************************************************************************/
+  /* Adds years for this component. */
   public void addYears(int i) {
     year = year + i;
     int d = getDaysInMonth();
@@ -350,9 +323,7 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Checks whether the supplied object represents the same value.            */
-  /****************************************************************************/
+  /* Checks whether the supplied object represents the same value. */
   public boolean equals(Object o) {
     boolean eq = true;
     if (o instanceof DateTime) {
@@ -375,9 +346,7 @@ public class DateTime implements Serializable {
     return eq;
   }
 
-  /****************************************************************************/
-  /* Formats a value for output.                                              */
-  /****************************************************************************/
+  /* Formats a value for output. */
   private String format(char[] c, int start, int end) {
     String l = "YyMmNnDdOWwIiHhTSAa";
     StringBuffer sbuf = new StringBuffer();
@@ -466,35 +435,8 @@ public class DateTime implements Serializable {
     return sbuf.toString();
   }
 
-  // public String formatFormal() {
-  // StringBuffer sbuf = new StringBuffer("");
-  // if (year > 0) {
-  // if (month >= 1 && month <= 12) {
-  // sbuf.append(monthNamesLong[month - 1]);
-  // }
-  // if (day > 0) {
-  // sbuf.append(' ');
-  // sbuf.append(getOrdinal(day));
-  // sbuf.append(',');
-  // }
-  // sbuf.append(' ');
-  // sbuf.append(year);
-  // }
-  // if (hour < 24) {
-  // sbuf.append(year > 0 ? " " : "");
-  // if (hour == 0 || hour == 12) {
-  // sbuf.append("12");
-  // } else {
-  // sbuf.append(hour < 12 ? hour : hour - 12);
-  // }
-  // sbuf.append(':');
-  // sbuf.append(zeroPad(minute));
-  // sbuf.append(' ');
-  // sbuf.append(hour < 12 ? "AM" : "PM");
-  // }
-  // return sbuf.toString();
-  // }
-
+  /* public String formatFormal() { StringBuffer sbuf = new StringBuffer("");
+   * if (year > 0) { if (month >= 1 && month <= 12) {. */
   public Calendar getCalendar() {
     Calendar cal = Calendar.getInstance();
     cal.set(Calendar.YEAR, year);
@@ -512,6 +454,7 @@ public class DateTime implements Serializable {
     return cal;
   }
 
+  /* Returns the calendar date only. */
   public Calendar getCalendarDateOnly() {
     Calendar cal = Calendar.getInstance();
     cal.set(Calendar.YEAR, year);
@@ -523,22 +466,27 @@ public class DateTime implements Serializable {
     return cal;
   }
 
+  /* Returns the date. */
   public Date getDate() {
     return getCalendar().getTime();
   }
 
+  /* Returns the sqldate. */
   public java.sql.Date getSQLDate() {
     return new java.sql.Date(getCalendar().getTimeInMillis());
   }
 
+  /* Returns the sqltimestamp. */
   public Timestamp getSQLTimestamp() {
     return new Timestamp(getCalendar().getTimeInMillis());
   }
 
+  /* Returns the day. */
   public int getDay() {
     return day;
   }
 
+  /* Returns the day in week. */
   public int getDayInWeek() {
     int century = year / 100;
     int cy = year % 100;
@@ -549,6 +497,7 @@ public class DateTime implements Serializable {
     return (yearStart + getDayInYear() + leapYearOffset) % 7 + 1;
   }
 
+  /* Returns the day in year. */
   public int getDayInYear() {
     int d = day;
     for (int i = 1; i < month; i++) {
@@ -557,62 +506,42 @@ public class DateTime implements Serializable {
     return d;
   }
 
+  /* Returns the days in month. */
   public int getDaysInMonth() {
     return getDaysInMonth(year, month);
   }
 
+  /* Returns the hour. */
   public int getHour() {
     return hour;
   }
 
+  /* Returns the minute. */
   public int getMinute() {
     return minute;
   }
 
+  /* Returns the month. */
   public int getMonth() {
     return month;
   }
 
+  /* Returns the month long name. */
   public String getMonthLongName() {
     return getMonthLongName(month);
   }
 
+  /* Returns the month short name. */
   public String getMonthShortName() {
     return getMonthShortName(month);
   }
 
+  /* Returns the second. */
   public int getSecond() {
     return second;
   }
 
-  // public String formatStandard() {
-  // StringBuffer sbuf = new StringBuffer("");
-  // if (year > 0) {
-  // sbuf.append(zeroPad(month));
-  // if (day > 0) {
-  // sbuf.append('/');
-  // sbuf.append(zeroPad(day));
-  // }
-  // sbuf.append('/');
-  // sbuf.append(year);
-  // }
-  // if (hour < 24) {
-  // sbuf.append(year > 0 ? " " : "");
-  // if (hour == 0 || hour == 12) {
-  // sbuf.append("12");
-  // } else {
-  // sbuf.append(zeroPad(hour < 12 ? hour : hour - 12));
-  // }
-  // sbuf.append(':');
-  // sbuf.append(zeroPad(minute));
-  // sbuf.append(':');
-  // sbuf.append(zeroPad(second));
-  // sbuf.append(' ');
-  // sbuf.append(hour < 12 ? "AM" : "PM");
-  // }
-  // return sbuf.toString();
-  // }
-
+  /* Returns the full weekday name for this date. */
   public String getWeekNameLong() {
     String weekName = "";
     int i = getDayInWeek();
@@ -623,6 +552,7 @@ public class DateTime implements Serializable {
     return weekName;
   }
 
+  /* Returns the week name short. */
   public String getWeekNameShort() {
     String weekName = "";
     int i = getDayInWeek();
@@ -633,6 +563,7 @@ public class DateTime implements Serializable {
     return weekName;
   }
 
+  /* Returns the week name very short. */
   public String getWeekNameVeryShort() {
     String weekName = "";
     int i = getDayInWeek();
@@ -643,27 +574,22 @@ public class DateTime implements Serializable {
     return weekName;
   }
 
+  /* Returns the year. */
   public int getYear() {
     return year;
   }
 
-  /****************************************************************************/
-  /* Checks for date.                                                         */
-  /****************************************************************************/
+  /* Checks for date. */
   public boolean hasDate() {
     return year > 0;
   }
 
-  /****************************************************************************/
-  /* Checks for time.                                                         */
-  /****************************************************************************/
+  /* Checks for time. */
   public boolean hasTime() {
     return hour < 24;
   }
 
-  /****************************************************************************/
-  /* Checks for valid date.                                                   */
-  /****************************************************************************/
+  /* Checks for valid date. */
   public boolean hasValidDate() {
     if (year <= 0 || month <= 0 || day <= 0 || day > 31 || month > 12) {
       return false;
@@ -671,6 +597,7 @@ public class DateTime implements Serializable {
     return day <= getDaysInMonth();
   }
 
+  /* Checks whether greater than. */
   public boolean isGreaterThan(DateTime dt) {
     boolean greater = true;
     boolean finished = true;
@@ -709,10 +636,12 @@ public class DateTime implements Serializable {
     return greater && finished;
   }
 
+  /* Checks whether greater than or equals. */
   public boolean isGreaterThanOrEquals(DateTime dt) {
     return equals(dt) || isGreaterThan(dt);
   }
 
+  /* Checks whether less than. */
   public boolean isLessThan(DateTime dt) {
     boolean less = true;
     boolean finished = true;
@@ -751,13 +680,12 @@ public class DateTime implements Serializable {
     return less && finished;
   }
 
+  /* Checks whether less than or equals. */
   public boolean isLessThanOrEquals(DateTime dt) {
     return equals(dt) || isLessThan(dt);
   }
 
-  /****************************************************************************/
-  /* Sets calendar fields to the supplied date or time values.                */
-  /****************************************************************************/
+  /* Sets calendar fields to the supplied date or time values. */
   public void set(Date d) {
     Calendar cal = Calendar.getInstance();
     cal.setTime(d);
@@ -769,9 +697,7 @@ public class DateTime implements Serializable {
     second = cal.get(Calendar.SECOND);
   }
 
-  /****************************************************************************/
-  /* Sets calendar fields to the supplied date or time values.                */
-  /****************************************************************************/
+  /* Sets calendar fields to the supplied date or time values. */
   public void set(DateTime dt) {
     this.year = dt.year;
     this.month = dt.month;
@@ -781,9 +707,7 @@ public class DateTime implements Serializable {
     this.second = dt.second;
   }
 
-  /****************************************************************************/
-  /* Sets calendar fields to the supplied date or time values.                */
-  /****************************************************************************/
+  /* Sets calendar fields to the supplied date or time values. */
   public void set(String s) {
     s = s.trim();
     if (s.equalsIgnoreCase(TODAY)) {
@@ -814,12 +738,14 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the date. */
   public void setDate(int year, int month, int day) {
     this.year = year;
     this.month = month;
     this.day = day;
   }
 
+  /* Updates the date. */
   private void setDate(String s, char delim) {
     s = s.trim();
     int i = s.indexOf(delim);
@@ -865,6 +791,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the day. */
   public void setDay(int i) {
     day = i;
     if (day > 31 || day < 1) {
@@ -878,6 +805,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the hl7 date. */
   private void setHL7Date(String s) {
     char[] c = s.toCharArray();
     boolean looksLikeHL7 = true;
@@ -912,6 +840,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the hour. */
   public void setHour(int i) {
     this.hour = i;
     if (hour > 24 || hour < 0) {
@@ -919,6 +848,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the minute. */
   public void setMinute(int i) {
     minute = i;
     if (minute >= 60 || minute < 0) {
@@ -926,6 +856,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the month. */
   public void setMonth(int i) {
     month = i;
     if (month > 12 || month < 1) {
@@ -933,6 +864,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the second. */
   public void setSecond(int i) {
     second = i;
     if (second >= 60 || second < 0) {
@@ -940,12 +872,14 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Updates the time. */
   public void setTime(int hour, int minute, int second) {
     this.hour = hour;
     this.minute = minute;
     this.second = second;
   }
 
+  /* Updates the time. */
   private String setTime(String s) {
     int i = s.indexOf(':');
     int colonCount = 0;
@@ -994,6 +928,7 @@ public class DateTime implements Serializable {
     return s;
   }
 
+  /* Updates the time zone. */
   private String setTimeZone(String s) {
     if (s.length() > 4) {
       char[] sc = s.toCharArray();
@@ -1042,10 +977,12 @@ public class DateTime implements Serializable {
     return s;
   }
 
+  /* Updates the today. */
   private void setToday() {
     set(new Date());
   }
 
+  /* Updates the year. */
   public void setYear(int i) {
     this.year = i;
     if (year == 0) {
@@ -1053,16 +990,12 @@ public class DateTime implements Serializable {
     }
   }
 
-  /****************************************************************************/
-  /* Returns a text representation of this value.                             */
-  /****************************************************************************/
+  /* Returns a text representation of this value. */
   public String toString() {
     return toString(FORMAT_STANDARD);
   }
 
-  /****************************************************************************/
-  /* Returns a text representation of this value.                             */
-  /****************************************************************************/
+  /* Returns a text representation of this value. */
   public String toString(String format) {
     char[] c = format.toCharArray();
     int start = 0;
@@ -1097,6 +1030,7 @@ public class DateTime implements Serializable {
     }
   }
 
+  /* Returns the days between. */
   public int getDaysBetween(DateTime dt) {
     long difInSeconds =
         getCalendarDateOnly().getTimeInMillis() - dt.getCalendarDateOnly().getTimeInMillis();

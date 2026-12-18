@@ -13,16 +13,15 @@ import org.immregistries.lonestar.core.api.impl.CvxCode;
 import org.immregistries.lonestar.core.api.impl.CvxCodes;
 import org.immregistries.lonestar.core.api.impl.VaccineForecastManager;
 
-/******************************************************************************/
-/* ForecastServer.java                                                        */
-/*                                                                            */
-/* Hosts the standalone TCP forecasting service and initializes shared engine */
-/* resources.                                                                 */
-/******************************************************************************/
+/* ForecastServer
+ * Hosts the standalone TCP forecasting service and initializes shared engine
+ * resources.
+ */
 public class ForecastServer extends Thread {
 
   private ServerSocket serverSocket;
-  // java -classpath lsv-forecaster.jar org.immregistries.lonestar.core.server.ForecastServer [port num]
+  // java -classpath lsv-forecaster.jar
+  // org.immregistries.lonestar.core.server.ForecastServer [port num]
 
   public static final String[] TEST = {
       "20120905^R^^^^TEST123^^20120101^M^^^^^^^^^^^^^^^^^^^^^~~~TEST456^50^20120313^^^^|||",
@@ -31,7 +30,8 @@ public class ForecastServer extends Thread {
       "20131118^R^IHS_6m26^0^0^FURRAST,JOHN DELBERT  Chart#: 00-00-55^55^19571122^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~2272^149^20131018^0^0^0|||",
       "20120905^R^^^^TEST123^^20020101^M^^^^^^^^^^^^^^^^^^^^^~~~TEST456^50^20120313^^^^|||",
       "20140201^R^IHS_6m26^0^0^^55^19481128^Male^U^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^0^~~~55079^9^19990706^0^0^0|||180404^115^20110504^0^0^0|||55078^45^19990706^0^0^0|||183899^33^20060101^0^0^0"};
-  // java -classpath lsv-forecaster.jar org.immregistries.lonestar.core.server.CaretForecaster
+  // java -classpath lsv-forecaster.jar
+  // org.immregistries.lonestar.core.server.CaretForecaster
 
   protected static VaccineForecastManager vaccineForecastManager = null;
   protected static Map<String, Integer> cvxToVaccineIdMap = null;
@@ -43,48 +43,47 @@ public class ForecastServer extends Thread {
 
   private static boolean runGarbageCollectionWhenDone = false;
 
+  /* Checks whether run garbage collection when done. */
   public static boolean isRunGarbageCollectionWhenDone() {
     return runGarbageCollectionWhenDone;
   }
 
+  /* Updates the run garbage collection when done. */
   public static void setRunGarbageCollectionWhenDone(boolean runGarbageCollectionWhenDone) {
     ForecastServer.runGarbageCollectionWhenDone = runGarbageCollectionWhenDone;
   }
 
 
 
+  /* Returns the process log. */
   public String getProcessLog() {
     return startupProcessLog.toString();
   }
 
+  /* Checks whether debug. */
   public boolean isDebug() {
     return debug;
   }
 
+  /* Updates the debug. */
   public void setDebug(boolean debug) {
     this.debug = debug;
   }
 
-  /****************************************************************************/
-  /* Initializes forecast server state from the supplied values.              */
-  /****************************************************************************/
+  /* Initializes forecast server state from the supplied values. */
   public ForecastServer() {
     setName(getName() + ": Main ForecastServer Thread");
     // default
   }
 
-  /****************************************************************************/
-  /* Initializes forecast server state from the supplied values.              */
-  /****************************************************************************/
+  /* Initializes forecast server state from the supplied values. */
   public ForecastServer(int port) {
     this.port = port;
   }
 
   private static final String LOG_PRE = "Lone Star Vaccine Forecaster: ";
 
-  /****************************************************************************/
-  /* Executes the work assigned to this thread.                               */
-  /****************************************************************************/
+  /* Executes the work assigned to this thread. */
   @Override
   public void run() {
     logStartupLn("Starting");
@@ -140,26 +139,20 @@ public class ForecastServer extends Thread {
     }
   }
 
-  /****************************************************************************/
-  /* Records startup ln for this component.                                   */
-  /****************************************************************************/
+  /* Records startup ln for this component. */
   protected void logStartupLn(String message) {
     System.out.println(LOG_PRE + message);
     startupProcessLog.append(message);
     startupProcessLog.append("\n");
   }
 
-  /****************************************************************************/
-  /* Records startup for this component.                                      */
-  /****************************************************************************/
+  /* Records startup for this component. */
   protected void logStartup(String message) {
     System.out.print(LOG_PRE + message);
     startupProcessLog.append(message);
   }
 
-  /****************************************************************************/
-  /* Records startup for this component.                                      */
-  /****************************************************************************/
+  /* Records startup for this component. */
   protected void logStartup(Throwable throwable) {
     throwable.printStackTrace(System.out);
     throwable.printStackTrace();
@@ -172,9 +165,7 @@ public class ForecastServer extends Thread {
   private long lastClearTime = 0;
   private static final long ONE_HOUR = 1000 * 60 * 60;
 
-  /****************************************************************************/
-  /* Records running ln for this component.                                   */
-  /****************************************************************************/
+  /* Records running ln for this component. */
   protected void logRunningLn(String message) {
     System.out.print(LOG_PRE + message);
     resetProcessingLog();
@@ -182,9 +173,7 @@ public class ForecastServer extends Thread {
     runningProcessLog.append("\n");
   }
 
-  /****************************************************************************/
-  /* Resets processing log for this component.                                */
-  /****************************************************************************/
+  /* Resets processing log for this component. */
   private void resetProcessingLog() {
     if (System.currentTimeMillis() - lastClearTime > ONE_HOUR) {
       runningProcessLog = new StringBuilder();
@@ -195,9 +184,7 @@ public class ForecastServer extends Thread {
     }
   }
 
-  /****************************************************************************/
-  /* Records running for this component.                                      */
-  /****************************************************************************/
+  /* Records running for this component. */
   protected void logRunning(Throwable throwable) {
     throwable.printStackTrace(System.out);
     throwable.printStackTrace();
@@ -209,18 +196,14 @@ public class ForecastServer extends Thread {
 
   public static final int DEFAULT_PORT = 6708;
 
-  /****************************************************************************/
-  /* Closes the resources held by this object.                                */
-  /****************************************************************************/
+  /* Closes the resources held by this object. */
   public void close() throws IOException {
     if (serverSocket != null) {
       serverSocket.close();
     }
   }
 
-  /****************************************************************************/
-  /* Runs this command-line entry point using the supplied arguments.         */
-  /****************************************************************************/
+  /* Runs this command-line entry point using the supplied arguments. */
   public static void main(String[] args) throws IOException {
     int port = DEFAULT_PORT;
     if (args.length > 0) {

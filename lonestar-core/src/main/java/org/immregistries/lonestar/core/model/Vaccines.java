@@ -3,43 +3,37 @@ package org.immregistries.lonestar.core.model;
 import java.util.HashMap;
 import java.util.Map;
 
-/******************************************************************************/
-/* Vaccines.java                                                              */
-/*                                                                            */
-/* Defines internal vaccine identifiers used by schedules and immunization    */
-/* records.                                                                   */
-/******************************************************************************/
+/* Vaccines
+ * Defines internal vaccine identifiers used by schedules and immunization
+ * records.
+ */
 public class Vaccines {
 
   private Map<Integer, String> vaccineIdToCvx = new HashMap<Integer, String>();
   private Map<String, Integer> cvxToVaccineId = new HashMap<String, Integer>();
 
+  /* Updates the cvx to vaccine id. */
   private void setCvxToVaccineId(int vaccineId, String cvxCode) {
     vaccineIdToCvx.put(vaccineId, cvxCode);
     cvxToVaccineId.put(cvxCode, vaccineId);
   }
 
-  /****************************************************************************/
-  /* Maps to cvx for this component.                                          */
-  /****************************************************************************/
+  /* Maps to cvx for this component. */
   public String mapToCvx(int vaccineid) {
     return vaccineIdToCvx.get(vaccineid);
   }
 
-  /****************************************************************************/
-  /* Maps to vaccineid for this component.                                    */
-  /****************************************************************************/
+  /* Maps to vaccineid for this component. */
   public Integer mapToVaccineid(String cvxCode) {
     return cvxToVaccineId.get(cvxCode);
   }
 
+  /* Checks whether recognized cvx code. */
   public boolean isRecognizedCvxCode(String cvxCode) {
     return cvxToVaccineId.containsKey(cvxCode);
   }
 
-  /****************************************************************************/
-  /* Initializes vaccines state from the supplied values.                     */
-  /****************************************************************************/
+  /* Initializes vaccines state from the supplied values. */
   public Vaccines() {
 
     setCvxToVaccineId(123, "115");

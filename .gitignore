@@ -10,3 +10,9 @@ target/
 LoneStarVaccineForecaster.code-workspace
 .settings/org.eclipse.jdt.core.prefs
 __pycache__/
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx

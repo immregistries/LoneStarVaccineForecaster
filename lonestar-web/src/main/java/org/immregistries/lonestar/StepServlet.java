@@ -43,21 +43,17 @@ import org.immregistries.lonestar.core.logic.SetupStep;
 import org.immregistries.lonestar.core.logic.StartStep;
 import org.immregistries.lonestar.core.model.Assumption;
 
-/******************************************************************************/
-/* StepServlet.java                                                           */
-/*                                                                            */
-/* Displays schedule definitions and detailed engine execution steps for      */
-/* inspection.                                                                */
-/******************************************************************************/
+/* StepServlet
+ * Displays schedule definitions and detailed engine execution steps for
+ * inspection.
+ */
 public class StepServlet extends ForecastServlet {
   /**
-   * 
+   *
    */
   private static final long serialVersionUID = 1L;
 
-  /****************************************************************************/
-  /* Processes an HTTP GET request and writes the endpoint response.          */
-  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response. */
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
     String nextActionName = req.getParameter("nextActionName");
@@ -561,9 +557,7 @@ public class StepServlet extends ForecastServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Converts line code for this component.                                   */
-  /****************************************************************************/
+  /* Converts line code for this component. */
   public static String convertLineCode(String lineCode) {
     if (lineCode.equals("MMR")) {
       lineCode = "Measles";
@@ -595,9 +589,7 @@ public class StepServlet extends ForecastServlet {
     return lineCode;
   }
 
-  /****************************************************************************/
-  /* Prints schedules for this component.                                     */
-  /****************************************************************************/
+  /* Prints schedules for this component. */
   private void printSchedules(PrintWriter out, String nextActionName, DataStore dataStore) {
     int indicatesPos = dataStore.getIndicatesPos();
     Schedule startingSchedule = dataStore.getSchedule();
@@ -605,17 +597,13 @@ public class StepServlet extends ForecastServlet {
     printSchedules(out, nextActionName, indicatesPos, startingSchedule, schedules);
   }
 
-  /****************************************************************************/
-  /* Prints schedules for this component.                                     */
-  /****************************************************************************/
+  /* Prints schedules for this component. */
   public static void printSchedules(PrintWriter out, Schedule startingSchedule) {
     printSchedules(out, "", -1, startingSchedule,
         startingSchedule.getVaccineForecast().getSchedules());
   }
 
-  /****************************************************************************/
-  /* Prints schedules for this component.                                     */
-  /****************************************************************************/
+  /* Prints schedules for this component. */
   private static void printSchedules(PrintWriter out, String nextActionName, int indicatesPos,
       Schedule startingSchedule, Map<String, Schedule> schedules) {
     Map<String, Schedule> map = new HashMap<String, VaccineForecastDataBean.Schedule>();
@@ -757,16 +745,12 @@ public class StepServlet extends ForecastServlet {
     out.println("     </table>");
   }
 
-  /****************************************************************************/
-  /* Prints schedule for this component.                                      */
-  /****************************************************************************/
+  /* Prints schedule for this component. */
   public void printSchedule(PrintWriter out, Schedule schedule) {
     printSchedule(out, null, schedule, null);
   }
 
-  /****************************************************************************/
-  /* Prints schedule for this component.                                      */
-  /****************************************************************************/
+  /* Prints schedule for this component. */
   private void printSchedule(PrintWriter out, DataStore dataStore, Schedule schedule,
       String baseLink) {
 
@@ -1258,9 +1242,7 @@ public class StepServlet extends ForecastServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Indexes schedules by name while following their transition links.        */
-  /****************************************************************************/
+  /* Indexes schedules by name while following their transition links. */
   public static void putOnMap(Schedule startingSchedule, Map<String, Schedule> map,
       Map<String, Schedule> schedules) {
     if (startingSchedule.getPosColumn() > 0 && startingSchedule.getPosRow() > 0) {
@@ -1281,9 +1263,7 @@ public class StepServlet extends ForecastServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Returns a safe text value for output.                                    */
-  /****************************************************************************/
+  /* Returns a safe text value for output. */
   private static String safe(Date d) {
     if (d == null) {
       return "-";
@@ -1293,9 +1273,7 @@ public class StepServlet extends ForecastServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Returns a safe text value for output.                                    */
-  /****************************************************************************/
+  /* Returns a safe text value for output. */
   private static String safe(DateTime dt) {
     if (dt == null) {
       return "-";
@@ -1304,9 +1282,7 @@ public class StepServlet extends ForecastServlet {
     }
   }
 
-  /****************************************************************************/
-  /* Returns a safe text value for output.                                    */
-  /****************************************************************************/
+  /* Returns a safe text value for output. */
   private static String safe(Object o) {
     if (o == null) {
       return "-";

@@ -8,12 +8,9 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/******************************************************************************/
-/* FhirTestServlet.java                                                       */
-/*                                                                            */
-/* Provides a browser interface for submitting FHIR forecasting test          */
-/* requests.                                                                  */
-/******************************************************************************/
+/* FhirTestServlet
+ * Provides a browser interface for submitting FHIR forecasting test requests.
+ */
 public class FhirTestServlet extends FhirServlet {
 
   public static final String JSON_EXAMPLE = "{\r\n" + "  \"resourceType\": \"Parameters\",\r\n"
@@ -89,9 +86,7 @@ public class FhirTestServlet extends FhirServlet {
       + "        \"recorded\": \"2019-04-29T00:00:00-04:00\",\r\n"
       + "        \"primarySource\": false\r\n" + "      }\r\n" + "    }\r\n" + "  ]\r\n" + "}";
 
-  /****************************************************************************/
-  /* Processes an HTTP GET request and writes the endpoint response.          */
-  /****************************************************************************/
+  /* Processes an HTTP GET request and writes the endpoint response. */
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {
@@ -112,9 +107,7 @@ public class FhirTestServlet extends FhirServlet {
     out.close();
   }
 
-  /****************************************************************************/
-  /* Processes an HTTP POST request and writes the endpoint response.         */
-  /****************************************************************************/
+  /* Processes an HTTP POST request and writes the endpoint response. */
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp)
       throws ServletException, IOException {

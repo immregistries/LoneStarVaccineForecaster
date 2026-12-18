@@ -6,11 +6,9 @@ import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 import org.immregistries.lonestar.core.logic.DataStore;
 
-/******************************************************************************/
-/* Flu2015DecisionLogic.java                                                  */
-/*                                                                            */
-/* Applies the influenza dose-selection rules for the 2015 season.            */
-/******************************************************************************/
+/* Flu2015DecisionLogic
+ * Applies the influenza dose-selection rules for the 2015 season.
+ */
 public class Flu2015DecisionLogic extends DecisionLogic {
 
   public static final String VALID_VACCINE = "Valid Vaccine";
@@ -18,6 +16,7 @@ public class Flu2015DecisionLogic extends DecisionLogic {
   public static final String TRANSITION_SECOND_DOSE_NEEDED = "Second Dose Needed";
   public static final String TRANSITION_NO_MORE_DOSES_NEEDED = "No More Doses Needed";
 
+  /* Returns the transition. */
   @Override
   public String getTransition(DataStore ds) {
     final String secondDoseNeeded = getTransitionValue(TRANSITION_SECOND_DOSE_NEEDED);
@@ -59,9 +58,7 @@ public class Flu2015DecisionLogic extends DecisionLogic {
     return secondDoseNeeded;
   }
 
-  /****************************************************************************/
-  /* Counts valid vaccines given for this component.                          */
-  /****************************************************************************/
+  /* Counts valid vaccines given for this component. */
   public int countValidVaccinesGiven(DataStore ds, ValidVaccine[] vaccines, DateTime startDate,
       DateTime endDate) {
     int count = 0;

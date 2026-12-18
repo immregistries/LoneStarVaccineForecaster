@@ -1,2 +1,3 @@
 # Preserve upstream reference bytes for the recorded checksum validation.
 docs/reference/** -text -whitespace
+lonestar-core/src/main/resources/Compiled.xml -whitespace

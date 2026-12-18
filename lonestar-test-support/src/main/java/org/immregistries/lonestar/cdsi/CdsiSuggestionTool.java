@@ -21,27 +21,19 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-/**
+/* CdsiSuggestionTool
  * Produces reviewable CDSi release suggestions; it never changes LoneStar XML.
+ * Compares CDSi supporting data with Lone Star rules and reports review
+ * suggestions.
  */
-/******************************************************************************/
-/* CdsiSuggestionTool.java                                                    */
-/*                                                                            */
-/* Compares CDSi supporting data with Lone Star rules and reports review      */
-/* suggestions.                                                               */
-/******************************************************************************/
 public final class CdsiSuggestionTool {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    /**************************************************************************/
-    /* Initializes cdsi suggestion tool state from the supplied values.       */
-    /**************************************************************************/
+    /* Initializes cdsi suggestion tool state from the supplied values. */
     private CdsiSuggestionTool() {
     }
 
-    /**************************************************************************/
-    /* Runs this command-line entry point using the supplied arguments.       */
-    /**************************************************************************/
+    /* Runs this command-line entry point using the supplied arguments. */
     public static void main(String[] args) throws Exception {
         Arguments arguments = Arguments.parse(args);
         Path root = repositoryRoot();
@@ -70,9 +62,7 @@ public final class CdsiSuggestionTool {
         System.out.println("Wrote " + suggestions.size() + " suggestions to " + outputDirectory);
     }
 
-    /**************************************************************************/
-    /* Assigns a review category to a supporting-data difference.             */
-    /**************************************************************************/
+    /* Assigns a review category to a supporting-data difference. */
     private static Suggestion classify(JsonObject change, Map<String, Mapping> mappings, Path root) throws Exception {
         JsonObject identifier = change.getAsJsonObject("identifier");
         String antigen = value(identifier, "antigen");
@@ -114,6 +104,7 @@ public final class CdsiSuggestionTool {
                 suggestedValue, reason, value(change, "change_type"));
     }
 
+    /* Checks whether direct. */
     private static boolean isDirect(String category, String field) {
         return ("age".equals(category) && ("absMinAge".equals(field) || "minAge".equals(field)
                 || "earliestRecAge".equals(field) || "maxAge".equals(field)))
@@ -121,22 +112,18 @@ public final class CdsiSuggestionTool {
                         || "earliestRecInt".equals(field)));
     }
 
-    /**************************************************************************/
-    /* Resolves the Lone Star XML attribute corresponding to a CDSi rule.     */
-    /**************************************************************************/
+    /* Resolves the Lone Star XML attribute corresponding to a CDSi rule. */
     private static String loneStarAttribute(String category, String field) {
         if ("maxAge".equals(field))
             return "age";
         return "interval".equals(category) ? "interval" : "age";
     }
 
-    /**************************************************************************/
     /* Extracts the Lone Star value corresponding to a CDSi comparison field. */
-    /**************************************************************************/
     private static LoneStarValue loneStarValue(Path root, String file, String scheduleName, String element,
             String attribute)
             throws Exception {
-        Document document = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+        Document document = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory().newDocumentBuilder()
                 .parse(root.resolve("lonestar-core/src/main/schedules").resolve(file).toFile());
         NodeList schedules = document.getDocumentElement().getElementsByTagName("schedule");
         for (int index = 0; index < schedules.getLength(); index++) {
@@ -151,9 +138,7 @@ public final class CdsiSuggestionTool {
         throw new IllegalArgumentException("Missing schedule " + scheduleName + " in " + file);
     }
 
-    /**************************************************************************/
-    /* Loads mappings for this component.                                     */
-    /**************************************************************************/
+    /* Loads mappings for this component. */
     private static Map<String, Mapping> loadMappings() throws Exception {
         java.io.InputStream input = CdsiSuggestionTool.class.getClassLoader()
                 .getResourceAsStream("cdsi/lonestar-cdsi-map.json");
@@ -172,9 +157,7 @@ public final class CdsiSuggestionTool {
         return mappings;
     }
 
-    /**************************************************************************/
-    /* Reads all for this component.                                          */
-    /**************************************************************************/
+    /* Reads all for this component. */
     private static byte[] readAll(java.io.InputStream input) throws java.io.IOException {
         try {
             java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
@@ -189,9 +172,7 @@ public final class CdsiSuggestionTool {
         }
     }
 
-    /**************************************************************************/
-    /* Locates the repository root used by the tooling.                       */
-    /**************************************************************************/
+    /* Locates the repository root used by the tooling. */
     private static Path repositoryRoot() {
         Path root = Paths.get("").toAbsolutePath();
         if (!Files.isDirectory(root.resolve("lonestar-core")))
@@ -201,57 +182,43 @@ public final class CdsiSuggestionTool {
         return root;
     }
 
-    /**************************************************************************/
-    /* Builds a stable lookup key.                                            */
-    /**************************************************************************/
+    /* Builds a stable lookup key. */
     private static String key(String antigen, String series) {
         return antigen + "\n" + series;
     }
 
-    /**************************************************************************/
-    /* Returns the represented value.                                         */
-    /**************************************************************************/
+    /* Returns the represented value. */
     private static String value(JsonObject object, String name) {
         JsonElement value = object.get(name);
         return value == null || value.isJsonNull() ? "" : value.getAsString();
     }
 
-    /**************************************************************************/
-    /* Extracts a scalar value from the input element.                        */
-    /**************************************************************************/
+    /* Extracts a scalar value from the input element. */
     private static String scalar(JsonElement value) {
         return value == null || value.isJsonNull() || value.isJsonObject() || value.isJsonArray() ? compact(value)
                 : value.getAsString();
     }
 
-    /**************************************************************************/
-    /* Formats results as a compact response.                                 */
-    /**************************************************************************/
+    /* Formats results as a compact response. */
     private static String compact(JsonElement value) {
         return value == null || value.isJsonNull() ? "" : value.toString();
     }
 
-    /**************************************************************************/
-    /* Checks a required condition and reports invalid input.                 */
-    /**************************************************************************/
+    /* Checks a required condition and reports invalid input. */
     private static void require(boolean condition, String message) {
         if (!condition)
             throw new IllegalArgumentException(message);
     }
 
-    /**************************************************************************/
-    /* CdsiSuggestionTool.java: Arguments                                     */
-    /*                                                                        */
-    /* Parses command-line paths and options for CDSi comparison.             */
-    /**************************************************************************/
+    /* Arguments
+     * Parses command-line paths and options for CDSi comparison.
+     */
     private static final class Arguments {
         private Path reference;
         private String from;
         private String to;
 
-        /**********************************************************************/
-        /* Parses source text into the component data model.                  */
-        /**********************************************************************/
+        /* Parses source text into the component data model. */
         static Arguments parse(String[] args) {
             Arguments result = new Arguments();
             for (int index = 0; index < args.length; index += 2) {
@@ -272,53 +239,41 @@ public final class CdsiSuggestionTool {
         }
     }
 
-    /**************************************************************************/
-    /* CdsiSuggestionTool.java: Mapping                                       */
-    /*                                                                        */
-    /* Associates CDSi series and doses with Lone Star schedule locations.    */
-    /**************************************************************************/
+    /* Mapping
+     * Associates CDSi series and doses with Lone Star schedule locations.
+     */
     private static final class Mapping {
         private final String file;
         private final Map<String, String> doses = new HashMap<String, String>();
 
-        /**********************************************************************/
-        /* Initializes mapping state from the supplied values.                */
-        /**********************************************************************/
+        /* Initializes mapping state from the supplied values. */
         Mapping(String file) {
             this.file = file;
         }
     }
 
-    /**************************************************************************/
-    /* CdsiSuggestionTool.java: LoneStarValue                                 */
-    /*                                                                        */
-    /* Holds the XML element and current value for a mapped schedule rule.    */
-    /**************************************************************************/
+    /* LoneStarValue
+     * Holds the XML element and current value for a mapped schedule rule.
+     */
     private static final class LoneStarValue {
         private final String element;
         private final String value;
 
-        /**********************************************************************/
-        /* Initializes lone star value state from the supplied values.        */
-        /**********************************************************************/
+        /* Initializes lone star value state from the supplied values. */
         LoneStarValue(String element, String value) {
             this.element = element;
             this.value = value;
         }
     }
 
-    /**************************************************************************/
-    /* CdsiSuggestionTool.java: Suggestion                                    */
-    /*                                                                        */
-    /* Records a proposed schedule change and its review category.            */
-    /**************************************************************************/
+    /* Suggestion
+     * Records a proposed schedule change and its review category.
+     */
     private static final class Suggestion implements Comparable<Suggestion> {
         private final String classification, antigen, series, dose, category, field, loneStarPath, currentValue,
                 suggestedValue, reason, changeType;
 
-        /**********************************************************************/
-        /* Initializes suggestion state from the supplied values.             */
-        /**********************************************************************/
+        /* Initializes suggestion state from the supplied values. */
         Suggestion(String classification, String antigen, String series, String dose, String category, String field,
                 String loneStarPath, String currentValue, String suggestedValue, String reason, String changeType) {
             this.classification = classification;
@@ -334,35 +289,27 @@ public final class CdsiSuggestionTool {
             this.changeType = changeType;
         }
 
-        /**********************************************************************/
-        /* Compares this value with another value to determine ordering.      */
-        /**********************************************************************/
+        /* Compares this value with another value to determine ordering. */
         public int compareTo(Suggestion other) {
             return classification.compareTo(other.classification);
         }
     }
 
-    /**************************************************************************/
-    /* CdsiSuggestionTool.java: Report                                        */
-    /*                                                                        */
-    /* Collects CDSi comparison suggestions and formats a review report.      */
-    /**************************************************************************/
+    /* Report
+     * Collects CDSi comparison suggestions and formats a review report.
+     */
     private static final class Report {
         private final String from, to;
         private final List<Suggestion> suggestions;
 
-        /**********************************************************************/
-        /* Initializes report state from the supplied values.                 */
-        /**********************************************************************/
+        /* Initializes report state from the supplied values. */
         Report(String from, String to, List<Suggestion> suggestions) {
             this.from = from;
             this.to = to;
             this.suggestions = suggestions;
         }
 
-        /**********************************************************************/
-        /* Formats the comparison report as Markdown.                         */
-        /**********************************************************************/
+        /* Formats the comparison report as Markdown. */
         String markdown() {
             StringBuilder result = new StringBuilder("# CDSi-to-LoneStar Suggestions " + from + " to " + to + "\n\n");
             for (String classification : new String[] { "direct", "review-required", "unmapped" }) {

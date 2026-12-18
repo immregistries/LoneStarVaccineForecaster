@@ -4,23 +4,20 @@ import org.immregistries.lonestar.core.DateTime;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
 import org.immregistries.lonestar.core.Trace;
 
-/******************************************************************************/
-/* TransitionScheduleStep.java                                                */
-/*                                                                            */
-/* Moves evaluation to another schedule when transition rules apply.          */
-/******************************************************************************/
+/* TransitionScheduleStep
+ * Moves evaluation to another schedule when transition rules apply.
+ */
 public class TransitionScheduleStep extends ActionStep {
   public static final String NAME = "Transition Schedule";
 
+  /* Returns the name. */
   @Override
   public String getName() {
     return NAME;
   }
 
-  /****************************************************************************/
-  /* Moves evaluation to another schedule when transition rules apply.        */
-  /* Returns the next workflow action.                                        */
-  /****************************************************************************/
+  /* Moves evaluation to another schedule when transition rules apply.
+   * Returns the next workflow action. */
   @Override
   public String doAction(DataStore ds) throws Exception {
     ds.log("Transition Schedule");

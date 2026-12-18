@@ -18,13 +18,12 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
-/******************************************************************************/
-/* VaccineForecastDataBean.java                                               */
-/*                                                                            */
-/* Represents vaccine schedule definitions, indications, and transitions.     */
-/******************************************************************************/
+/* VaccineForecastDataBean
+ * Represents vaccine schedule definitions, indications, and transitions.
+ */
 public class VaccineForecastDataBean {
-  // private static Map<String, List<Schedule>> indications = new HashMap<String, List<Schedule>>();
+  // private static Map<String, List<Schedule>> indications = new
+  // HashMap<String, List<Schedule>>();
 
   private String forecastCode = "";
   private String forecastLabel = "";
@@ -36,30 +35,28 @@ public class VaccineForecastDataBean {
   private Map<String, DecisionLogic> decisionLogicMap = new HashMap<String, DecisionLogic>();
   private List<InvalidateSameDay> invalidateSameDayList = new ArrayList<InvalidateSameDay>();
 
+  /* Returns the invalidate same day list. */
   public List<InvalidateSameDay> getInvalidateSameDayList() {
     return invalidateSameDayList;
   }
 
+  /* Updates the invalidate same day list. */
   public void setInvalidateSameDayList(List<InvalidateSameDay> invalidateSameDayList) {
     this.invalidateSameDayList = invalidateSameDayList;
   }
 
-  /****************************************************************************/
-  /* Initializes vaccine forecast data bean state from the supplied values.   */
-  /****************************************************************************/
+  /* Initializes vaccine forecast data bean state from the supplied values. */
   protected VaccineForecastDataBean() {
     // default for ForecastSchedule to build object
   }
 
-  /****************************************************************************/
-  /* Initializes vaccine forecast data bean state from the supplied values.   */
-  /****************************************************************************/
+  /* Initializes vaccine forecast data bean state from the supplied values. */
   public VaccineForecastDataBean(String source, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     try {
       DocumentBuilderFactory factory;
       DocumentBuilder builder;
-      factory = DocumentBuilderFactory.newInstance();
+      factory = org.immregistries.lonestar.core.SecureXml.documentBuilderFactory();
       factory.setIgnoringComments(true);
       factory.setIgnoringElementContentWhitespace(true);
       factory.setNamespaceAware(true);
@@ -71,13 +68,12 @@ public class VaccineForecastDataBean {
     }
   }
 
+  /* Returns the decision logic. */
   public DecisionLogic getDecisionLogic(String name) {
     return decisionLogicMap.get(name);
   }
 
-  /****************************************************************************/
-  /* Processes document for this component.                                   */
-  /****************************************************************************/
+  /* Processes document for this component. */
   protected Object processDocument(Document node, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     Node n = node.getFirstChild();
@@ -87,9 +83,7 @@ public class VaccineForecastDataBean {
     return null;
   }
 
-  /****************************************************************************/
-  /* Processes node for this component.                                       */
-  /****************************************************************************/
+  /* Processes node for this component. */
   protected void processNode(Node n, VaccineForecastManagerInterface forecastManager)
       throws Exception {
     String name = n.getNodeName();
@@ -132,9 +126,7 @@ public class VaccineForecastDataBean {
     }
   }
 
-  /****************************************************************************/
-  /* Processes schedule or vaccine for this component.                        */
-  /****************************************************************************/
+  /* Processes schedule or vaccine for this component. */
   private void processScheduleOrVaccine(Node n, String name, List<ForecastAntigen> completesList,
       String forecastCode, VaccineForecastManagerInterface forecastManager) throws Exception {
     if (name != null) {
@@ -236,9 +228,7 @@ public class VaccineForecastDataBean {
     }
   }
 
-  /****************************************************************************/
-  /* Adds to indication list for this component.                              */
-  /****************************************************************************/
+  /* Adds to indication list for this component. */
   private void addToIndicationList(Schedule schedule,
       VaccineForecastManagerInterface forecastManager) throws Exception {
     if (schedule.getIndication() != null && !schedule.getIndication().equals("")) {
@@ -252,9 +242,7 @@ public class VaccineForecastDataBean {
     }
   }
 
-  /****************************************************************************/
-  /* Processes decision logic item for this component.                        */
-  /****************************************************************************/
+  /* Processes decision logic item for this component. */
   private void processDecisionLogicItem(Node n, String name, DecisionLogic decisionLogic)
       throws Exception {
     if (name != null) {
@@ -268,9 +256,7 @@ public class VaccineForecastDataBean {
     }
   }
 
-  /****************************************************************************/
-  /* Processes schedule item for this component.                              */
-  /****************************************************************************/
+  /* Processes schedule item for this component. */
   private void processScheduleItem(Node n, String name, Schedule schedule) throws Exception {
     if (name != null) {
       if (name.equals("indicationCriteria")) {
@@ -377,9 +363,7 @@ public class VaccineForecastDataBean {
     }
   }
 
-  /****************************************************************************/
-  /* Reads valid age for this component.                                      */
-  /****************************************************************************/
+  /* Reads valid age for this component. */
   public TimePeriod readValidAge(String vaccineName) throws Exception {
     if (vaccineName == null || vaccineName.equals("")) {
       return null;
@@ -392,9 +376,7 @@ public class VaccineForecastDataBean {
 
   }
 
-  /****************************************************************************/
-  /* Converts to vaccine ids for this component.                              */
-  /****************************************************************************/
+  /* Converts to vaccine ids for this component. */
   public ValidVaccine[] convertToVaccineIds(String vaccineName) throws Exception {
     if (vaccineName == null || vaccineName.length() == 0) {
       return new ValidVaccine[0];
@@ -428,11 +410,9 @@ public class VaccineForecastDataBean {
     return validVaccines;
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: Schedule                                   */
-  /*                                                                          */
-  /* Holds dose timing, indications, and transitions for one schedule state.  */
-  /****************************************************************************/
+  /* Schedule
+   * Holds dose timing, indications, and transitions for one schedule state.
+   */
   public class Schedule {
     private String forecastCode = "";
     private List<ForecastAntigen> completesList = new ArrayList<ForecastAntigen>();
@@ -474,105 +454,127 @@ public class VaccineForecastDataBean {
     private int posRow = 0;
     private IndicationCriteria indicationCriteria = null;
 
+    /* Returns the completes list. */
     public List<ForecastAntigen> getCompletesList() {
       return completesList;
     }
 
+    /* Updates the completes list. */
     public void setCompletesList(List<ForecastAntigen> completesList) {
       this.completesList = completesList;
     }
 
+    /* Returns the indication end age. */
     public TimePeriod getIndicationEndAge() {
       return indicationEndAge;
     }
 
+    /* Updates the indication end age. */
     public void setIndicationEndAge(TimePeriod indicationEndAge) {
       this.indicationEndAge = indicationEndAge;
     }
 
+    /* Returns the indication age. */
     public TimePeriod getIndicationAge() {
       return indicationAge;
     }
 
+    /* Updates the indication age. */
     public void setIndicationAge(TimePeriod indicationAge) {
       this.indicationAge = indicationAge;
     }
 
+    /* Returns the recommend. */
     public ForecastAntigen getRecommend() {
       return recommend;
     }
 
+    /* Updates the recommend. */
     public void setRecommend(ForecastAntigen recommend) {
       this.recommend = recommend;
     }
 
+    /* Returns the assume complete age. */
     public TimePeriod getAssumeCompleteAge() {
       return assumeCompleteAge;
     }
 
+    /* Returns the completed. */
     public ForecastAntigen getCompleted() {
       return completed;
     }
 
+    /* Updates the completed. */
     public void setCompleted(ForecastAntigen completed) {
       this.completed = completed;
     }
 
+    /* Updates the assume complete age. */
     public void setAssumeCompleteAge(TimePeriod assumeCompleteAge) {
       this.assumeCompleteAge = assumeCompleteAge;
     }
 
+    /* Returns the assume complete reason. */
     public String getAssumeCompleteReason() {
       return assumeCompleteReason;
     }
 
+    /* Updates the assume complete reason. */
     public void setAssumeCompleteReason(String assumeCompleteReason) {
       this.assumeCompleteReason = assumeCompleteReason;
     }
 
+    /* Returns the early overdue age. */
     public TimePeriod getEarlyOverdueAge() {
       return earlyOverdueAge;
     }
 
+    /* Updates the early overdue age. */
     public void setEarlyOverdueAge(TimePeriod earlyOverdueAge) {
       this.earlyOverdueAge = earlyOverdueAge;
     }
 
+    /* Returns the early overdue interval. */
     public TimePeriod getEarlyOverdueInterval() {
       return earlyOverdueInterval;
     }
 
+    /* Updates the early overdue interval. */
     public void setEarlyOverdueInterval(TimePeriod earlyOverdueInterval) {
       this.earlyOverdueInterval = earlyOverdueInterval;
     }
 
+    /* Returns the indication criteria. */
     public IndicationCriteria getIndicationCriteria() {
       return indicationCriteria;
     }
 
+    /* Updates the indication criteria. */
     public void setIndicationCriteria(IndicationCriteria indicateCriteria) {
       this.indicationCriteria = indicateCriteria;
     }
 
+    /* Returns the pos column. */
     public int getPosColumn() {
       return posColumn;
     }
 
+    /* Updates the pos column. */
     public void setPosColumn(int posColumn) {
       this.posColumn = posColumn;
     }
 
+    /* Returns the pos row. */
     public int getPosRow() {
       return posRow;
     }
 
+    /* Updates the pos row. */
     public void setPosRow(int posRow) {
       this.posRow = posRow;
     }
 
-    /**************************************************************************/
-    /* Checks for consistency for this component.                             */
-    /**************************************************************************/
+    /* Checks for consistency for this component. */
     private void checkForConsistency() throws Exception {
       if (validAge.isEmpty() && validInterval.isEmpty()) {
         throw new Exception("Valid age or valid interval must be defined");
@@ -585,253 +587,303 @@ public class VaccineForecastDataBean {
       }
     }
 
+    /* Returns the forecast code. */
     public String getForecastCode() {
       return forecastCode;
     }
 
+    /* Updates the forecast code. */
     public void setForecastCode(String forecastCode) {
       this.forecastCode = forecastCode;
     }
 
+    /* Returns the vaccine forecast. */
     public VaccineForecastDataBean getVaccineForecast() {
       return VaccineForecastDataBean.this;
     }
 
+    /* Returns the schedule name. */
     public String getScheduleName() {
       return scheduleName;
     }
 
+    /* Updates the schedule name. */
     public void setScheduleName(String scheduleName) {
       this.scheduleName = scheduleName;
     }
 
+    /* Returns the label. */
     public String getLabel() {
       return label;
     }
 
+    /* Updates the label. */
     public void setLabel(String label) {
       this.label = label;
     }
 
+    /* Returns the valid age. */
     public TimePeriod getValidAge() {
       return validAge;
     }
 
+    /* Updates the valid age. */
     public void setValidAge(TimePeriod validAge) {
       this.validAge = validAge;
     }
 
+    /* Returns the valid interval. */
     public TimePeriod getValidInterval() {
       return validInterval;
     }
 
+    /* Updates the valid interval. */
     public void setValidInterval(TimePeriod validInterval) {
       this.validInterval = validInterval;
     }
 
+    /* Returns the due age. */
     public TimePeriod getDueAge() {
       return dueAge;
     }
 
+    /* Updates the due age. */
     public void setDueAge(TimePeriod dueAge) {
       this.dueAge = dueAge;
     }
 
+    /* Returns the due interval. */
     public TimePeriod getDueInterval() {
       return dueInterval;
     }
 
+    /* Updates the due interval. */
     public void setDueInterval(TimePeriod dueInterval) {
       this.dueInterval = dueInterval;
     }
 
+    /* Returns the overdue age. */
     public TimePeriod getOverdueAge() {
       return overdueAge;
     }
 
+    /* Updates the overdue age. */
     public void setOverdueAge(TimePeriod overdueAge) {
       this.overdueAge = overdueAge;
     }
 
+    /* Returns the overdue interval. */
     public TimePeriod getOverdueInterval() {
       return overdueInterval;
     }
 
+    /* Updates the overdue interval. */
     public void setOverdueInterval(TimePeriod overdueInterval) {
       this.overdueInterval = overdueInterval;
     }
 
+    /* Returns the finished age. */
     public TimePeriod getFinishedAge() {
       return finishedAge;
     }
 
+    /* Updates the finished age. */
     public void setFinishedAge(TimePeriod finishedAge) {
       this.finishedAge = finishedAge;
     }
 
+    /* Returns the finished interval. */
     public TimePeriod getFinishedInterval() {
       return finishedInterval;
     }
 
+    /* Updates the finished interval. */
     public void setFinishedInterval(TimePeriod finishedInterval) {
       this.finishedInterval = finishedInterval;
     }
 
+    /* Returns the after invalid interval. */
     public TimePeriod getAfterInvalidInterval() {
       return afterInvalidInterval;
     }
 
+    /* Updates the after invalid interval. */
     public void setAfterInvalidInterval(TimePeriod afterInvalidInterval) {
       this.afterInvalidInterval = afterInvalidInterval;
     }
 
+    /* Returns the after contra interval. */
     public TimePeriod getAfterContraInterval() {
       return afterContraInterval;
     }
 
+    /* Updates the after contra interval. */
     public void setAfterContraInterval(TimePeriod afterContraInterval) {
       this.afterContraInterval = afterContraInterval;
     }
 
+    /* Returns the indicates. */
     public Indicate[] getIndicates() {
       return indicates;
     }
 
+    /* Updates the indicates. */
     public void setIndicates(Indicate[] indicates) {
       this.indicates = indicates;
     }
 
+    /* Returns the contraindicates. */
     public Contraindicate[] getContraindicates() {
       return contraindicates;
     }
 
+    /* Updates the contraindicates. */
     public void setContraindicates(Contraindicate[] contraindicates) {
       this.contraindicates = contraindicates;
     }
 
+    /* Returns the indicate list. */
     private List<Indicate> getIndicateList() {
       return indicateList;
     }
 
-    /**************************************************************************/
-    /* Converts indicate from list to array for this component.               */
-    /**************************************************************************/
+    /* Converts indicate from list to array for this component. */
     private void convertIndicateFromListToArray() {
       indicates = indicateList.toArray(new Indicate[0]);
       indicateList = null;
     }
 
+    /* Returns the contraindicate list. */
     private List<Contraindicate> getContraindicateList() {
       return contraindicateList;
     }
 
-    /**************************************************************************/
-    /* Converts contraindicate from list to array for this component.         */
-    /**************************************************************************/
+    /* Converts contraindicate from list to array for this component. */
     private void convertContraindicateFromListToArray() {
       contraindicates = contraindicateList.toArray(new Contraindicate[0]);
       contraindicateList = null;
     }
 
+    /* Returns the dose. */
     public String getDose() {
       return dose;
     }
 
+    /* Updates the dose. */
     public void setDose(String dose) {
       this.dose = dose;
     }
 
+    /* Returns the indication. */
     public String getIndication() {
       return indication;
     }
 
+    /* Updates the indication. */
     public void setIndication(String indication) {
       this.indication = indication;
     }
 
+    /* Returns the early age. */
     public TimePeriod getEarlyAge() {
       return earlyAge;
     }
 
+    /* Updates the early age. */
     public void setEarlyAge(TimePeriod earlyAge) {
       this.earlyAge = earlyAge;
     }
 
+    /* Returns the early interval. */
     public TimePeriod getEarlyInterval() {
       return earlyInterval;
     }
 
+    /* Updates the early interval. */
     public void setEarlyInterval(TimePeriod earlyInterval) {
       this.earlyInterval = earlyInterval;
     }
 
+    /* Returns the before previous interval. */
     public TimePeriod getBeforePreviousInterval() {
       return beforePreviousInterval;
     }
 
+    /* Updates the before previous interval. */
     public void setBeforePreviousInterval(TimePeriod beforePreviousInterval) {
       this.beforePreviousInterval = beforePreviousInterval;
     }
 
+    /* Returns the valid interval grace. */
     public TimePeriod getValidIntervalGrace() {
       return validIntervalGrace;
     }
 
+    /* Updates the valid interval grace. */
     public void setValidIntervalGrace(TimePeriod validIntervalGrace) {
       this.validIntervalGrace = validIntervalGrace;
     }
 
+    /* Returns the valid grace. */
     public TimePeriod getValidGrace() {
       return validGrace;
     }
 
+    /* Updates the valid grace. */
     public void setValidGrace(TimePeriod validGrace) {
       this.validGrace = validGrace;
     }
 
+    /* Returns the after invalid grace. */
     public TimePeriod getAfterInvalidGrace() {
       return afterInvalidGrace;
     }
 
+    /* Updates the after invalid grace. */
     public void setAfterInvalidGrace(TimePeriod afterInvalidGrace) {
       this.afterInvalidGrace = afterInvalidGrace;
     }
 
+    /* Returns the after contra grace. */
     public TimePeriod getAfterContraGrace() {
       return afterContraGrace;
     }
 
+    /* Updates the after contra grace. */
     public void setAfterContraGrace(TimePeriod afterContraGrace) {
       this.afterContraGrace = afterContraGrace;
     }
 
+    /* Returns the before previous grace. */
     public TimePeriod getBeforePreviousGrace() {
       return beforePreviousGrace;
     }
 
+    /* Updates the before previous grace. */
     public void setBeforePreviousGrace(TimePeriod beforePreviousGrace) {
       this.beforePreviousGrace = beforePreviousGrace;
     }
 
+    /* Updates the indicate list. */
     public void setIndicateList(List<Indicate> indicateList) {
       this.indicateList = indicateList;
     }
 
+    /* Updates the contraindicate list. */
     public void setContraindicateList(List<Contraindicate> contraindicateList) {
       this.contraindicateList = contraindicateList;
     }
 
+    /* Returns the vaccines. */
     public Map<String, NamedVaccine> getVaccines() {
       return vaccines;
     }
 
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: Contraindicate                             */
-  /*                                                                          */
-  /* Describes a contraindication condition for a vaccine schedule.           */
-  /****************************************************************************/
+  /* Contraindicate
+   * Describes a contraindication condition for a vaccine schedule.
+   */
   public class Contraindicate {
     private ValidVaccine[] vaccines = new ValidVaccine[0];
     private String vaccineName = "";
@@ -844,145 +896,167 @@ public class VaccineForecastDataBean {
     private String againstContra = "";
     private String againstAllowed = "";
 
+    /* Returns the against contra. */
     public String getAgainstContra() {
       return againstContra;
     }
 
+    /* Updates the against contra. */
     public void setAgainstContra(String againstContra) {
       this.againstContra = againstContra;
     }
 
+    /* Returns the against allowed. */
     public String getAgainstAllowed() {
       return againstAllowed;
     }
 
+    /* Updates the against allowed. */
     public void setAgainstAllowed(String againstAllowed) {
       this.againstAllowed = againstAllowed;
     }
 
+    /* Returns the against vaccines. */
     public ValidVaccine[] getAgainstVaccines() {
       return againstVaccines;
     }
 
+    /* Updates the against vaccines. */
     public void setAgainstVaccines(ValidVaccine[] againstVaccines) {
       this.againstVaccines = againstVaccines;
     }
 
+    /* Returns the against. */
     public String getAgainst() {
       return against;
     }
 
-    /**************************************************************************/
-    /* Checks for against.                                                    */
-    /**************************************************************************/
+    /* Checks for against. */
     public boolean hasAgainst() {
       return against != null && against.length() > 0;
     }
 
+    /* Updates the against. */
     public void setAgainst(String against) {
       this.against = against;
     }
 
+    /* Returns the grace. */
     public TimePeriod getGrace() {
       return grace;
     }
 
+    /* Updates the grace. */
     public void setGrace(TimePeriod grace) {
       this.grace = grace;
     }
 
+    /* Returns the vaccine name. */
     public String getVaccineName() {
       return vaccineName;
     }
 
+    /* Updates the vaccine name. */
     public void setVaccineName(String vaccineName) {
       this.vaccineName = vaccineName;
     }
 
+    /* Returns the vaccines. */
     public ValidVaccine[] getVaccines() {
       return vaccines;
     }
 
+    /* Updates the vaccines. */
     public void setVaccines(ValidVaccine[] vaccines) {
       this.vaccines = vaccines;
     }
 
+    /* Returns the age. */
     public TimePeriod getAge() {
       return age;
     }
 
+    /* Updates the age. */
     public void setAge(TimePeriod age) {
       this.age = age;
     }
 
+    /* Returns the after interval. */
     public TimePeriod getAfterInterval() {
       return afterInterval;
     }
 
+    /* Updates the after interval. */
     public void setAfterInterval(TimePeriod afterInterval) {
       this.afterInterval = afterInterval;
     }
 
+    /* Returns the reason. */
     public String getReason() {
       return reason;
     }
 
+    /* Updates the reason. */
     public void setReason(String reason) {
       this.reason = reason;
     }
 
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: IndicationCriteria                         */
-  /*                                                                          */
-  /* Defines a condition used to select an applicable schedule indication.    */
-  /****************************************************************************/
+  /* IndicationCriteria
+   * Defines a condition used to select an applicable schedule indication.
+   */
   public class IndicationCriteria {
     private TimePeriod afterAge = null;
     private TimePeriod beforeAge = null;
     private String vaccineName = "";
     private ValidVaccine[] vaccines = new ValidVaccine[0];
 
+    /* Returns the vaccine name. */
     public String getVaccineName() {
       return vaccineName;
     }
 
+    /* Updates the vaccine name. */
     public void setVaccineName(String vaccineName) {
       this.vaccineName = vaccineName;
     }
 
+    /* Returns the after age. */
     public TimePeriod getAfterAge() {
       return afterAge;
     }
 
+    /* Updates the after age. */
     public void setAfterAge(TimePeriod afterAge) {
       this.afterAge = afterAge;
     }
 
+    /* Returns the before age. */
     public TimePeriod getBeforeAge() {
       return beforeAge;
     }
 
+    /* Updates the before age. */
     public void setBeforeAge(TimePeriod beforeAge) {
       this.beforeAge = beforeAge;
     }
 
+    /* Returns the vaccines. */
     public ValidVaccine[] getVaccines() {
       return vaccines;
     }
 
+    /* Updates the vaccines. */
     public void setVaccines(ValidVaccine[] vaccines) {
       this.vaccines = vaccines;
     }
 
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: Indicate                                   */
-  /*                                                                          */
-  /* Groups criteria and actions for a schedule indication.                   */
-  /****************************************************************************/
+  /* Indicate
+   * Groups criteria and actions for a schedule indication.
+   */
   public class Indicate {
     private ValidVaccine[] vaccines = new ValidVaccine[0];
     private String scheduleName = "";
@@ -1005,191 +1079,235 @@ public class VaccineForecastDataBean {
     public String SCHEDULE_COMPLETE = "COMPLETE";
     public String SCHEDULE_FINISHED = "FINISHED";
 
+    /* Returns the history of vaccine valid age. */
     public TimePeriod getHistoryOfVaccineValidAge() {
       return historyOfVaccineValidAge;
     }
 
+    /* Updates the history of vaccine valid age. */
     public void setHistoryOfVaccineValidAge(TimePeriod historyOfVaccineValidAge) {
       this.historyOfVaccineValidAge = historyOfVaccineValidAge;
     }
 
+    /* Returns the has had vaccines. */
     public ValidVaccine[] getHasHadVaccines() {
       return hasHadVaccines;
     }
 
+    /* Updates the has had vaccines. */
     public void setHasHadVaccines(ValidVaccine[] hasHadVaccines) {
       this.hasHadVaccines = hasHadVaccines;
     }
 
+    /* Returns the reason. */
     public String getReason() {
       return reason;
     }
 
+    /* Updates the reason. */
     public void setReason(String reason) {
       this.reason = reason;
     }
 
+    /* Checks whether invalid. */
     public boolean isInvalid() {
       return scheduleName != null && scheduleName.equalsIgnoreCase(SCHEDULE_INVALID);
     }
 
+    /* Checks whether contra. */
     public boolean isContra() {
       return scheduleName != null && scheduleName.equalsIgnoreCase(SCHEDULE_CONTRA);
     }
 
+    /* Checks whether complete. */
     public boolean isComplete() {
       return scheduleName != null && scheduleName.equalsIgnoreCase(SCHEDULE_COMPLETE);
     }
 
+    /* Returns the vaccines. */
     public ValidVaccine[] getVaccines() {
       return vaccines;
     }
 
+    /* Updates the vaccines. */
     public void setVaccines(ValidVaccine[] vaccines) {
       this.vaccines = vaccines;
     }
 
+    /* Returns the previous vaccines. */
     public ValidVaccine[] getPreviousVaccines() {
       return previousVaccines;
     }
 
+    /* Updates the previous vaccines. */
     public void setPreviousVaccines(ValidVaccine[] previousVaccines) {
       this.previousVaccines = previousVaccines;
     }
 
+    /* Returns the history of vaccines. */
     public ValidVaccine[] getHistoryOfVaccines() {
       return historyOfVaccines;
     }
 
+    /* Updates the history of vaccines. */
     public void setHistoryOfVaccines(ValidVaccine[] historyOfVaccines) {
       this.historyOfVaccines = historyOfVaccines;
     }
 
+    /* Returns the schedule name. */
     public String getScheduleName() {
       return scheduleName;
     }
 
+    /* Updates the schedule name. */
     public void setScheduleName(String scheduleName) {
       this.scheduleName = scheduleName;
     }
 
+    /* Returns the age. */
     public TimePeriod getAge() {
       return age;
     }
 
+    /* Updates the age. */
     public void setAge(TimePeriod age) {
       this.age = age;
     }
 
+    /* Returns the min interval. */
     public TimePeriod getMinInterval() {
       return minInterval;
     }
 
+    /* Returns the has had. */
     public String getHasHad() {
       return hasHad;
     }
 
+    /* Checks whether hash had. */
     public boolean isHashHad() {
       return hasHad != null && !hasHad.equals("");
     }
 
+    /* Updates the has had. */
     public void setHasHad(String hasHad) {
       this.hasHad = hasHad;
     }
 
+    /* Updates the min interval. */
     public void setMinInterval(TimePeriod minInterval) {
       this.minInterval = minInterval;
     }
 
+    /* Returns the max interval. */
     public TimePeriod getMaxInterval() {
       return maxInterval;
     }
 
+    /* Updates the max interval. */
     public void setMaxInterval(TimePeriod maxInterval) {
       this.maxInterval = maxInterval;
     }
 
+    /* Returns the vaccine name. */
     public String getVaccineName() {
       return vaccineName;
     }
 
+    /* Returns the previous vaccine name. */
     public String getPreviousVaccineName() {
       return previousVaccineName;
     }
 
+    /* Returns the history of vaccine name. */
     public String getHistoryOfVaccineName() {
       return historyOfVaccineName;
     }
 
+    /* Updates the vaccine name. */
     public void setVaccineName(String vaccineName) {
       this.vaccineName = vaccineName;
     }
 
+    /* Updates the previous vaccine name. */
     public void setPreviousVaccineName(String previousVaccineName) {
       this.previousVaccineName = previousVaccineName;
     }
 
+    /* Updates the history of vaccine name. */
     public void setHistoryOfVaccineName(String historyOfVaccineName) {
       this.historyOfVaccineName = historyOfVaccineName;
     }
 
+    /* Checks whether season completed. */
     public boolean isSeasonCompleted() {
       return seasonCompleted;
     }
 
+    /* Updates the season completed. */
     public void setSeasonCompleted(boolean seasonCompleted) {
       this.seasonCompleted = seasonCompleted;
     }
 
   }
 
+  /* Returns the forecast code. */
   public String getForecastCode() {
     return forecastCode;
   }
 
+  /* Updates the forecast code. */
   public void setForecastCode(String forecastCode) {
     this.forecastCode = forecastCode;
   }
 
+  /* Returns the schedules. */
   public Map<String, Schedule> getSchedules() {
     return schedules;
   }
 
+  /* Updates the schedules. */
   public void setSchedules(Map<String, Schedule> schedules) {
     this.schedules = schedules;
   }
 
+  /* Returns the seasonal. */
   public Seasonal getSeasonal() {
     return seasonal;
   }
 
+  /* Returns the transition list. */
   public List<Transition> getTransitionList() {
     return transitionList;
   }
 
+  /* Returns the forecast label. */
   public String getForecastLabel() {
     return forecastLabel;
   }
 
+  /* Updates the forecast label. */
   public void setForecastLabel(String forecastLabel) {
     this.forecastLabel = forecastLabel;
   }
 
+  /* Returns the sort order. */
   public int getSortOrder() {
     return sortOrder;
   }
 
+  /* Updates the sort order. */
   public void setSortOrder(int sortOrder) {
     this.sortOrder = sortOrder;
   }
 
+  /* Returns the vaccines. */
   public Map<String, NamedVaccine> getVaccines() {
     return vaccines;
   }
 
-  /**
-   * Determines if the specified vaccineId appears in the list of the vaccines for this forecast
-   */
+  /* Determines if the specified vaccineId appears in the list of the
+   * vaccines for this forecast */
   public boolean isVaccinePresent(String vaccineId) {
     boolean isVaccinePresent = false;
     for (NamedVaccine namedVaccine : vaccines.values()) {
@@ -1198,119 +1316,128 @@ public class VaccineForecastDataBean {
     return isVaccinePresent;
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: NamedVaccine                               */
-  /*                                                                          */
-  /* Associates a vaccine name with its internal identifier.                  */
-  /****************************************************************************/
+  /* NamedVaccine
+   * Associates a vaccine name with its internal identifier.
+   */
   public class NamedVaccine {
     private String vaccineIds = "";
     private String vaccineName = "";
     private Date validStartDate = null;
     private TimePeriod validAge = null;
 
+    /* Returns the valid age. */
     public TimePeriod getValidAge() {
       return validAge;
     }
 
+    /* Updates the valid age. */
     public void setValidAge(TimePeriod validAge) {
       this.validAge = validAge;
     }
 
+    /* Returns the vaccine ids. */
     public String getVaccineIds() {
       return vaccineIds;
     }
 
+    /* Updates the vaccine ids. */
     public void setVaccineIds(String vaccineIds) {
       this.vaccineIds = vaccineIds;
     }
 
+    /* Returns the vaccine name. */
     public String getVaccineName() {
       return vaccineName;
     }
 
+    /* Updates the vaccine name. */
     public void setVaccineName(String vaccineName) {
       this.vaccineName = vaccineName;
     }
 
+    /* Returns the valid start date. */
     public Date getValidStartDate() {
       return validStartDate;
     }
 
+    /* Updates the valid start date. */
     public void setValidStartDate(Date validStartDate) {
       this.validStartDate = validStartDate;
     }
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: InvalidateSameDay                          */
-  /*                                                                          */
-  /* Defines vaccine combinations that invalidate doses given on the same     */
-  /* day.                                                                     */
-  /****************************************************************************/
+  /* InvalidateSameDay
+   * Defines vaccine combinations that invalidate doses given on the same day.
+   */
   public class InvalidateSameDay {
     private String invalidateVaccineName = "";
     private ValidVaccine[] invalidateVaccines = new ValidVaccine[0];
     private String ifGivenVaccineName = "";
     private ValidVaccine[] ifGivenVaccines = new ValidVaccine[0];
 
+    /* Returns the invalidate vaccine name. */
     public String getInvalidateVaccineName() {
       return invalidateVaccineName;
     }
 
+    /* Updates the invalidate vaccine name. */
     public void setInvalidateVaccineName(String invalidateVaccineName) {
       this.invalidateVaccineName = invalidateVaccineName;
     }
 
+    /* Returns the invalidate vaccines. */
     public ValidVaccine[] getInvalidateVaccines() {
       return invalidateVaccines;
     }
 
+    /* Updates the invalidate vaccines. */
     public void setInvalidateVaccines(ValidVaccine[] invalidateVaccines) {
       this.invalidateVaccines = invalidateVaccines;
     }
 
+    /* Returns the if given vaccine name. */
     public String getIfGivenVaccineName() {
       return ifGivenVaccineName;
     }
 
+    /* Updates the if given vaccine name. */
     public void setIfGivenVaccineName(String ifGivenVaccineName) {
       this.ifGivenVaccineName = ifGivenVaccineName;
     }
 
+    /* Returns the if given vaccines. */
     public ValidVaccine[] getIfGivenVaccines() {
       return ifGivenVaccines;
     }
 
+    /* Updates the if given vaccines. */
     public void setIfGivenVaccines(ValidVaccine[] ifGivenVaccines) {
       this.ifGivenVaccines = ifGivenVaccines;
     }
 
   }
 
-  /****************************************************************************/
-  /* VaccineForecastDataBean.java: ValidVaccine                               */
-  /*                                                                          */
-  /* Defines a vaccine accepted for a schedule dose and its timing            */
-  /* constraints.                                                             */
-  /****************************************************************************/
+  /*
+   * ValidVaccine
+   * Defines a vaccine accepted for a schedule dose and its timing constraints.
+   */
   public class ValidVaccine {
     private int vaccineId = 0;
     private Date validStartDate = null;
     private Date validEndDate = null;
     private TimePeriod validAge = null;
 
+    /* Returns the valid age. */
     public TimePeriod getValidAge() {
       return validAge;
     }
 
+    /* Updates the valid age. */
     public void setValidAge(TimePeriod validAge) {
       this.validAge = validAge;
     }
 
-    /**************************************************************************/
-    /* Returns a text representation of this value.                           */
-    /**************************************************************************/
+    /* Returns a text representation of this value. */
     @Override
     public String toString() {
       if (validStartDate != null) {
@@ -1320,34 +1447,42 @@ public class VaccineForecastDataBean {
       return Integer.toString(vaccineId);
     }
 
+    /* Returns the vaccine id. */
     public int getVaccineId() {
       return vaccineId;
     }
 
+    /* Updates the vaccine id. */
     public void setVaccineId(int vaccineId) {
       this.vaccineId = vaccineId;
     }
 
+    /* Returns the valid start date. */
     public Date getValidStartDate() {
       return validStartDate;
     }
 
+    /* Updates the valid start date. */
     public void setValidStartDate(Date validStartDate) {
       this.validStartDate = validStartDate;
     }
 
+    /* Returns the valid end date. */
     public Date getValidEndDate() {
       return validEndDate;
     }
 
+    /* Updates the valid end date. */
     public void setValidEndDate(Date validEndDate) {
       this.validEndDate = validEndDate;
     }
 
+    /* Checks whether same. */
     public boolean isSame(ImmunizationInterface imm, Event event) {
       return isSame(imm.getVaccineId(), event == null ? null : event.getEventDate());
     }
 
+    /* Checks whether same. */
     public boolean isSame(int vaccineId, Date adminDate) {
       if (this.vaccineId != vaccineId) {
         return false;

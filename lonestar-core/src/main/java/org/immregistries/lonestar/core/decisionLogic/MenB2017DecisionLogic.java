@@ -8,12 +8,10 @@ import org.immregistries.lonestar.core.VaccinationDoseDataBean;
 import org.immregistries.lonestar.core.VaccineForecastDataBean.ValidVaccine;
 import org.immregistries.lonestar.core.logic.DataStore;
 
-/******************************************************************************/
-/* MenB2017DecisionLogic.java                                                 */
-/*                                                                            */
-/* Provides shared product and interval checks for the 2017 meningococcal B   */
-/* rules.                                                                     */
-/******************************************************************************/
+/* MenB2017DecisionLogic
+ * Provides shared product and interval checks for the 2017 meningococcal B
+ * rules.
+ */
 public abstract class MenB2017DecisionLogic extends DecisionLogic {
 
   public static final String VALID_VACCINE = "Valid Vaccine";
@@ -29,7 +27,8 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
   protected static final int GRACE_PERIOD_IN_DAYS = -4;
 
   // use half a year less four-day grace period
-  protected static final int SIX_MONTHS_IN_DAYS_LESS_GRACE_PERIOD = 182 - 4; // (365 / 2 - 4)
+  protected static final int SIX_MONTHS_IN_DAYS_LESS_GRACE_PERIOD = 182 - 4;
+  // (365 / 2 - 4)
 
   // apply 4-day grace period
   protected static final int TEN_YEARS = 10;
@@ -38,6 +37,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
   protected ValidVaccine[] trumenbaVaccineIdList;
   protected ValidVaccine[] bexseroVaccineIdList;
 
+  /* Checks whether six months between first and second trumenba. */
   protected boolean isSixMonthsBetweenFirstAndSecondTrumenba(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     boolean past = false;
@@ -52,6 +52,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return past;
   }
 
+  /* Checks whether trumenba dose. */
   protected boolean isTrumenbaDose(VaccinationDoseDataBean test) {
     for (ValidVaccine vaccine : trumenbaVaccineIdList) {
       if (test.getVaccineId() == vaccine.getVaccineId()) {
@@ -61,6 +62,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return false;
   }
 
+  /* Returns the first trumenba dose. */
   protected VaccinationDoseDataBean getFirstTrumenbaDose(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     int ptr = validVaccinations.size();
@@ -75,6 +77,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return null;
   }
 
+  /* Returns the second trumenba dose. */
   protected VaccinationDoseDataBean getSecondTrumenbaDose(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     int ptr = validVaccinations.size();
@@ -92,6 +95,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return test;
   }
 
+  /* Returns the valid vaccinations. */
   protected List<ImmunizationInterface> getValidVaccinations(DataStore ds) {
     List<ImmunizationInterface> validVaccinations = new ArrayList<ImmunizationInterface>();
 
@@ -115,9 +119,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return validVaccinations;
   }
 
-  /****************************************************************************/
-  /* Counts bexsero vaccinations for this component.                          */
-  /****************************************************************************/
+  /* Counts bexsero vaccinations for this component. */
   protected int countBexseroVaccinations(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     ds.log("Counting Bexsero Vaccinations");
@@ -134,9 +136,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return numBexsero;
   }
 
-  /****************************************************************************/
-  /* Counts trumenba vaccinations for this component.                         */
-  /****************************************************************************/
+  /* Counts trumenba vaccinations for this component. */
   protected int countTrumenbaVaccinations(DataStore ds,
       List<VaccinationDoseDataBean> validVaccinations) {
     ds.log("Counting Trumenba Vaccinations");
@@ -153,9 +153,7 @@ public abstract class MenB2017DecisionLogic extends DecisionLogic {
     return numTrumenba;
   }
 
-  /****************************************************************************/
-  /* Initializes resources required to handle requests.                       */
-  /****************************************************************************/
+  /* Initializes resources required to handle requests. */
   protected void init(DataStore ds) {
     try {
       trumenbaVaccineIdList = ds.getForecast().convertToVaccineIds(TRUMENBA);
