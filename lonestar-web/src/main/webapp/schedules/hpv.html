@@ -6,12 +6,14 @@
 <h1>HPV schedule</h1>
 <img src="hpv.svg" alt="HPV transition graph">
 <h2>Vaccine groups</h2><table><thead><tr><th>Name</th><th>CVX IDs</th></tr></thead><tbody>
-<tr><td>HPV</td><td>62, 118, 165</td></tr>
+<tr><td>HPV</td><td>62, 118, 165, 137</td></tr>
+<tr><td>HPVMale</td><td>62, 165, 137</td></tr>
+<tr><td>Cervarix</td><td>118</td></tr>
 </tbody></table><h2>Schedule nodes</h2><table><thead><tr><th>Node</th><th>Dose</th><th>Label</th><th>Timing</th><th>Transitions</th></tr></thead><tbody>
 <tr><td>F1</td><td>1</td><td>1st</td><td>valid=9 years;  | early=;  | due=11 years;  | overdue=13 years;  | finished=27 years; </td><td>HPV -&gt; H2 | HPV -&gt; H2b</td></tr>
-<tr><td>H2</td><td>Final</td><td>Final</td><td>valid=; 5 months | early=;  | due=; 6 months | overdue=; 13 months | finished=40 years; </td><td>HPV -&gt; COMPLETE</td></tr>
-<tr><td>H2b</td><td>2</td><td>2nd</td><td>valid=; 4 weeks | early=;  | due=; 4 weeks | overdue=; 3 months | finished=40 years; </td><td>HPV -&gt; H3b</td></tr>
-<tr><td>H3b</td><td>Final</td><td>Final</td><td>valid=; 12 weeks | early=;  | due=; 12 weeks | overdue=; 6 months | finished=40 years; </td><td>HPV -&gt; COMPLETE</td></tr>
-<tr><td>M1</td><td>1</td><td>1st</td><td>valid=9 years;  | early=;  | due=11 years;  | overdue=13 years;  | finished=22 years; </td><td>HPV -&gt; H2 | HPV -&gt; H2b</td></tr>
+<tr><td>H2</td><td>Final</td><td>Final</td><td>valid=; 5 months | early=;  | due=; 6 months | overdue=; 13 months | finished=46 years; </td><td>HPV -&gt; COMPLETE</td></tr>
+<tr><td>H2b</td><td>2</td><td>2nd</td><td>valid=; 4 weeks | early=;  | due=; 4 weeks | overdue=; 3 months | finished=46 years; </td><td>HPV -&gt; H3b</td></tr>
+<tr><td>H3b</td><td>Final</td><td>Final</td><td>valid=; 12 weeks | early=;  | due=; 12 weeks | overdue=; 6 months | finished=46 years; </td><td>HPV -&gt; COMPLETE</td></tr>
+<tr><td>M1</td><td>1</td><td>1st</td><td>valid=9 years;  | early=;  | due=11 years;  | overdue=13 years;  | finished=27 years; </td><td>Cervarix -&gt; INVALID | HPVMale -&gt; H2 | HPVMale -&gt; H2b</td></tr>
 <tr><td>S1</td><td>1</td><td>High Risk</td><td>valid=9 years;  | early=;  | due=11 years;  | overdue=13 years;  | finished=27 years; </td><td>HPV -&gt; H2b</td></tr>
 </tbody></table></body></html>
