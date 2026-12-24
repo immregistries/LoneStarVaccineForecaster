@@ -30,7 +30,7 @@ Remote deployments must configure their authentication realm and constraints.
 To check resolved Maven dependencies against current vulnerability advisories:
 
 ```powershell
-mvn dependency:list '-DincludeScope=test' '-DoutputFile=target/security-dependencies.txt' '-DappendOutput=false'
+mvn verify dependency:list '-DincludeScope=test' '-DoutputFile=target/security-dependencies.txt' '-DappendOutput=false'
 python tools/security_scan.py
 ```
 

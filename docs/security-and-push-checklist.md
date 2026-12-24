@@ -120,7 +120,7 @@ effect after publication; their actual run results must still be reviewed.
 Run the local dependency check before pushing:
 
 ```powershell
-mvn dependency:list '-DincludeScope=test' '-DoutputFile=target/security-dependencies.txt' '-DappendOutput=false'
+mvn verify dependency:list '-DincludeScope=test' '-DoutputFile=target/security-dependencies.txt' '-DappendOutput=false'
 python tools/security_scan.py
 ```
 
